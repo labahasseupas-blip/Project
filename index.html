@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <title>자기소개 모음</title>
+  <style>
+    @font-face{font-family:"Mona12";src:url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030023@color-1792-1712/color-1792-1712/Mona12.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+    @font-face{font-family:"Mona12";src:url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030026@color-1792-1713/color-1792-1713/Mona12.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+    :root{color-scheme:dark;--bg:#08090b;--panel:#111216;--panel2:#17181d;--line:#292a30;--text:#f5f5f7;--muted:#92939b;--accent:#a78bfa;--green:#a6e3b3}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 78% -12%,#28213b 0,transparent 32%),var(--bg);color:var(--text);font-family:"Mona12","굴림체","Gulim",monospace;letter-spacing:0}
+    button,input,textarea{font:inherit}
+    button{color:inherit}
+    .wrap{width:min(100% - 36px,1120px);margin:0 auto}
+    .top{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .top-actions{display:flex;align-items:center;gap:9px}
+    .brand{display:flex;align-items:center;color:var(--text);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.03em}
+    .top-link{color:#b4b4bd;text-decoration:none;font-size:12px}.top-link:hover{color:#fff}
+    .hero{padding:76px 0 42px;max-width:730px}
+    .eyebrow{display:flex;align-items:center;gap:8px;color:#c1b5f4;font-size:12px;font-weight:700;letter-spacing:.04em}
+    .eyebrow i{width:6px;height:6px;border-radius:1px;background:#a78bfa;box-shadow:0 0 14px #a78bfa;transform:rotate(45deg)}
+    h1{margin:17px 0 13px;font-size:clamp(39px,7vw,68px);line-height:1.04;letter-spacing:-.075em;font-weight:690}
+    .hero p{max-width:630px;margin:0;color:#a7a7b0;font-size:16px;line-height:1.8;letter-spacing:-.015em}
+    .hero p strong{color:#f4f1ff;font-weight:650}
+    .hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+    .btn{min-height:43px;padding:0 17px;border-radius:13px;border:1px solid #ffffff18;background:#1a1b20;color:#f5f5f7;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:650;cursor:pointer;transform-style:preserve-3d;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+    .btn:hover{transform:perspective(500px) translateY(-3px) rotateX(4deg);border-color:#ffffff38;background:#22232a;box-shadow:0 10px 0 #09090c,0 17px 28px #0008}
+    .btn:active{transform:perspective(500px) translateY(1px) rotateX(-2deg);box-shadow:0 3px 0 #09090c}
+    .btn.primary{background:#f4f2fb;color:#15141a;border-color:#fff}
+    .btn.primary:hover{background:#fff;box-shadow:0 8px 25px #ddd4ff26}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start;padding-bottom:76px}
+    .panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,#15161b,#101115 70%);box-shadow:0 18px 50px #0005,inset 0 1px #ffffff08}
+    .form-panel{padding:24px}
+    .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:23px}
+    .panel-head h2{margin:0;font-size:19px;letter-spacing:-.045em}
+    .panel-head p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+    .live{flex:none;padding:6px 9px;border:1px solid #31323a;border-radius:99px;color:#aaaab3;font-size:10px;white-space:nowrap}
+    .live:before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#888;vertical-align:1px}
+    .live.connected{color:#b8e8c2;border-color:#314537}.live.connected:before{background:#80d995;box-shadow:0 0 8px #80d995}
+    .field{margin-top:17px}
+    label,.field-label{display:block;margin:0 0 8px;color:#d3d3d9;font-size:12px;font-weight:650}
+    .hint{color:#777983;font-size:10px;font-weight:400}
+    input[type=text],input[type=url],textarea{width:100%;border:1px solid #33343b;border-radius:12px;background:#0d0e12;color:#f5f5f7;padding:12px 13px;outline:none;transition:border-color .18s,box-shadow .18s;font-size:13px}
+    input[type=text],input[type=url]{height:44px}
+    textarea{min-height:92px;resize:vertical;line-height:1.65}
+    input::placeholder,textarea::placeholder{color:#62636c}
+    input[type=text]:focus,input[type=url]:focus,textarea:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa20}
+    .logo-editor{display:flex;align-items:center;gap:16px;padding:14px;border:1px solid #2a2b31;border-radius:16px;background:#0d0e12}
+    .logo-controls{min-width:0;flex:1}
+    .logo-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid #3a3b42;border-radius:10px;background:#1a1b20;color:#ddd;font-size:11px;cursor:pointer}
+    .logo-upload:hover{border-color:#a78bfa;color:#fff}
+    .logo-upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+    .logo-file-note{margin:7px 0 0;color:#777983;font-size:10px;line-height:1.6}
+    .logo-preview,.mini-logo{position:relative}
+    .logo-preview{width:82px;height:82px;flex:none;display:grid;place-items:center;overflow:hidden;background:#17181d;border:1px dashed #45464f;border-radius:17px;color:#85868e;font-size:10px;text-align:center;box-shadow:0 13px 22px #0009;transform:perspective(400px) rotateY(-8deg) rotateX(4deg);transition:transform .25s,box-shadow .25s}
+    .logo-editor:focus-within .logo-preview{transform:perspective(400px) rotateY(-13deg) rotateX(7deg) translateZ(7px);box-shadow:0 18px 28px #000b}
+    .logo-preview img,.mini-logo img{width:100%;height:100%;display:block;object-fit:cover}
+    .avatar-placeholder{position:absolute;inset:0;overflow:hidden;display:block;background:#151722}
+    .avatar-placeholder:before,.avatar-placeholder:after{content:"";position:absolute;left:50%;display:block;background:#a9b5ce;border:2px solid #7788ad;transform:translateX(-50%);box-shadow:3px 3px 0 #08090d}
+    .avatar-placeholder:before{top:12%;width:31%;height:31%;border-radius:50%!important}
+    .avatar-placeholder:after{bottom:-13%;width:58%;height:54%;border-radius:50%!important}
+    .privacy-note{margin:17px 0 0;padding:11px 12px;border:1px solid #4a3c27;border-radius:12px;background:#211b12;color:#cdb98c;font-size:11px;line-height:1.65}
+    .privacy-note b{color:#f0d69e}
+    .submit{width:100%;margin-top:18px}
+    .preview-panel{position:sticky;top:18px;padding:19px}
+    .preview-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;color:#9b9ca4;font-size:10px;font-weight:700;letter-spacing:.09em}
+    .profile-card{position:relative;overflow:hidden;min-height:210px;padding:18px;border-radius:19px;border:1px solid #ffffff17;background:radial-gradient(circle at 100% 0%,#ffffff13,transparent 38%),linear-gradient(145deg,#1d1e25,#111216 78%);box-shadow:0 20px 38px #0007,inset 0 1px #ffffff18;transform-style:preserve-3d;transition:transform .26s,box-shadow .26s}
+    .profile-card:hover{transform:perspective(900px) rotateY(-3deg) rotateX(2deg) translateY(-3px);box-shadow:0 27px 48px #0009,inset 0 1px #ffffff20}
+    .profile-top{display:flex;align-items:center;gap:12px}
+    .mini-logo{width:58px;height:58px;flex:none;overflow:hidden;display:grid;place-items:center;border:1px solid #ffffff36;background:#17181d;border-radius:15px;box-shadow:0 9px 18px #0008;transform:translateZ(22px);transition:transform .25s}
+    .profile-card:hover .mini-logo{transform:translateZ(36px) rotate(-5deg) scale(1.06)}
+    .profile-name{min-width:0}.profile-name b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;letter-spacing:-.035em}.profile-name span{color:#90919a;font-size:10px}
+    .profile-about{position:relative;z-index:1;min-height:48px;margin:19px 0 16px;color:#c0c0c7;font-size:12px;line-height:1.75;overflow-wrap:anywhere;transform:translateZ(8px)}
+    .gradient-text{width:max-content;max-width:100%;color:transparent!important;background-image:var(--name-gradient,linear-gradient(100deg,#ff7aab,#ffcf70,#9de8ff,#c3a0ff,#ff7aab));background-size:280% 100%;background-clip:text;-webkit-background-clip:text;animation:gradient-flow 4.5s linear infinite}
+    @keyframes gradient-flow{to{background-position:280% center}}
+    .tags{display:flex;gap:6px;flex-wrap:wrap}
+    .tag{padding:5px 8px;border:1px solid #ffffff12;border-radius:99px;background:#ffffff09;color:#b8b8c0;font-size:10px}
+    .profile-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:19px;padding-top:12px;border-top:1px solid #ffffff12;color:#777982;font-size:9px}
+    .community{padding:0 0 80px}
+    .page[hidden]{display:none}
+    .search-page{padding:68px 0 80px;min-height:calc(100vh - 145px)}
+    .search-page h1{margin:0 0 12px;font-size:clamp(32px,6vw,54px);letter-spacing:-.04em}
+    .search-lead{margin:0 0 25px;color:#a7a7b0;font-size:15px;line-height:1.8}
+    .search-box{position:relative;max-width:620px;margin-bottom:38px}
+    .search-box input{width:100%;height:54px;padding:0 17px 0 48px;border:1px solid #383941;border-radius:15px;background:#111216;color:var(--text);outline:none;font-size:15px}
+    .search-box input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa20}
+    .search-box:before{content:"⌕";position:absolute;left:17px;top:8px;color:#a78bfa;font-size:28px}
+    .community-head{margin-top:0}
+    .community-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 19px}
+    .community-head h2{margin:0;font-size:25px;letter-spacing:-.06em}
+    .community-head p{margin:0;color:#85868e;font-size:12px}
+    .count{color:#bdb5dc;font-size:11px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .member{min-height:190px;padding:17px;border:1px solid #27282e;border-radius:19px;background:linear-gradient(145deg,#15161b,#101115);box-shadow:0 10px 25px #0004;animation:arrive .35s both;cursor:pointer}
+    .member:hover{transform:perspective(800px) translateY(-3px) rotateX(2deg);box-shadow:0 6px 0 #050609,0 10px 0 #29243a}
+    .member-footer{display:flex;justify-content:flex-end;margin-top:13px}
+    .account-link{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:7px 10px;border:1px solid #373840;border-radius:10px;color:#d7c6ff;text-decoration:none;font-size:11px;overflow-wrap:anywhere}
+    .account-link[hidden]{display:none}
+    .account-link:hover{border-color:#a78bfa;color:#fff}
+    .account-login-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .developer-profile{display:flex;align-items:center;gap:22px;margin:0 0 28px;padding:20px 24px;border:1px solid #292a30;border-radius:20px;background:linear-gradient(120deg,#17181e,#101115);box-shadow:0 16px 36px #0005;transform:perspective(1000px) rotateX(0) rotateY(0);transform-style:preserve-3d;transition:transform .28s,box-shadow .28s,border-color .28s}
+    .developer-profile:hover{transform:perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-4px);border-color:#67578f;box-shadow:0 12px 0 #08090b,0 26px 42px #0009}
+    .developer-avatar{width:112px;height:112px;flex:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px #0008);transform:translateZ(20px);transition:transform .28s}
+    .developer-profile:hover .developer-avatar{transform:translateZ(42px) scale(1.06)}
+    .developer-dialog{position:fixed;inset:0;width:min(560px,calc(100% - 26px));max-width:none;max-height:calc(100% - 32px);margin:auto;padding:0;overflow:visible;border:1px solid #514873;border-radius:20px;background:#111216;color:var(--text);box-shadow:0 30px 90px #000c}
+    .developer-dialog[open]{animation:developer-window-in .24s ease-out both}
+    .developer-dialog::backdrop{background:#030409c9;backdrop-filter:blur(5px)}
+    @keyframes developer-window-in{from{opacity:0;transform:translateY(-12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .developer-dialog .developer-profile{position:relative;margin:0;border:0;background:linear-gradient(120deg,#17181e,#101115);box-shadow:none}
+    .developer-close{position:absolute;top:12px;right:12px;z-index:2;width:32px;height:32px;border:1px solid #45414f;border-radius:10px;background:#202027;color:#eee;font:inherit;font-size:21px;line-height:1;cursor:pointer;transition:transform .18s,background .18s}
+    .developer-close:hover{transform:translateY(-2px) rotate(5deg);background:#332a43}
+    .developer-copy{min-width:0;transform:translateZ(10px)}
+    .developer-copy h2{margin:0 0 7px;font-size:12px;color:#bca9ff}
+    .developer-copy strong{display:block;margin-bottom:8px;font-size:22px}
+    .developer-copy p{margin:0;color:#a7a7b0;font-size:12px;line-height:1.8}
+    .like-button{min-height:34px;padding:0 11px;border:1px solid #373840;border-radius:11px;background:#1b1c22;color:#aeb0b9;font-size:12px;cursor:pointer;transition:transform .18s,border-color .18s,color .18s,background .18s}
+    .like-button:hover{transform:translateY(-2px);border-color:#e776a0;color:#ff9cba}
+    .like-button.liked{border-color:#723d50;background:#2c1821;color:#ff7ca6}
+    .gradient-settings{margin-top:14px;padding:12px;border:1px solid #2a2b31;background:#0d0e12}
+    .gradient-option{display:flex;align-items:center;gap:9px;color:#d3d3d9;font-size:12px;cursor:pointer}
+    .gradient-option input{width:16px;height:16px;accent-color:#c38cff}
+    .gradient-colors{display:flex;align-items:center;gap:8px;margin-top:11px}.gradient-colors label{display:flex;align-items:center;gap:6px;margin:0;color:#92939b;font-size:10px}.gradient-colors input{width:31px;height:26px;padding:2px;border:1px solid #3a3b42;background:#17181d;cursor:pointer}
+    @keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .member .profile-top{gap:10px}.member .mini-logo{width:52px;height:52px;border-radius:13px}.member .profile-about{margin:13px 0 12px;min-height:42px}
+    .empty{grid-column:1/-1;padding:34px 18px;text-align:center;border:1px dashed #34353c;border-radius:18px;color:#85868e;font-size:13px;line-height:1.7}
+    .empty strong{display:block;margin-bottom:5px;color:#d7d7dc;font-size:15px}
+    .foot{padding:23px 0 30px;border-top:1px solid #ffffff12;color:#9697a2;font-size:11px;line-height:1.7;letter-spacing:.12em;text-align:center}
+    .toast{position:fixed;left:50%;bottom:22px;z-index:10;max-width:calc(100% - 30px);padding:11px 16px;border:1px solid #ffffff24;border-radius:13px;background:#25262c;color:#f5f5f7;box-shadow:0 12px 30px #0009;font-size:12px;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s,transform .2s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .duplicate-alert{position:fixed;top:14px;left:50%;z-index:20;display:flex;align-items:center;gap:11px;width:max-content;max-width:calc(100% - 24px);padding:11px 16px 11px 11px;border:2px solid #fb5268;border-radius:3px;background:#211116;color:#ffe9ed;box-shadow:0 7px 28px #000a,0 0 0 2px #fb526822;font-size:13px;text-shadow:.35px 0 currentColor,-.35px 0 currentColor;opacity:0;visibility:hidden;transform:translate(-50%,-20px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+    .duplicate-alert.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+    .duplicate-x{width:27px;height:27px;flex:none;display:grid;place-items:center;border:2px solid #ff5369;border-radius:2px;color:#ff5369;font-size:18px;line-height:1;text-shadow:none;box-shadow:inset 0 0 0 1px #ff536944,0 0 12px #ff536933}
+    @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) 300px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){.wrap{width:min(100% - 26px,1120px)}.top{height:60px}.hero{padding:55px 0 31px}.search-page{padding:48px 0 60px}.layout{grid-template-columns:1fr;gap:13px}.preview-panel{position:static;grid-row:1}.form-panel{grid-row:2}.grid{grid-template-columns:1fr 1fr}.profile-card:hover,.member:hover{transform:none}}
+    @media(max-width:430px){.hero p{font-size:14px}.form-panel{padding:17px}.panel-head h2{font-size:17px}.live{font-size:9px;padding:6px 7px}.logo-editor{padding:11px;gap:10px}.logo-preview{width:70px;height:70px}.grid{grid-template-columns:1fr}.member{min-height:0}.community-head{align-items:start;flex-direction:column}}
+    @media(max-width:430px){.developer-profile{gap:13px;padding:15px}.developer-avatar{width:82px;height:92px}.developer-copy strong{font-size:19px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+    *{border-radius:0!important}
+    .panel,.member,.profile-card,.developer-dialog,.developer-profile,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.logo-upload,.privacy-note,.empty,input[type=text],input[type=url],input[type=search],textarea,.toast,.duplicate-alert{box-shadow:3px 3px 0 #050609,6px 6px 0 #29243a!important}
+    .panel,.member,.profile-card,.developer-profile,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.logo-upload,.privacy-note,.empty,input[type=text],input[type=url],input[type=search],textarea{outline:1px solid #242633;outline-offset:-5px}
+    .btn:hover{transform:perspective(500px) translateY(-3px) rotateX(4deg);box-shadow:3px 7px 0 #050609,6px 10px 0 #29243a!important}
+    .btn:active{transform:perspective(500px) translateY(1px) rotateX(-2deg);box-shadow:2px 2px 0 #050609!important}
+    .developer-profile:hover{box-shadow:3px 7px 0 #050609,6px 10px 0 #29243a!important}
+    .developer-dialog{border-radius:0!important}
+    .detail-dialog{position:fixed;inset:0;width:min(640px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #7163a6;background:#0d0e13;color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #29243a}
+    .detail-dialog[open]{animation:detail-window-in .22s steps(5,end) both}
+    .detail-dialog::backdrop{background:#030409d9;backdrop-filter:blur(4px)}
+    @keyframes detail-window-in{from{opacity:0;transform:translateY(-9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .detail-window{position:relative;padding:25px}
+    .detail-close{position:absolute;top:13px;right:13px;width:34px;height:34px;border:2px solid #55505f;background:#19191f;color:#fff;font:inherit;font-size:21px;cursor:pointer}
+    .detail-header{display:flex;align-items:center;gap:16px;padding:5px 45px 17px 0;border-bottom:1px solid #34313f}
+    .detail-avatar{position:relative;width:88px;height:88px;flex:none;object-fit:cover;overflow:hidden;border:2px solid #8170ca;box-shadow:3px 3px 0 #050609,6px 6px 0 #29243a}
+    .detail-avatar img{width:100%;height:100%;display:block;object-fit:cover}
+    .detail-header h2{margin:0 0 5px;font-size:23px}.detail-header p{margin:0;color:#aaa5b5;font-size:11px}
+    .detail-about{margin:18px 0;color:#dedbe7;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+    .detail-section{margin-top:20px;padding-top:16px;border-top:1px solid #34313f}
+    .detail-section h3{margin:0 0 12px;font-size:15px}
+    .comment-list{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+    .comment-item{padding:10px;border:1px solid #33313b;background:#14141a;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+    .comment-item b{display:block;margin-bottom:3px;color:#c6b8ff;font-size:10px}
+    .detail-dialog input[type=text],.detail-dialog textarea{border:2px solid #34323d;background:#08090d;color:#eee;padding:11px;font:inherit;font-size:12px}
+    .detail-dialog textarea{min-height:76px;resize:vertical}
+    .comment-form{display:grid;gap:9px}
+    .comment-form .btn{justify-self:end}
+    .comment-note{margin:9px 0 0;color:#83818b;font-size:10px}
+    .compat-dialog{position:fixed;inset:0;width:min(680px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #6c5d9c;background:#0d0e13;color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #29243a}
+    .compat-dialog::backdrop{background:#030409d9;backdrop-filter:blur(4px)}
+    .compat-inner{position:relative;padding:26px}
+    .compat-title{margin:0 48px 8px 0;font-size:23px}
+    .compat-caption{margin:0 0 19px;color:#aaa5b5;font-size:12px}
+    .device-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .device-card{display:grid;justify-items:center;gap:8px;padding:12px 7px;border:2px solid #33313d;background:#14151b;font-size:10px;box-shadow:3px 3px 0 #050609,6px 6px 0 #29243a}
+    .device-icon{position:relative;width:68px;height:58px;background:#10121a;overflow:hidden}
+    .device-icon i{position:absolute;display:block}
+    .device-tv i{left:9px;top:7px;width:44px;height:34px;border:4px solid #9adfff;background:#202d47;box-shadow:inset 0 0 0 3px #6178a6}
+    .device-tv:before{content:"";position:absolute;left:27px;bottom:8px;width:12px;height:5px;background:#b3c9e8;box-shadow:-7px 5px 0 #b3c9e8,7px 5px 0 #b3c9e8}
+    .device-fridge i{left:21px;top:3px;width:27px;height:50px;border:4px solid #bed5e8;background:#354054;box-shadow:inset 0 19px 0 #354054,inset 0 22px 0 #bed5e8}
+    .device-fridge:before{content:"";position:absolute;right:21px;top:16px;width:3px;height:8px;background:#91d6ff;box-shadow:0 17px 0 #91d6ff}
+    .device-microwave i{left:8px;top:12px;width:51px;height:34px;border:4px solid #d0b77e;background:#35312a}
+    .device-microwave:before{content:"";position:absolute;left:15px;top:19px;width:30px;height:20px;background:#6c8790;border:2px solid #bbc5c1}
+    .device-microwave:after{content:"";position:absolute;right:10px;top:19px;width:3px;height:3px;background:#ffd073;box-shadow:0 7px 0 #ffd073,0 14px 0 #ffd073}
+    .device-laptop i{left:14px;top:4px;width:40px;height:34px;border:4px solid #a7c9ff;background:#26334a}
+    .device-laptop:before{content:"";position:absolute;left:8px;bottom:8px;width:53px;height:6px;background:#a7c9ff;box-shadow:0 4px 0 #647da8}
+    .device-phone i{left:23px;top:2px;width:24px;height:52px;border:4px solid #d0a9ff;background:#30304b}
+    .device-phone:before{content:"";position:absolute;left:31px;top:8px;width:8px;height:2px;background:#d8ceef;box-shadow:0 38px 0 #d8ceef}
+    .device-console i{left:8px;top:17px;width:52px;height:29px;border:4px solid #a9e5bc;background:#283d31}
+    .device-console:before{content:"";position:absolute;left:17px;top:27px;width:5px;height:5px;background:#d8e7da;box-shadow:8px 0 0 #d8e7da,27px 0 0 #ff9aaa,35px 0 0 #91d6ff}
+    .device-camera i{left:14px;top:15px;width:43px;height:32px;border:4px solid #e7c9a4;background:#33313b}
+    .device-camera:before{content:"";position:absolute;left:26px;top:22px;width:16px;height:16px;border:4px solid #a9d7ef;border-radius:50%!important;background:#27344a}
+    .device-camera:after{content:"";position:absolute;left:22px;top:10px;width:14px;height:5px;background:#e7c9a4}
+    .device-radio i{left:12px;top:12px;width:45px;height:38px;border:4px solid #e2a6a6;background:#412f3d}
+    .device-radio:before{content:"";position:absolute;left:20px;top:21px;width:26px;height:17px;border:3px solid #a9d7ef;background:#263445}
+    .device-radio:after{content:"";position:absolute;right:13px;top:18px;width:4px;height:4px;background:#ffd073;box-shadow:0 9px 0 #ffd073,0 18px 0 #ffd073}
+    .compat-footer{margin:18px 0 0;padding:14px;border:2px solid #8673ca;background:#211b31;color:#e4dbff;text-align:center;font-size:16px;box-shadow:3px 3px 0 #050609,6px 6px 0 #29243a}
+    .secret-dog{position:fixed;right:18px;bottom:-66px;z-index:12;width:84px;height:128px;padding:0;border:0;background:transparent;cursor:pointer;transition:bottom .28s steps(4,end);touch-action:manipulation}
+    .secret-dog img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(3px 3px 0 #08090d)}
+    .secret-dog.found{bottom:8px}
+    .secret-dog.shake img{animation:dog-shiver .52s steps(6,end)}
+    @keyframes dog-shiver{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-3px,1px) rotate(-4deg)}40%{transform:translate(4px,-1px) rotate(4deg)}60%{transform:translate(-3px,0) rotate(-3deg)}80%{transform:translate(2px,1px) rotate(2deg)}}
+    .dog-bubble{position:absolute;right:55px;bottom:98px;width:max-content;max-width:min(230px,calc(100vw - 110px));padding:12px 15px;border:4px solid #111;background:#fff;color:#111;font-size:13px;line-height:1.4;box-shadow:4px 4px 0 #000;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .15s,transform .15s,visibility .15s}
+    .dog-bubble:after{content:"";position:absolute;right:14px;bottom:-11px;width:12px;height:12px;background:#fff;border-right:4px solid #111;border-bottom:4px solid #111;transform:rotate(45deg)}
+    .secret-dog.found .dog-bubble{opacity:1;visibility:visible;transform:translateY(0)}
+    @media(prefers-reduced-motion:reduce){.secret-dog,.dog-bubble{transition:none}.secret-dog.shake img{animation:none}}
+    @media(max-width:430px){.detail-window{padding:18px}.detail-avatar{width:70px;height:70px}.detail-header h2{font-size:19px}}
+    @media(max-width:430px){.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compat-inner{padding:19px}.compat-title{font-size:19px}}
+    /* 튀어나오거나 기울어지는 느낌 없이, 얇고 옅은 테두리만 사용합니다. */
+    .panel,.member,.profile-card,.developer-dialog,.developer-profile,.logo-editor,.logo-preview,.mini-logo,.account-link,.search-box input,.btn,.like-button,.logo-upload,.privacy-note,.empty,input[type=text],input[type=url],input[type=search],textarea,.detail-dialog,.detail-avatar,.compat-dialog,.device-card,.gradient-settings{border-color:rgba(255,255,255,.22)!important;outline:0!important;box-shadow:none!important;transform:none!important}
+    .btn:hover,.btn:active,.profile-card:hover,.member:hover,.developer-profile:hover,.logo-editor:focus-within .logo-preview,.profile-card:hover .mini-logo,.developer-profile:hover .developer-avatar,.developer-close:hover,.like-button:hover{transform:none!important;box-shadow:none!important}
+    .member{animation:none!important}
+    .developer-avatar,.secret-dog img{filter:none!important}
+    .detail-dialog[open],.developer-dialog[open]{animation:dialog-fade-in .18s ease-out both}
+    @keyframes dialog-fade-in{from{opacity:0}to{opacity:1}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#home">소개</a>
+    <nav class="top-actions" aria-label="바로가기"><button class="btn" type="button" id="openDeveloper">개발자 소개</button><button class="btn" type="button" id="openCompatibility">호환기기</button><a class="btn primary" href="#write">자기소개 등록</a></nav>
+  </header>
+  <main id="top" class="wrap">
+    <section class="page search-page" id="homePage">
+      <h1>소개</h1>
+      <p class="search-lead">이름을 검색해 소개를 찾아보세요.</p>
+        <div class="search-box"><input id="nameSearch" type="search" placeholder="이름으로 검색" aria-label="이름으로 검색" autocomplete="off"></div>
+      <section class="community" id="people">
+        <div class="community-head"><div><h2>인기 소개</h2><p id="searchStatus">좋아요가 많은 순서로 보여드립니다.</p></div><span class="count" id="profileCount">0명</span></div>
+        <div class="grid" id="profileGrid"><div class="empty" id="emptyState"><strong>아직 소개가 없습니다.</strong>먼저 자기소개를 등록해 보세요.</div></div>
+      </section>
+    </section>
+
+    <section class="page" id="writePage" hidden>
+      <div class="community-head" style="margin:42px 0 20px"><div><h2>자기소개 등록</h2><p>소개를 작성해 등록해 주세요.</p></div><a class="btn" href="#home">소개로 돌아가기</a></div>
+      <section class="layout" id="make" aria-label="자기소개 작성">
+      <form class="panel form-panel" id="profileForm">
+        <div class="panel-head"><div><h2>자기소개 작성</h2><p>현재는 미리보기만 가능합니다. 새로고침하면 등록한 내용이 사라집니다.</p></div><span class="live" id="connectionState">연결 준비 중</span></div>
+        <div class="field"><label for="nickname">이름 또는 닉네임 <span class="hint">최대 18자</span></label><input id="nickname" name="nickname" type="text" maxlength="18" placeholder="예: 베이스" autocomplete="nickname" required></div>
+        <div class="field"><label for="about">자기소개 <span class="hint">최대 110자</span></label><textarea id="about" name="about" maxlength="110" placeholder="좋아하는 것이나 요즘 관심 있는 내용을 적어주세요." required></textarea></div>
+        <div class="field"><label for="interest">좋아해요 <span class="hint">최대 24자</span></label><input id="interest" name="interest" type="text" maxlength="24" placeholder="예: 게임, 그림, 강아지"></div>
+        <input id="accountName" name="accountName" type="hidden">
+        <div class="field"><label for="accountUrl">계정 링크 <span class="hint">선택</span></label><div class="account-login-row"><input id="accountUrl" name="accountUrl" type="url" maxlength="300" placeholder="https://... 계정 링크"><button class="btn" type="button" id="discordLogin">디스코드 로그인</button></div><p class="logo-file-note">GitHub 링크를 입력하면 이름을 자동으로 찾아드립니다. Discord는 로그인 후 확인하실 수 있습니다.</p></div>
+        <div class="gradient-settings"><label class="gradient-option"><input id="gradientText" name="gradientText" type="checkbox"> 그라데이션 적용</label><div class="gradient-colors" aria-label="이름 그라데이션 색 고르기"><label>색 1 <input id="gradientColor1" type="color" value="#ff7aab" aria-label="그라데이션 첫 번째 색"></label><label>색 2 <input id="gradientColor2" type="color" value="#ffcf70" aria-label="그라데이션 두 번째 색"></label><label>색 3 <input id="gradientColor3" type="color" value="#9de8ff" aria-label="그라데이션 세 번째 색"></label></div></div>
+        <div class="field">
+          <span class="field-label">사진을 로고로 쓰기</span>
+          <div class="logo-editor">
+            <div class="logo-controls">
+              <label class="logo-upload" for="logoFile">사진 선택<input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+              <p class="logo-file-note" id="logoFileNote">사진은 선택 사항입니다 · PNG, JPG, WebP · 2MB 이하</p>
+            </div>
+            <div class="logo-preview" id="logoPreview" aria-label="사진 또는 기본 사람 그림 미리보기"></div>
+          </div>
+        </div>
+        <div class="privacy-note"><b>사진을 올리기 전에 확인해 주세요.</b> 사진은 누구나 볼 수 있습니다. 얼굴, 학교 이름, 전화번호 등 개인정보가 나온 사진은 올리지 마세요.</div>
+        <button class="btn primary submit" type="submit">미리보기 등록 <span aria-hidden="true">↗</span></button>
+      </form>
+
+      <aside class="panel preview-panel" aria-label="자기소개 미리보기">
+        <div class="preview-title"><span>미리보기</span><span>바로 반영</span></div>
+        <div class="profile-card" id="profilePreview">
+          <div class="profile-top"><div class="mini-logo" id="previewLogo"></div><div class="profile-name"><b id="previewName">이름 또는 닉네임</b><span>자기소개</span></div></div>
+          <p class="profile-about" id="previewAbout">소개를 적으면 여기에 표시됩니다.</p>
+          <div class="tags"><span class="tag" id="previewInterest">좋아해요</span></div>
+          <a class="account-link" id="previewAccount" hidden target="_blank" rel="noopener noreferrer"></a>
+          <div class="profile-bottom"><span>자기소개</span><span>방금 등록됨</span></div>
+        </div>
+      </aside>
+      </section>
+    </section>
+  </main>
+  <dialog class="developer-dialog" id="developerDialog" aria-labelledby="developerTitle"><section class="developer-profile"><button class="developer-close" id="closeDeveloper" type="button" aria-label="닫기">×</button><img class="developer-avatar" src="assets/base-profile.png" alt="베이스의 강아지 사진"><div class="developer-copy"><h2 id="developerTitle">개발자 소개</h2><strong>베이스</strong><p>안녕하세요, 베이스입니다. 윈도우 버전과 로고가 어떻게 바뀌었는지 정리한 사이트를 만들었습니다. 웹사이트 꾸미는 것도 좋아합니다.</p></div></section></dialog>
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailName"><div class="detail-window"><button class="detail-close" id="closeDetail" type="button" aria-label="닫기">×</button><div class="detail-header"><div class="detail-avatar" id="detailAvatar"></div><div><p id="detailRank"></p><h2 id="detailName"></h2><p>자기소개</p></div></div><p class="detail-about" id="detailAbout"></p><div id="detailInterest" class="tag" hidden></div><a class="account-link" id="detailAccount" hidden target="_blank" rel="noopener noreferrer"></a><section class="detail-section"><h3>댓글 <span id="commentCount">0</span></h3><ul class="comment-list" id="commentList"></ul><p class="comment-note" id="noComments">아직 댓글이 없습니다. 첫 댓글을 남겨주세요.</p><form id="commentForm" class="comment-form"><input id="commentName" type="text" maxlength="18" placeholder="닉네임" aria-label="닉네임"><textarea id="commentText" maxlength="200" placeholder="댓글을 적어주세요." required></textarea><button class="btn primary" type="submit">댓글 달기</button></form><p class="comment-note">댓글은 미리보기로만 표시됩니다. 새로고침하면 사라집니다.</p></section></div></dialog>
+  <dialog class="compat-dialog" id="compatDialog" aria-labelledby="compatTitle"><div class="compat-inner"><button class="detail-close" id="closeCompat" type="button" aria-label="닫기">×</button><h2 class="compat-title" id="compatTitle">호환기기</h2><p class="compat-caption">여러 기기에서 편하게 이용하실 수 있습니다.</p><div class="device-grid"><div class="device-card"><div class="device-icon device-tv"><i></i></div><span>TV</span></div><div class="device-card"><div class="device-icon device-fridge"><i></i></div><span>냉장고</span></div><div class="device-card"><div class="device-icon device-microwave"><i></i></div><span>전자레인지</span></div><div class="device-card"><div class="device-icon device-laptop"><i></i></div><span>노트북</span></div><div class="device-card"><div class="device-icon device-phone"><i></i></div><span>휴대폰</span></div><div class="device-card"><div class="device-icon device-console"><i></i></div><span>게임기</span></div><div class="device-card"><div class="device-icon device-camera"><i></i></div><span>카메라</span></div><div class="device-card"><div class="device-icon device-radio"><i></i></div><span>라디오</span></div></div><p class="compat-footer">모든 기기 지원 가능</p></div></dialog>
+  <button class="secret-dog" id="secretDog" type="button" aria-label="숨은 강아지를 찾아보세요"><span class="dog-bubble" role="status">아, 왜 만지세요!</span><img src="assets/base-profile.png" alt=""></button>
+  <footer class="wrap foot">Copyright © 2026 EXE Community All rights reserved</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="duplicate-alert" id="duplicateAlert" role="alert" aria-live="assertive"><span class="duplicate-x" aria-hidden="true">×</span><span>이 이름은 이미 사용 중입니다!</span></div>
+  <script>
+    (()=>{
+      const cfg=window.PROFILE_CONFIG||{};
+      const url=cfg.supabaseUrl||'';
+      const key=cfg.supabaseAnonKey||'';
+      const connected=Boolean(window.supabase&&url.startsWith('https://')&&key&&key!=='YOUR_SUPABASE_ANON_KEY');
+      const client=connected?window.supabase.createClient(url,key):null;
+      const form=document.querySelector('#profileForm');
+      const grid=document.querySelector('#profileGrid');
+      const empty=document.querySelector('#emptyState');
+      const searchInput=document.querySelector('#nameSearch');
+      const state=document.querySelector('#connectionState');
+      const toast=document.querySelector('#toast');
+      const developerDialog=document.querySelector('#developerDialog');
+      const detailDialog=document.querySelector('#detailDialog');
+      const compatDialog=document.querySelector('#compatDialog');
+      const duplicateAlert=document.querySelector('#duplicateAlert');
+      const nicknameInput=document.querySelector('#nickname');
+      const logoFile=document.querySelector('#logoFile');
+      const logoPreview=document.querySelector('#logoPreview');
+      const previewLogo=document.querySelector('#previewLogo');
+      const logoFileNote=document.querySelector('#logoFileNote');
+      const submitButton=form.querySelector('[type="submit"]');
+      let selectedLogo=null;
+      let discordIdentity=null;
+      try{discordIdentity=JSON.parse(sessionStorage.getItem('intro-board-discord-user')||'null')}catch{sessionStorage.removeItem('intro-board-discord-user')}
+      state.textContent=connected?'온라인':'미리보기';
+      if(connected)state.classList.add('connected');
+      let profiles=[];
+      let activeProfile=null;
+      let likedIds=connected?new Set(JSON.parse(localStorage.getItem('intro-board-likes')||'[]').map(String)):new Set();
+      let visitorId=connected?localStorage.getItem('intro-board-visitor'):null;
+      if(!visitorId){visitorId=crypto.randomUUID?.()||`visitor-${Date.now()}-${Math.random().toString(36).slice(2)}`;if(connected)localStorage.setItem('intro-board-visitor',visitorId)}
+      let nameCheckTimer;
+      let nameCheckVersion=0;
+      let duplicateTimer;
+      const profileData=()=>({nickname:document.querySelector('#nickname').value.trim(),about:document.querySelector('#about').value.trim(),interest:cleanInterest(document.querySelector('#interest').value),account_name:document.querySelector('#accountName').value.trim(),account_url:document.querySelector('#accountUrl').value.trim(),gradient_text:document.querySelector('#gradientText').checked,gradient_colors:['#gradientColor1','#gradientColor2','#gradientColor3'].map(selector=>document.querySelector(selector).value).join(',')});
+      function cleanInterest(value){return value.trim().replace(/[을를]\s*$/,'')}
+      function safeAccountUrl(value){try{const parsed=new URL(value);return parsed.protocol==='https:'?parsed.href:''}catch{return ''}}
+      function applyNameGradient(el,enabled,colorString){const colors=String(colorString||'').split(',').map(color=>color.trim()).filter(color=>/^#[\da-f]{6}$/i.test(color));const palette=colors.length===3?colors:['#ff7aab','#ffcf70','#9de8ff'];el.classList.toggle('gradient-text',Boolean(enabled));if(enabled)el.style.setProperty('--name-gradient',`linear-gradient(100deg,${palette[0]},${palette[1]},${palette[2]},${palette[0]})`);else el.style.removeProperty('--name-gradient')}
+      async function findAccountIdentity(value){const parsed=new URL(value);if(['www.github.com','github.com'].includes(parsed.hostname.toLowerCase())){const login=parsed.pathname.split('/').filter(Boolean)[0];if(!login)return null;const response=await fetch(`https://api.github.com/users/${encodeURIComponent(login)}`,{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw new Error('GitHub 계정을 찾을 수 없습니다');const user=await response.json();return {name:user.name||user.login,aliases:[user.name,user.login].filter(Boolean),url:`https://github.com/${user.login}`}}if(['discord.com','www.discord.com'].includes(parsed.hostname.toLowerCase())){const match=parsed.pathname.match(/^\/users\/(\d+)/);if(!match)return null;if(!discordIdentity||String(discordIdentity.id)!==match[1])throw new Error('디스코드에 로그인해 본인 계정인지 확인해 주세요.');const name=discordIdentity.global_name||discordIdentity.username;return {name,aliases:[discordIdentity.global_name,discordIdentity.username].filter(Boolean),url:`https://discord.com/users/${discordIdentity.id}`}}return null}
+      async function beginDiscordLogin(){const clientId=cfg.discordClientId||'',redirectUri=cfg.discordRedirectUri||'';if(!clientId||!redirectUri){showToast('config.js에 디스코드 앱 ID와 이동 주소를 입력해 주세요.');return}try{const bytes=crypto.getRandomValues(new Uint8Array(48));const verifier=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));const challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');const stateValue=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('intro-board-discord-pkce',JSON.stringify({verifier,state:stateValue,redirectUri}));const params=new URLSearchParams({client_id:clientId,response_type:'code',redirect_uri:redirectUri,scope:'identify',state:stateValue,code_challenge:challenge,code_challenge_method:'S256'});location.href=`https://discord.com/oauth2/authorize?${params}`}catch(error){showToast('디스코드 로그인 준비에 실패했습니다.');console.error(error)}}
+      async function finishDiscordLogin(){const params=new URLSearchParams(location.search);const code=params.get('code');if(!code)return;const stateValue=params.get('state');let saved;try{saved=JSON.parse(sessionStorage.getItem('intro-board-discord-pkce')||'null')}catch{}if(!saved||!stateValue||saved.state!==stateValue){showToast('로그인 확인에 실패했습니다. 다시 로그인해 주세요.');history.replaceState({},'',location.pathname+'#write');return}sessionStorage.removeItem('intro-board-discord-pkce');try{const body=new URLSearchParams({client_id:cfg.discordClientId||'',grant_type:'authorization_code',code,redirect_uri:saved.redirectUri,code_verifier:saved.verifier});const tokenResponse=await fetch('https://discord.com/api/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!tokenResponse.ok)throw new Error('토큰 교환에 실패했습니다.');const token=await tokenResponse.json();const userResponse=await fetch('https://discord.com/api/v10/users/@me',{headers:{Authorization:`Bearer ${token.access_token}`}});if(!userResponse.ok)throw new Error('프로필을 가져오지 못했습니다.');const user=await userResponse.json();discordIdentity={id:user.id,username:user.username,global_name:user.global_name||''};sessionStorage.setItem('intro-board-discord-user',JSON.stringify(discordIdentity));document.querySelector('#accountName').value=discordIdentity.global_name||discordIdentity.username;document.querySelector('#accountUrl').value=`https://discord.com/users/${discordIdentity.id}`;updatePreview();history.replaceState({},'',location.pathname+'#write');setPage();showToast('디스코드 계정을 확인했습니다.')}catch(error){showToast('디스코드 로그인이 되지 않았습니다. 앱 설정을 확인해 주세요.');console.error(error);history.replaceState({},'',location.pathname+'#write')}}
+      function setPage(){const writing=location.hash==='#write';document.querySelector('#homePage').hidden=writing;document.querySelector('#writePage').hidden=!writing;window.scrollTo({top:0,behavior:'smooth'})}
+      function showDuplicate(){duplicateAlert.classList.add('show');clearTimeout(duplicateTimer);duplicateTimer=setTimeout(()=>duplicateAlert.classList.remove('show'),1500)}
+      function hideDuplicate(){duplicateAlert.classList.remove('show');clearTimeout(duplicateTimer)}
+      async function nameIsTaken(value){const name=value.trim();if(!name)return false;const normalized=name.toLocaleLowerCase('ko');if(profiles.some(p=>p.nickname.toLocaleLowerCase('ko')===normalized))return true;if(connected){const {data,error}=await client.from('profiles').select('id').ilike('nickname',name.replace(/[\\%_]/g,'\\$&')).limit(1);if(error)throw error;return Boolean(data?.length)}return false}
+      function checkNameAfterTyping(){clearTimeout(nameCheckTimer);const version=++nameCheckVersion;const value=nicknameInput.value.trim();if(!value){hideDuplicate();return}nameCheckTimer=setTimeout(async()=>{try{const taken=await nameIsTaken(value);if(version!==nameCheckVersion)return;if(taken)showDuplicate();else hideDuplicate()}catch(error){console.error(error)}},240)}
+      function setLogo(el,src){el.replaceChildren();if(src){const img=document.createElement('img');img.src=src;img.alt='';el.append(img)}else{const avatar=document.createElement('span');avatar.className='avatar-placeholder';avatar.setAttribute('aria-hidden','true');el.append(avatar)}}
+      function updatePreview(){
+        const p=profileData();
+        document.querySelector('#previewName').textContent=p.nickname||'이름 또는 닉네임';
+        document.querySelector('#previewAbout').textContent=p.about||'소개를 적으면 여기에 표시됩니다.';
+        document.querySelector('#previewInterest').textContent=p.interest?likedPhrase(p.interest):'좋아해요';
+        applyNameGradient(document.querySelector('#previewName'),p.gradient_text,p.gradient_colors);
+        const account=document.querySelector('#previewAccount');const accountUrl=safeAccountUrl(p.account_url);account.hidden=!accountUrl;account.href=accountUrl;account.textContent=accountUrl?`계정 보기 · ${p.account_name||'계정 링크'}`:'';
+        const imageUrl=selectedLogo?.dataUrl||'';
+        setLogo(previewLogo,imageUrl);
+        setLogo(logoPreview,imageUrl);
+      }
+      function card(p){
+        const item=document.createElement('article');item.className='member';item.tabIndex=0;item.setAttribute('aria-label',`${p.nickname} 상세 소개 보기`);
+        const top=document.createElement('div');top.className='profile-top';
+        const logo=document.createElement('div');logo.className='mini-logo';
+        setLogo(logo,p.logo_url);
+        const identity=document.createElement('div');identity.className='profile-name';
+        const name=document.createElement('b');name.textContent=p.nickname;
+        applyNameGradient(name,p.gradient_text,p.gradient_colors);
+        const label=document.createElement('span');label.textContent='자기소개';identity.append(name,label);top.append(logo,identity);
+        const about=document.createElement('p');about.className='profile-about';about.textContent=p.about;
+        const tags=document.createElement('div');tags.className='tags';if(p.interest){const tag=document.createElement('span');tag.className='tag';tag.textContent=likedPhrase(p.interest);tags.append(tag)}
+        let accountLink=null;const accountUrl=safeAccountUrl(p.account_url||'');if(accountUrl){accountLink=document.createElement('a');accountLink.className='account-link';accountLink.href=accountUrl;accountLink.target='_blank';accountLink.rel='noopener noreferrer';accountLink.textContent=`계정 보기 · ${p.account_name||'계정 링크'}`}
+        const footer=document.createElement('div');footer.className='member-footer';const like=document.createElement('button');like.type='button';like.className='like-button';const isLiked=likedIds.has(String(p.id));like.classList.toggle('liked',isLiked);like.setAttribute('aria-pressed',String(isLiked));like.setAttribute('aria-label',`${p.nickname} 소개 좋아요`);like.textContent=`${isLiked?'♥':'♡'} 좋아요 ${p.like_count||0}`;like.addEventListener('click',()=>toggleLike(p,like));footer.append(like);
+        item.append(top,about,tags);if(accountLink)item.append(accountLink);item.append(footer);item.addEventListener('click',event=>{if(event.target.closest('button,a'))return;openProfile(p)});item.addEventListener('keydown',event=>{if(event.target===item&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openProfile(p)}});return item;
+      }
+      function render(){const query=searchInput.value.trim().toLocaleLowerCase('ko');const rank=p=>p.nickname.trim()==='베이스'?0:p.nickname.trim()==='베이슷'?1:2;const shown=profiles.filter(p=>p.nickname.toLocaleLowerCase('ko').includes(query)).sort((a,b)=>rank(a)-rank(b)||(b.like_count||0)-(a.like_count||0)||new Date(b.created_at||0)-new Date(a.created_at||0));grid.replaceChildren();document.querySelector('#profileCount').textContent=`${shown.length}명`;document.querySelector('#searchStatus').textContent=query?`'${searchInput.value.trim()}' 검색 결과입니다.`:'인기 소개를 둘러보세요.';if(!shown.length){empty.querySelector('strong').textContent=query?'검색 결과가 없습니다.':'아직 소개가 없습니다.';empty.lastChild.textContent=query?'이름을 다시 확인해 주세요.':'먼저 자기소개를 등록해 보세요.';grid.append(empty);return}shown.forEach(p=>grid.append(card(p)))}
+      async function openProfile(profile){activeProfile=profile;setLogo(document.querySelector('#detailAvatar'),profile.logo_url);document.querySelector('#detailName').textContent=profile.nickname;applyNameGradient(document.querySelector('#detailName'),profile.gradient_text,profile.gradient_colors);document.querySelector('#detailAbout').textContent=profile.about;document.querySelector('#detailRank').textContent=`좋아요 ${profile.like_count||0}`;const interest=document.querySelector('#detailInterest');interest.hidden=!profile.interest;interest.textContent=profile.interest?likedPhrase(profile.interest):'';const account=document.querySelector('#detailAccount');const link=safeAccountUrl(profile.account_url||'');account.hidden=!link;account.href=link;account.textContent=link?`계정 보기 · ${profile.account_name||'계정 링크'}`:'';await loadComments(profile);renderComments();detailDialog.showModal()}
+      async function loadComments(profile){if(!connected||profile.previewOnly){profile.comments??=[];return}const {data,error}=await client.from('profile_comments').select('id,author_name,body,created_at').eq('profile_id',profile.id).order('created_at',{ascending:true});if(error){showToast('댓글을 불러오지 못했습니다.');console.error(error);profile.comments=[];return}profile.comments=(data||[]).map(row=>({id:row.id,name:row.author_name,text:row.body}))}
+      function renderComments(){const list=document.querySelector('#commentList');list.replaceChildren();const comments=activeProfile?.comments||[];document.querySelector('#commentCount').textContent=String(comments.length);document.querySelector('#noComments').hidden=comments.length>0;comments.forEach(comment=>{const item=document.createElement('li');item.className='comment-item';const author=document.createElement('b');author.textContent=comment.name||'익명';const text=document.createElement('span');text.textContent=comment.text;item.append(author,text);list.append(item)})}
+      const profanityPatterns=[/(?:시|씨)발/u,/ㅅ+ㅂ/u,/ㅂ+ㅅ/u,/병+신/u,/좆|좇/u,/개새끼|새끼/u,/지랄|ㅈㄹ/u,/미친놈/u,/느금마/u,/엠창/u];
+      function hasProfanity(text){const normalized=text.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu,'');return profanityPatterns.some(pattern=>pattern.test(normalized))}
+      async function toggleLike(profile,button){const id=String(profile.id);const wasLiked=likedIds.has(id);button.disabled=true;try{if(connected&&!profile.previewOnly){const likes=client.from('profile_likes');const result=wasLiked?await likes.delete().eq('profile_id',profile.id).eq('visitor_id',visitorId):await likes.insert({profile_id:profile.id,visitor_id:visitorId});if(result.error)throw result.error}else{if(wasLiked)likedIds.delete(id);else likedIds.add(id)}likedIds[wasLiked?'delete':'add'](id);profile.like_count=Math.max(0,(profile.like_count||0)+(wasLiked?-1:1));render();showToast(wasLiked?'좋아요를 취소했습니다.':`${profile.nickname}${objectParticle(profile.nickname)} 좋아해요!`)}catch(error){showToast('좋아요를 누르지 못했습니다. 잠시 후 다시 시도해 주세요.');console.error(error)}finally{button.disabled=false}}
+      function objectParticle(value){const last=[...value].at(-1)||'';const code=last.charCodeAt(0);return code>=0xac00&&code<=0xd7a3&&(code-0xac00)%28!==0?'을':'를'}
+      function likedPhrase(value){const cleaned=cleanInterest(value);return `${cleaned}${objectParticle(cleaned)} 좋아해요!`}
+      async function load(){
+        if(connected){try{const {data,error}=await client.from('profiles').select('id,nickname,about,interest,logo_url,account_name,account_url,created_at,gradient_text,gradient_colors').order('created_at',{ascending:false}).limit(60);if(error)throw error;profiles=data||[];const {data:likes,error:likesError}=await client.from('profile_likes').select('profile_id,visitor_id');if(likesError)throw likesError;const counts=new Map();likedIds=new Set();(likes||[]).forEach(row=>{const id=String(row.profile_id);counts.set(id,(counts.get(id)||0)+1);if(row.visitor_id===visitorId)likedIds.add(id)});profiles.forEach(p=>p.like_count=counts.get(String(p.id))||0);render();return}catch(error){showToast('목록을 불러오지 못했습니다. 설정을 확인해 주세요.');console.error(error);return}}
+        localStorage.removeItem('intro-board-demo');localStorage.removeItem('intro-board-likes');profiles=[];likedIds=new Set();render();
+      }
+      let toastTimer;
+      function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+      function prepareImage(file){return new Promise(async(resolve,reject)=>{try{const bitmap=await createImageBitmap(file);const size=512;const scale=Math.max(size/bitmap.width,size/bitmap.height);const sw=size/scale,sh=size/scale,sx=(bitmap.width-sw)/2,sy=(bitmap.height-sh)/2;const canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;canvas.getContext('2d').drawImage(bitmap,sx,sy,sw,sh,0,0,size,size);bitmap.close?.();canvas.toBlob(blob=>{if(!blob){reject(new Error('이미지 변환 실패'));return}resolve(blob)},'image/webp',.84)}catch(error){reject(error)}})}
+      function readDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})}
+      logoFile.addEventListener('change',async()=>{const file=logoFile.files?.[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)){showToast('PNG, JPG, WebP 사진만 사용할 수 있습니다.');logoFile.value='';return}if(file.size>2*1024*1024){showToast('2MB 이하의 사진을 선택해 주세요.');logoFile.value='';return}try{const blob=await prepareImage(file);const dataUrl=await readDataUrl(blob);selectedLogo={blob,dataUrl};logoFileNote.textContent=`${file.name} · 미리보기에 반영되었습니다`;updatePreview()}catch(error){showToast('사진을 읽지 못했습니다. 다른 사진을 선택해 주세요.');console.error(error)}});
+      searchInput.addEventListener('input',render);
+      document.querySelector('#openDeveloper').addEventListener('click',()=>developerDialog.showModal());
+      document.querySelector('#openCompatibility').addEventListener('click',()=>compatDialog.showModal());
+      document.querySelector('#closeCompat').addEventListener('click',()=>compatDialog.close());
+      compatDialog.addEventListener('click',event=>{if(event.target===compatDialog)compatDialog.close()});
+      document.querySelector('#discordLogin').addEventListener('click',beginDiscordLogin);
+      document.querySelector('#accountUrl').addEventListener('input',()=>{document.querySelector('#accountName').value='';updatePreview()});
+      document.querySelector('#accountUrl').addEventListener('blur',async event=>{const raw=event.target.value.trim();if(!raw)return;const valid=safeAccountUrl(raw);if(!valid)return;try{const identity=await findAccountIdentity(valid);if(!identity)return;const nameInput=document.querySelector('#accountName');if(nameInput.value.trim()&&!identity.aliases.some(name=>name.toLocaleLowerCase('ko')===nameInput.value.trim().toLocaleLowerCase('ko'))){showToast('이건 틀렸어요!');return}nameInput.value=identity.name;event.target.value=identity.url;updatePreview()}catch(error){showToast(error.message||'계정 이름을 확인하지 못했습니다.');console.error(error)}});
+      const secretDog=document.querySelector('#secretDog');let dogTimer;secretDog.addEventListener('click',()=>{secretDog.classList.add('found');secretDog.classList.remove('shake');void secretDog.offsetWidth;secretDog.classList.add('shake');clearTimeout(dogTimer);dogTimer=setTimeout(()=>secretDog.classList.remove('shake'),650)});
+      document.querySelector('#closeDeveloper').addEventListener('click',()=>developerDialog.close());
+      developerDialog.addEventListener('click',event=>{if(event.target===developerDialog)developerDialog.close()});
+      document.querySelector('#closeDetail').addEventListener('click',()=>detailDialog.close());
+      detailDialog.addEventListener('click',event=>{if(event.target===detailDialog)detailDialog.close()});
+      document.querySelector('#commentForm').addEventListener('submit',async event=>{event.preventDefault();if(!activeProfile)return;const name=document.querySelector('#commentName').value.trim()||'익명';const text=document.querySelector('#commentText').value.trim();if(!text)return;if(hasProfanity(name)||hasProfanity(text)){showToast('욕은 검열이 됩니다!');return}if(connected&&!activeProfile.previewOnly){const {error}=await client.from('profile_comments').insert({profile_id:activeProfile.id,visitor_id:visitorId,author_name:name,body:text});if(error){showToast('댓글을 등록하지 못했습니다.');console.error(error);return}await loadComments(activeProfile)}else{activeProfile.comments??=[];activeProfile.comments.push({name,text})}document.querySelector('#commentText').value='';renderComments();showToast('댓글을 등록했습니다!')});
+      window.addEventListener('hashchange',setPage);
+      document.querySelectorAll('#nickname,#about,#interest,#accountName,#accountUrl,#gradientText,#gradientColor1,#gradientColor2,#gradientColor3').forEach(el=>el.addEventListener('input',updatePreview));
+      document.querySelector('#interest').addEventListener('blur',event=>{event.target.value=cleanInterest(event.target.value);updatePreview()});
+      nicknameInput.addEventListener('input',()=>{updatePreview();checkNameAfterTyping()});
+      form.addEventListener('submit',async event=>{
+        event.preventDefault();let profile=profileData();
+        if(!profile.nickname||!profile.about){showToast('이름과 자기소개를 입력해 주세요.');return}
+        if(profile.account_url&&!safeAccountUrl(profile.account_url)){showToast('계정 링크는 https:// 주소로 입력해 주세요.');return}
+        if(profile.account_url){try{const identity=await findAccountIdentity(profile.account_url);if(identity){profile.account_name=identity.name;profile.account_url=identity.url;document.querySelector('#accountName').value=identity.name;document.querySelector('#accountUrl').value=identity.url;updatePreview()}else if(/(?:^|\.)discord\.com$/i.test(new URL(profile.account_url).hostname)){showToast('디스코드에 로그인해 이름을 확인해 주세요.');return}}catch(error){showToast(error.message||'계정 링크를 확인하지 못했습니다.');return}}
+        try{if(await nameIsTaken(profile.nickname)){showDuplicate();nicknameInput.focus();return}}catch(error){showToast('이름을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');console.error(error);return}
+        submitButton.disabled=true;submitButton.textContent='등록 중…';let uploadedPath='';
+        try{
+          profile.logo_url=null;
+          if(connected){
+            if(selectedLogo?.blob){uploadedPath=`${visitorId}/${crypto.randomUUID()}.webp`;const {error:uploadError}=await client.storage.from('profile-logos').upload(uploadedPath,selectedLogo.blob,{contentType:'image/webp',upsert:false});if(uploadError)throw uploadError;profile.logo_url=client.storage.from('profile-logos').getPublicUrl(uploadedPath).data.publicUrl}
+            const row={nickname:profile.nickname,about:profile.about,interest:profile.interest,account_name:profile.account_name,account_url:profile.account_url,logo_url:profile.logo_url,gradient_text:profile.gradient_text,gradient_colors:profile.gradient_colors};
+            const {data,error}=await client.from('profiles').insert(row).select('id,nickname,about,interest,account_name,account_url,logo_url,created_at,gradient_text,gradient_colors').single();if(error)throw error;profile={...data,like_count:0,comments:[],previewOnly:false};
+          }else{profile.id=`preview-${Date.now()}`;profile.logo_url=selectedLogo?.dataUrl||'';profile.previewOnly=true;profile.comments=[]}
+          profiles.unshift(profile);render();showToast(connected?'소개가 온라인에 등록되었습니다.':'미리보기에 등록했습니다. 새로고침하면 사라집니다.');form.reset();selectedLogo=null;logoFileNote.textContent='사진은 선택 사항입니다 · PNG, JPG, WebP · 2MB 이하';updatePreview();location.hash='#home';
+        }catch(error){if(uploadedPath)await client.storage.from('profile-logos').remove([uploadedPath]);if(error.code==='23505'){showDuplicate();nicknameInput.focus()}else{showToast(connected?'온라인 등록에 실패했습니다. Supabase 설정을 확인해 주세요.':'미리보기를 표시하지 못했습니다. 다시 시도해 주세요.');console.error(error)}}finally{submitButton.disabled=false;submitButton.innerHTML='미리보기 등록 <span aria-hidden="true">↗</span>'}
+      });
+      updatePreview();setPage();load();finishDiscordLogin();
+    })();
+  </script>
+</body>
+</html>
+
