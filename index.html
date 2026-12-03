@@ -162,15 +162,6 @@
     .auth-fields input:hover{transform:perspective(700px) translateY(-2px) translateZ(22px)}
     .auth-fields input:focus{transform:perspective(700px) translateZ(26px);border-color:#ffffff;box-shadow:4px 7px 0 #050609,8px 11px 0 #ffffff29,0 0 14px #ffffff24}
     .auth-fields input:active{transform:perspective(700px) translateY(2px) translateZ(4px)}
-    .pw-meter-wrap{display:grid;gap:6px;margin-top:2px;transform:translateZ(16px)}
-    .pw-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-    .pw-bar{height:6px;border:1px solid #ffffff38;background:#121319;transition:background .18s,border-color .18s,box-shadow .18s}
-    .pw-bars[data-level="1"] .pw-bar:nth-child(-n+1){background:#ffffff66;border-color:#ffffff;box-shadow:0 0 8px #ffffff44}
-    .pw-bars[data-level="2"] .pw-bar:nth-child(-n+2){background:#ffffff99;border-color:#ffffff;box-shadow:0 0 10px #ffffff55}
-    .pw-bars[data-level="3"] .pw-bar:nth-child(-n+3){background:#ffffffcc;border-color:#ffffff;box-shadow:0 0 12px #ffffff77}
-    .pw-bars[data-level="4"] .pw-bar:nth-child(-n+4){background:#ffffff;border-color:#ffffff;box-shadow:0 0 14px #ffffffaa}
-    .pw-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#b4b5c0;text-shadow:0 2px 0 #050609}
-    .pw-meta strong{font-weight:700;color:#ffffff;text-shadow:0 0 10px #ffffff44}
     .auth-actions{display:grid;gap:9px;margin-top:15px;transform-style:preserve-3d}
     .auth-switch{border:0;background:transparent;color:#ffffff;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;transform:translateZ(20px);transition:transform .14s ease,color .15s;text-shadow:0 2px 0 #050609,0 5px 12px #ffffff24}
     .auth-switch:hover{transform:translateZ(28px) translateY(-2px);color:#fff;text-shadow:0 0 12px #ffffff66}
@@ -277,18 +268,6 @@
       <div class="auth-fields">
         <input id="authEmail" type="email" autocomplete="email" placeholder="이메일 주소" aria-label="이메일" required>
         <input id="authPassword" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" required>
-        <div class="pw-meter-wrap" aria-live="polite">
-          <div class="pw-bars" id="pwBars" data-level="0" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-label="비밀번호 보안 강도">
-            <span class="pw-bar"></span>
-            <span class="pw-bar"></span>
-            <span class="pw-bar"></span>
-            <span class="pw-bar"></span>
-          </div>
-          <div class="pw-meta" id="pwMeta" data-level="0">
-            <span id="pwHint"></span>
-            <strong id="pwLevelText">0 / 4단계</strong>
-          </div>
-        </div>
       </div>
       <div class="auth-actions">
         <button class="btn primary" id="authSubmit" type="submit">로그인</button>
@@ -464,10 +443,6 @@
       const authStatus=document.querySelector('#authStatus');
       const authSubmit=document.querySelector('#authSubmit');
       const googleLoginButton=document.querySelector('#googleLoginButton');
-      const pwBars=document.querySelector('#pwBars');
-      const pwMeta=document.querySelector('#pwMeta');
-      const pwHint=document.querySelector('#pwHint');
-      const pwLevelText=document.querySelector('#pwLevelText');
       const logoutButton=document.querySelector('#logoutButton');
       const guestButton=document.querySelector('#guestButton');
       const guestLoginButton=document.querySelector('#guestLoginButton');
@@ -504,26 +479,6 @@
       let nameCheckVersion=0;
       let duplicateTimer;
 
-      function measurePasswordStrength(pw){
-        const value=String(pw||'');
-        if(!value)return {level:0,label:'0 / 4단계',hint:''};
-        const checks=[value.length>=8,/[A-Z]/.test(value),/[0-9]/.test(value),/[^A-Za-z0-9]/.test(value)];
-        const level=checks.filter(Boolean).length;
-        const labels=['약함','보통','괜찮음','좋음','완벽'];
-        return {level,label:`${level} / 4단계`,hint:labels[level]||''};
-      }
-      function updatePasswordMeter(){
-        const result=measurePasswordStrength(authPassword.value);
-        pwBars.dataset.level=String(result.level);
-        pwBars.setAttribute('aria-valuenow',String(result.level));
-        pwMeta.dataset.level=String(result.level);
-        pwLevelText.textContent=result.label;
-        pwHint.textContent=result.hint;
-        return result.level;
-      }
-      authPassword.addEventListener('input',updatePasswordMeter);
-      updatePasswordMeter();
-
       async function sendLoginEmailAlert(session,method){
         if(!session?.user?.email||!loginAlertEndpoint)return;
         const sessionKey=`${session.user.id}:${session.expires_at||''}:${method}`;
@@ -551,10 +506,25 @@
         }
       }
 
-      const profileData=()=>({nickname:document.querySelector('#nickname').value.trim(),about:document.querySelector('#about').value.trim(),interest:cleanInterest(document.querySelector('#interest').value),account_name:document.querySelector('#accountName').value.trim(),account_url:document.querySelector('#accountUrl').value.trim(),avatar_style:{sunglasses:document.querySelector('#avatarSunglasses').checked,hat:document.querySelector('#avatarHat').checked,background:document.querySelector('#avatarBackground').value},gradient_text:document.querySelector('#gradientText').checked,gradient_colors:['#gradientColor1','#gradientColor2','#gradientColor3'].map(selector=>document.querySelector(selector).value).join(',')});
+      const profileData=()=>({
+        nickname:document.querySelector('#nickname').value.trim(),
+        about:document.querySelector('#about').value.trim(),
+        interest:cleanInterest(document.querySelector('#interest').value),
+        account_name:document.querySelector('#accountName').value.trim(),
+        account_url:document.querySelector('#accountUrl').value.trim(),
+        avatar_style:{sunglasses:document.querySelector('#avatarSunglasses').checked,hat:document.querySelector('#avatarHat').checked,background:document.querySelector('#avatarBackground').value},
+        gradient_text:document.querySelector('#gradientText').checked,
+        gradient_colors:['#gradientColor1','#gradientColor2','#gradientColor3'].map(selector=>document.querySelector(selector).value).join(',')
+      });
       function cleanInterest(value){return value.trim().replace(/[을를]\s*$/,'')}
       function safeAccountUrl(value){try{const parsed=new URL(value);return parsed.protocol==='https:'?parsed.href:''}catch{return ''}}
-      function applyNameGradient(el,enabled,colorString){const colors=String(colorString||'').split(',').map(color=>color.trim()).filter(color=>/^#[\da-f]{6}$/i.test(color));const palette=colors.length===3?colors:['#ff7aab','#ffcf70','#9de8ff'];const loopColors=[palette[0],palette[1],palette[2],palette[0]].join(',');el.classList.toggle('gradient-text',enabled!==false);el.style.setProperty('--name-gradient',`linear-gradient(90deg,${loopColors})`)}
+      function applyNameGradient(el,enabled,colorString){
+        const colors=String(colorString||'').split(',').map(color=>color.trim()).filter(color=>/^#[\da-f]{6}$/i.test(color));
+        const palette=colors.length===3?colors:['#ff7aab','#ffcf70','#9de8ff'];
+        const loopColors=[palette[0],palette[1],palette[2],palette[0]].join(',');
+        el.classList.toggle('gradient-text',enabled!==false);
+        el.style.setProperty('--name-gradient',`linear-gradient(90deg,${loopColors})`);
+      }
       function normalizedName(value){return String(value||'').trim().toLocaleLowerCase('ko')}
       function setPresenceBadge(element,nickname){const online=onlineNicknames.has(normalizedName(nickname));element.textContent=online?'온라인':'오프라인';element.classList.toggle('is-online',online)}
       function startPresence(){if(!connected||presenceChannel||(!currentUser&&!guestMode))return;const presenceKey=currentUser?.id||`guest-${visitorId}`;presenceReady=false;presenceChannel=client.channel('profile-presence',{config:{private:true,presence:{key:presenceKey}}});presenceChannel.on('presence',{event:'sync'},()=>{const names=new Set();Object.values(presenceChannel.presenceState()).flat().forEach(payload=>(payload.nicknames||[]).forEach(name=>names.add(normalizedName(name))));onlineNicknames=names;render()}).subscribe(status=>{if(status==='SUBSCRIBED'){presenceReady=true;syncOwnPresence()}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){presenceReady=false;onlineNicknames=new Set();render()}})}
@@ -624,8 +594,6 @@
         const email=authEmail.value.trim();
         const password=authPassword.value;
         if(!email||!password)return;
-        const level=updatePasswordMeter();
-        if(level<3){authStatus.textContent='비밀번호 강도가 3단계 이상이어야 합니다.';authPassword.focus();return}
         authSubmit.disabled=true;
         authStatus.textContent=authMode==='signup'?'가입을 확인하는 중입니다...':'로그인하는 중입니다...';
         try{
@@ -633,7 +601,7 @@
             const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}${location.pathname}`}});
             if(error)throw error;
             if(data.session){authStatus.textContent='가입이 완료되었습니다.';applySession(data.session,'SIGNED_IN')}
-            else{authStatus.textContent='인증 메일을 보냈습니다. 메일 인증 후 로그인해 주세요.';authPassword.value='';updatePasswordMeter()}
+            else{authStatus.textContent='인증 메일을 보냈습니다. 메일 인증 후 로그인해 주세요.';authPassword.value=''}
           }else{
             const {data,error}=await client.auth.signInWithPassword({email,password});
             if(error)throw error;
