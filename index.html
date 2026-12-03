@@ -23,19 +23,12 @@
     .brand{display:flex;align-items:center;color:var(--text);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.03em;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 6px 0 #ffffff24,0 10px 18px #ffffff1f;transition:transform .16s}
     .brand:hover{transform:translateZ(32px) translateY(-2px)}
     .brand:active{transform:translateZ(6px) translateY(2px)}
-    .top-link{color:#b4b4bd;text-decoration:none;font-size:12px}.top-link:hover{color:#fff}
-    .hero{padding:76px 0 42px;max-width:730px;transform-style:preserve-3d}
-    .eyebrow{display:flex;align-items:center;gap:8px;color:#f5f5f7;font-size:12px;font-weight:700;letter-spacing:.04em}
-    .eyebrow i{width:6px;height:6px;border-radius:1px;background:#ffffff;box-shadow:0 0 14px #ffffffaa;transform:rotate(45deg)}
-    h1{margin:17px 0 13px;font-size:clamp(39px,7vw,68px);line-height:1.04;letter-spacing:-.075em;font-weight:690}
-    .hero p{max-width:630px;margin:0;color:#a7a7b0;font-size:16px;line-height:1.8;letter-spacing:-.015em}
-    .hero p strong{color:#ffffff;font-weight:650}
-    .hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
     .btn{min-height:43px;padding:0 17px;border-radius:13px;border:1px solid #ffffff24;background:#1a1b20;color:#f5f5f7;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:650;cursor:pointer;transform:perspective(600px) translateZ(18px);transform-style:preserve-3d;transition:transform .15s ease,border-color .2s,background .2s,box-shadow .15s ease;text-shadow:0 2px 0 #050609,0 4px 10px #ffffff26}
     .btn:hover{transform:perspective(600px) translateY(-4px) translateZ(28px) rotateX(2deg);border-color:#ffffff66;background:#22232a;box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff29,0 0 18px #ffffff24}
     .btn:active{transform:perspective(600px) translateY(3px) translateZ(2px) rotateX(-1deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #ffffff24!important}
     .btn.primary{background:#ffffff;color:#111216;border-color:#ffffff;text-shadow:0 1px 0 #ffffffaa;box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff33,0 0 16px #ffffff2e}
     .btn.primary:hover{background:#ffffff;box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff3b,0 0 22px #ffffff40}
+    .btn.google-btn{background:#181a22;color:#ffffff;border-color:#ffffff55}
     .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start;padding-bottom:76px;transform-style:preserve-3d}
     .panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,#15161b,#101115 70%);box-shadow:0 18px 50px #0005,inset 0 1px #ffffff14;transform:perspective(1100px) translateZ(14px);transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
     .panel:hover{transform:perspective(1100px) translateY(-4px) translateZ(24px) rotateX(.7deg) rotateY(-.7deg);box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff26,0 0 20px #ffffff1c}
@@ -60,17 +53,11 @@
     .logo-editor:hover{transform:perspective(700px) translateY(-2px) translateZ(22px) rotateX(.8deg)}
     .logo-editor:active{transform:perspective(700px) translateY(2px) translateZ(4px)}
     .logo-controls{min-width:0;flex:1;transform-style:preserve-3d}
-    .logo-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid #3a3b42;border-radius:10px;background:#1a1b20;color:#ddd;font-size:12px;cursor:pointer}
-    .logo-upload:hover{border-color:#ffffff;color:#fff}
-    .logo-upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     .logo-preview,.mini-logo{position:relative}
     .logo-preview{width:82px;height:82px;flex:none;display:grid;place-items:center;overflow:hidden;background:#17181d;border:1px solid #45464f;border-radius:17px;color:#85868e;font-size:12px;text-align:center;box-shadow:0 13px 22px #0009;transform:perspective(400px) rotateY(-2.5deg) rotateX(1.5deg) translateZ(24px);transition:transform .2s ease,box-shadow .2s ease}
     .logo-editor:hover .logo-preview,.logo-editor:focus-within .logo-preview{transform:perspective(400px) rotateY(-4.5deg) rotateX(2.5deg) translateZ(34px);box-shadow:0 18px 28px #ffffff24}
     .logo-preview img,.mini-logo img{width:100%;height:100%;display:block;object-fit:cover}
     .avatar-placeholder{position:absolute;inset:0;overflow:hidden;display:block;background:#151722}
-    .avatar-placeholder:before,.avatar-placeholder:after{content:"";position:absolute;left:50%;display:block;background:#a9b5ce;border:2px solid #7788ad;transform:translateX(-50%);box-shadow:3px 3px 0 #08090d}
-    .avatar-placeholder:before{top:12%;width:31%;height:31%;border-radius:50%!important}
-    .avatar-placeholder:after{bottom:-13%;width:58%;height:54%;border-radius:50%!important}
     .submit{width:100%;margin-top:18px}
     .preview-panel{position:sticky;top:18px;padding:19px}
     .preview-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;color:#9b9ca4;font-size:12px;font-weight:700;letter-spacing:.05em;transform:translateZ(22px);text-shadow:0 2px 0 #050609}
@@ -81,15 +68,16 @@
     .mini-logo{width:58px;height:58px;flex:none;overflow:hidden;display:grid;place-items:center;border:1px solid #ffffff36;background:#17181d;border-radius:15px;box-shadow:0 9px 18px #0008;transform:translateZ(28px);transition:transform .2s ease}
     .profile-card:hover .mini-logo,.member:hover .mini-logo{transform:translateZ(44px) rotate(-2deg) scale(1.04)}
     .profile-name{min-width:0;flex:1;transform:translateZ(26px);transform-style:preserve-3d}
+    @keyframes gradient-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
     .profile-name b{display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:15px;letter-spacing:-.035em;transform:translateZ(10px) skewX(-5deg);color:#f5f5f7;text-shadow:none!important;filter:none!important}
-    .profile-name b.gradient-text{color:transparent!important;background-image:var(--name-gradient,linear-gradient(90deg,#ff7aab 0%,#ffcf70 50%,#9de8ff 100%));background-size:100% 100%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text}
+    .profile-name b.gradient-text{color:transparent!important;background-image:var(--name-gradient,linear-gradient(90deg,#ff7aab 0%,#ffcf70 33%,#9de8ff 66%,#ff7aab 100%));background-size:240% 240%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text;animation:gradient-flow 3.2s linear infinite}
     .profile-name span{display:block;color:#90919a;font-size:12px;transform:translateZ(6px);text-shadow:0 2px 0 #050609}
     .presence-status{display:inline-flex!important;align-items:center;gap:5px;width:max-content;margin-top:5px;color:#9a9ba4!important;font-size:12px!important;white-space:nowrap;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
     .presence-status:before{content:"";width:7px;height:7px;border-radius:50%!important;background:#777982;box-shadow:0 0 0 2px #77798222}
     .presence-status.is-online{color:#ffffff!important}
     .presence-status.is-online:before{background:#ffffff;box-shadow:0 0 0 2px #ffffff38,0 0 10px #ffffffcc}
     .profile-about{position:relative;z-index:1;min-height:48px;margin:19px 0 16px;color:#c0c0c7;font-size:13px;line-height:1.75;overflow-wrap:anywhere;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 6px 14px #ffffff1f}
-    .gradient-text{display:inline-block;max-width:100%;color:transparent!important;background-image:var(--name-gradient,linear-gradient(90deg,#ff7aab 0%,#ffcf70 50%,#9de8ff 100%));background-size:100% 100%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text;text-shadow:none!important;filter:none!important}
+    .gradient-text{display:inline-block;max-width:100%;color:transparent!important;background-image:var(--name-gradient,linear-gradient(90deg,#ff7aab 0%,#ffcf70 33%,#9de8ff 66%,#ff7aab 100%));background-size:240% 240%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text;animation:gradient-flow 3.2s linear infinite;text-shadow:none!important;filter:none!important}
     .tags{display:flex;gap:6px;flex-wrap:wrap;transform:translateZ(20px)}
     .tag{padding:5px 9px;border:1px solid #ffffff1c;border-radius:99px;background:#ffffff12;color:#d6d6de;font-size:12px;text-shadow:0 2px 0 #050609;box-shadow:2px 2px 0 #050609;transition:transform .15s}
     .tag:hover{transform:translateZ(12px) translateY(-2px)}
@@ -168,13 +156,12 @@
     .auth-panel:hover{transform:perspective(900px) rotateX(0deg) translateY(-3px) translateZ(26px);box-shadow:5px 10px 0 #050609,10px 16px 0 #ffffff33,0 32px 90px #000d,0 0 32px #ffffff29}
     .auth-panel:active{transform:perspective(900px) translateY(2px) translateZ(6px)}
     .auth-panel h1{margin:0 0 9px;font-size:27px;letter-spacing:-.05em;transform:translateZ(28px);text-shadow:0 3px 0 #050609,0 7px 0 #ffffff24,0 12px 20px #ffffff22}
-    .auth-panel p,.auth-save-note{margin:0 0 14px;color:#a7a7b0;font-size:13px;line-height:1.7;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 5px 12px #ffffff1a}
+    .auth-panel p{margin:0 0 14px;color:#a7a7b0;font-size:13px;line-height:1.7;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 5px 12px #ffffff1a}
     .auth-fields{display:grid;gap:10px;transform-style:preserve-3d}
     .auth-fields input{width:100%;height:44px;padding:0 12px;border:1px solid #393a42;background:#0b0c10;color:#fff;font:inherit;font-size:13px;transform:perspective(700px) translateZ(16px);transition:transform .15s ease,border-color .18s,box-shadow .15s ease;text-shadow:0 2px 0 #050609}
     .auth-fields input:hover{transform:perspective(700px) translateY(-2px) translateZ(22px)}
     .auth-fields input:focus{transform:perspective(700px) translateZ(26px);border-color:#ffffff;box-shadow:4px 7px 0 #050609,8px 11px 0 #ffffff29,0 0 14px #ffffff24}
     .auth-fields input:active{transform:perspective(700px) translateY(2px) translateZ(4px)}
-    .auth-fields label{margin:0;color:#d3d3d9;font-size:12px;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
     .pw-meter-wrap{display:grid;gap:6px;margin-top:2px;transform:translateZ(16px)}
     .pw-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
     .pw-bar{height:6px;border:1px solid #ffffff38;background:#121319;transition:background .18s,border-color .18s,box-shadow .18s}
@@ -196,24 +183,21 @@
     .avatar-placeholder{background:#151722!important}
     .avatar-face{position:absolute;z-index:2;left:50%;top:13%;width:34%;height:34%;transform:translateX(-50%);border:2px solid #7788ad;border-radius:50%;background:#a9b5ce;box-shadow:2px 2px 0 #08090d}
     .avatar-body{position:absolute;z-index:1;left:50%;bottom:-13%;width:62%;height:55%;transform:translateX(-50%);border:2px solid #7788ad;border-radius:50% 50% 0 0;background:#a9b5ce;box-shadow:2px 2px 0 #08090d}
-    .avatar-placeholder:before,.avatar-placeholder:after{display:none!important}
     .avatar-glasses{position:absolute;z-index:4;left:50%;top:26%;display:flex;gap:2px;transform:translateX(-50%)}
     .avatar-glasses i{display:block;width:17px;height:10px;border:2px solid #151720;background:#161820;box-shadow:1px 1px 0 #000}
     .avatar-glasses:after{position:absolute;left:50%;top:4px;width:5px;height:2px;transform:translateX(-50%);background:#151720;content:""}
     .avatar-hat{position:absolute;z-index:5;left:50%;top:7%;width:42%;height:12%;transform:translateX(-50%);border:2px solid #171820;background:#d1ae69;box-shadow:2px 2px 0 #08090d}
     .avatar-hat:after{position:absolute;left:-15%;bottom:-4px;width:130%;height:4px;background:#171820;content:""}
     @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) 300px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:680px){.wrap{width:min(100% - 26px,1120px)}.top{height:60px}.hero{padding:55px 0 31px}.search-page{padding:48px 0 60px}.layout{grid-template-columns:1fr;gap:13px}.preview-panel{position:static;grid-row:1}.form-panel{grid-row:2}.grid{grid-template-columns:1fr 1fr}.profile-card:hover,.member:hover{transform:translateY(-3px) translateZ(16px)}}
-    @media(max-width:430px){.hero p{font-size:14px}.form-panel{padding:17px}.panel-head h2{font-size:17px}.live{font-size:11px;padding:6px 7px}.logo-editor{padding:11px;gap:10px}.logo-preview{width:70px;height:70px}.grid{grid-template-columns:1fr}.member{min-height:0}.community-head{align-items:start;flex-direction:column}}
-    @media(max-width:430px){.developer-profile{gap:13px;padding:15px}.developer-avatar{width:82px;height:92px}.developer-copy strong{font-size:19px}}
+    @media(max-width:680px){.wrap{width:min(100% - 26px,1120px)}.top{height:60px}.search-page{padding:48px 0 60px}.layout{grid-template-columns:1fr;gap:13px}.preview-panel{position:static;grid-row:1}.form-panel{grid-row:2}.grid{grid-template-columns:1fr 1fr}.profile-card:hover,.member:hover{transform:translateY(-3px) translateZ(16px)}}
+    @media(max-width:430px){.form-panel{padding:17px}.panel-head h2{font-size:17px}.live{font-size:11px;padding:6px 7px}.logo-editor{padding:11px;gap:10px}.logo-preview{width:70px;height:70px}.grid{grid-template-columns:1fr}.member{min-height:0}.community-head{align-items:start;flex-direction:column}.developer-profile{gap:13px;padding:15px}.developer-avatar{width:82px;height:92px}.developer-copy strong{font-size:19px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
     *{border-radius:0!important}
-    .panel,.member,.profile-card,.developer-dialog,.developer-profile,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.logo-upload,.empty,input[type=text],input[type=url],input[type=search],textarea,.toast,.duplicate-alert,.auth-panel,.auth-fields input{box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff24}
-    .panel,.member,.profile-card,.developer-dialog,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.logo-upload,.empty,input[type=text],input[type=url],input[type=search],textarea,.toast,.auth-panel,.auth-fields input{outline:1px solid #ffffff1c;outline-offset:-5px}
+    .panel,.member,.profile-card,.developer-dialog,.developer-profile,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.empty,input[type=text],input[type=url],input[type=search],textarea,.toast,.duplicate-alert,.auth-panel,.auth-fields input{box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff24}
+    .panel,.member,.profile-card,.developer-dialog,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.empty,input[type=text],input[type=url],input[type=search],textarea,.toast,.auth-panel,.auth-fields input{outline:1px solid #ffffff1c;outline-offset:-5px}
     .btn:hover{transform:perspective(600px) translateY(-4px) translateZ(28px) rotateX(2deg);box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff2e,0 0 18px #ffffff24}
     .btn:active{transform:perspective(600px) translateY(3px) translateZ(2px) rotateX(-1deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #ffffff24!important}
     .developer-profile:hover{box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff2e,0 0 22px #ffffff24}
-    .developer-dialog{border-radius:0!important}
     .detail-dialog{position:fixed;inset:0;width:min(640px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #ffffff88;background:linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#17181e),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#0d0e13));color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #ffffff29,0 0 28px #ffffff24;transform:perspective(900px) rotateX(.6deg);outline:1px solid #ffffff2e;outline-offset:-5px}
     .detail-dialog[open]{animation:detail-window-in .22s steps(5,end) both}
     .detail-dialog::backdrop{background:#030409d9;backdrop-filter:blur(4px)}
@@ -226,11 +210,9 @@
     .detail-avatar{position:relative;width:88px;height:88px;flex:none;object-fit:cover;overflow:hidden;border:2px solid #ffffff88;box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff29,0 0 16px #ffffff22;transform:translateZ(30px)}
     .detail-avatar img{width:100%;height:100%;display:block;object-fit:cover}
     .detail-header h2{display:inline-block;margin:0 0 5px;font-size:23px;max-width:100%;transform:translateZ(26px) skewX(-5deg);color:#f5f5f7;text-shadow:none!important;filter:none!important}
-    .detail-header h2.gradient-text{color:transparent!important;background-image:var(--name-gradient,linear-gradient(90deg,#ff7aab 0%,#ffcf70 50%,#9de8ff 100%));background-size:100% 100%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text}
+    .detail-header h2.gradient-text{color:transparent!important;background-image:var(--name-gradient,linear-gradient(90deg,#ff7aab 0%,#ffcf70 33%,#9de8ff 66%,#ff7aab 100%));background-size:240% 240%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text;animation:gradient-flow 3.2s linear infinite}
     .detail-header p{margin:0;color:#aaa5b5;font-size:12px;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
     .detail-about{margin:18px 0;color:#dedbe7;font-size:14px;line-height:1.8;overflow-wrap:anywhere;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 6px 14px #ffffff1f}
-    .detail-section{margin-top:20px;padding-top:16px;border-top:1px solid #ffffff16}
-    .detail-section h3{margin:0 0 12px;font-size:15px}
     .compat-dialog{position:fixed;inset:0;width:min(680px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #ffffff88;background:#0d0e13;color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #ffffff29,0 0 28px #ffffff24;transform:perspective(900px) rotateX(.6deg);outline:1px solid #ffffff2e;outline-offset:-5px}
     .compat-dialog::backdrop{background:#030409d9;backdrop-filter:blur(4px)}
     .compat-inner{position:relative;padding:26px;transform-style:preserve-3d}
@@ -282,9 +264,7 @@
     .dog-bubble{position:absolute;right:84px;bottom:52px;width:max-content;max-width:min(230px,calc(100vw - 120px));padding:10px 14px;border:4px solid #111;background:#fff;color:#111;font-size:13px;font-weight:700;line-height:1.4;box-shadow:4px 4px 0 #000,0 0 16px #ffffff44;opacity:0;visibility:hidden;transform:translateX(8px);transition:opacity .15s,transform .15s,visibility .15s}
     .dog-bubble:after{content:"";position:absolute;right:-10px;bottom:12px;width:12px;height:12px;background:#fff;border-top:4px solid #111;border-right:4px solid #111;transform:rotate(45deg)}
     .secret-dog.found .dog-bubble{opacity:1;visibility:visible;transform:translateX(0)}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
-    @media(max-width:430px){.detail-window{padding:18px}.detail-avatar{width:70px;height:70px}.detail-header h2{font-size:19px}}
-    @media(max-width:430px){.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compat-inner{padding:19px}.compat-title{font-size:19px}}
+    @media(max-width:430px){.detail-window{padding:18px}.detail-avatar{width:70px;height:70px}.detail-header h2{font-size:19px}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compat-inner{padding:19px}.compat-title{font-size:19px}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -312,6 +292,7 @@
       </div>
       <div class="auth-actions">
         <button class="btn primary" id="authSubmit" type="submit">로그인</button>
+        <button class="btn google-btn" id="googleLoginButton" type="button">Google로 로그인</button>
         <button class="auth-switch" id="authModeSwitch" type="button">처음이신가요? 이메일로 가입하기</button>
         <button class="auth-switch" id="guestButton" type="button">게스트로 둘러보기</button>
       </div>
@@ -475,12 +456,14 @@
       const key=cfg.supabasePublishableKey||cfg.supabaseAnonKey||'';
       const connected=Boolean(window.supabase&&url.startsWith('https://')&&key&&key!=='YOUR_SUPABASE_ANON_KEY');
       const client=connected?window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+      const loginAlertEndpoint=cfg.loginAlertFunctionUrl||(url?`${url.replace(/\/+$/,'')}/functions/v1/send-login-alert`:'');
       const authGate=document.querySelector('#authGate');
       const authForm=document.querySelector('#authForm');
       const authEmail=document.querySelector('#authEmail');
       const authPassword=document.querySelector('#authPassword');
       const authStatus=document.querySelector('#authStatus');
       const authSubmit=document.querySelector('#authSubmit');
+      const googleLoginButton=document.querySelector('#googleLoginButton');
       const pwBars=document.querySelector('#pwBars');
       const pwMeta=document.querySelector('#pwMeta');
       const pwHint=document.querySelector('#pwHint');
@@ -507,6 +490,7 @@
       let currentUser=null;
       let guestMode=false;
       let authMode='login';
+      let lastNotifiedSessionKey='';
       state.textContent=connected?'온라인':'미리보기';
       if(connected)state.classList.add('connected');
       let profiles=[];
@@ -523,19 +507,10 @@
       function measurePasswordStrength(pw){
         const value=String(pw||'');
         if(!value)return {level:0,label:'0 / 4단계',hint:''};
-        const checks=[
-          value.length>=8,
-          /[A-Z]/.test(value),
-          /[0-9]/.test(value),
-          /[^A-Za-z0-9]/.test(value)
-        ];
+        const checks=[value.length>=8,/[A-Z]/.test(value),/[0-9]/.test(value),/[^A-Za-z0-9]/.test(value)];
         const level=checks.filter(Boolean).length;
         const labels=['약함','보통','괜찮음','좋음','완벽'];
-        return {
-          level,
-          label:`${level} / 4단계`,
-          hint:labels[level]||''
-        };
+        return {level,label:`${level} / 4단계`,hint:labels[level]||''};
       }
       function updatePasswordMeter(){
         const result=measurePasswordStrength(authPassword.value);
@@ -549,10 +524,37 @@
       authPassword.addEventListener('input',updatePasswordMeter);
       updatePasswordMeter();
 
+      async function sendLoginEmailAlert(session,method){
+        if(!session?.user?.email||!loginAlertEndpoint)return;
+        const sessionKey=`${session.user.id}:${session.expires_at||''}:${method}`;
+        if(lastNotifiedSessionKey===sessionKey)return;
+        lastNotifiedSessionKey=sessionKey;
+        try{
+          const headers={'Content-Type':'application/json'};
+          if(key)headers.apikey=key;
+          if(session.access_token)headers.Authorization=`Bearer ${session.access_token}`;
+          const res=await fetch(loginAlertEndpoint,{
+            method:'POST',
+            headers,
+            body:JSON.stringify({
+              userId:session.user.id,
+              email:session.user.email,
+              provider:method||session.user.app_metadata?.provider||'email',
+              loggedInAt:new Date().toISOString(),
+              userAgent:navigator.userAgent
+            })
+          });
+          if(!res.ok)throw new Error(`HTTP ${res.status}`);
+          showToast('로그인 알림 이메일이 발송되었습니다.');
+        }catch(error){
+          console.warn('로그인 이메일 알림 발송 실패:',error);
+        }
+      }
+
       const profileData=()=>({nickname:document.querySelector('#nickname').value.trim(),about:document.querySelector('#about').value.trim(),interest:cleanInterest(document.querySelector('#interest').value),account_name:document.querySelector('#accountName').value.trim(),account_url:document.querySelector('#accountUrl').value.trim(),avatar_style:{sunglasses:document.querySelector('#avatarSunglasses').checked,hat:document.querySelector('#avatarHat').checked,background:document.querySelector('#avatarBackground').value},gradient_text:document.querySelector('#gradientText').checked,gradient_colors:['#gradientColor1','#gradientColor2','#gradientColor3'].map(selector=>document.querySelector(selector).value).join(',')});
       function cleanInterest(value){return value.trim().replace(/[을를]\s*$/,'')}
       function safeAccountUrl(value){try{const parsed=new URL(value);return parsed.protocol==='https:'?parsed.href:''}catch{return ''}}
-      function applyNameGradient(el,enabled,colorString){const colors=String(colorString||'').split(',').map(color=>color.trim()).filter(color=>/^#[\da-f]{6}$/i.test(color));const palette=colors.length===3?colors:['#ff7aab','#ffcf70','#9de8ff'];el.classList.toggle('gradient-text',enabled!==false);el.style.setProperty('--name-gradient',`linear-gradient(90deg,${palette[0]} 0%,${palette[1]} 50%,${palette[2]} 100%)`)}
+      function applyNameGradient(el,enabled,colorString){const colors=String(colorString||'').split(',').map(color=>color.trim()).filter(color=>/^#[\da-f]{6}$/i.test(color));const palette=colors.length===3?colors:['#ff7aab','#ffcf70','#9de8ff'];const loopColors=[palette[0],palette[1],palette[2],palette[0]].join(',');el.classList.toggle('gradient-text',enabled!==false);el.style.setProperty('--name-gradient',`linear-gradient(90deg,${loopColors})`)}
       function normalizedName(value){return String(value||'').trim().toLocaleLowerCase('ko')}
       function setPresenceBadge(element,nickname){const online=onlineNicknames.has(normalizedName(nickname));element.textContent=online?'온라인':'오프라인';element.classList.toggle('is-online',online)}
       function startPresence(){if(!connected||presenceChannel||(!currentUser&&!guestMode))return;const presenceKey=currentUser?.id||`guest-${visitorId}`;presenceReady=false;presenceChannel=client.channel('profile-presence',{config:{private:true,presence:{key:presenceKey}}});presenceChannel.on('presence',{event:'sync'},()=>{const names=new Set();Object.values(presenceChannel.presenceState()).flat().forEach(payload=>(payload.nicknames||[]).forEach(name=>names.add(normalizedName(name))));onlineNicknames=names;render()}).subscribe(status=>{if(status==='SUBSCRIBED'){presenceReady=true;syncOwnPresence()}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){presenceReady=false;onlineNicknames=new Set();render()}})}
@@ -613,9 +615,9 @@
       let toastTimer;
       function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
       function setAuthGate(locked){authGate.hidden=!locked;document.body.classList.toggle('auth-locked',locked);for(const child of document.body.children){if(child!==authGate)child.inert=locked}logoutButton.hidden=locked||!currentUser;guestLoginButton.hidden=locked||!guestMode;guestNotice.hidden=!guestMode}
-      function applySession(session){const previousId=currentUser?.id||'';currentUser=session?.user||null;if(currentUser){guestMode=false;if(previousId&&previousId!==currentUser.id)stopPresence()}else stopPresence();setAuthGate(!currentUser);if(currentUser){visitorId=currentUser.id;localStorage.setItem('intro-board-visitor',visitorId);authStatus.textContent='';if(currentUser.id!==previousId)load()}else{profiles=[];render()}}
+      function applySession(session,eventName=''){const previousId=currentUser?.id||'';currentUser=session?.user||null;if(currentUser){guestMode=false;if(previousId&&previousId!==currentUser.id)stopPresence()}else stopPresence();setAuthGate(!currentUser);if(currentUser){visitorId=currentUser.id;localStorage.setItem('intro-board-visitor',visitorId);authStatus.textContent='';if(currentUser.id!==previousId)load();if(eventName==='SIGNED_IN'||eventName==='INITIAL_SESSION')sendLoginEmailAlert(session,currentUser.app_metadata?.provider||'password')}else{profiles=[];render()}}
       function setAuthMode(mode){authMode=mode;const signingUp=mode==='signup';document.querySelector('#authTitle').textContent=signingUp?'계정 만들기':'로그인';document.querySelector('#authDescription').textContent=signingUp?'이메일과 비밀번호를 입력해 가입해 주세요. 인증 메일을 확인하시면 로그인됩니다.':'로그인하거나 게스트로 둘러보실 수 있습니다.';authSubmit.textContent=signingUp?'가입하고 인증 메일 받기':'로그인';document.querySelector('#authModeSwitch').textContent=signingUp?'이미 계정이 있으신가요? 로그인하기':'처음이신가요? 이메일로 가입하기';authPassword.autocomplete=signingUp?'new-password':'current-password';authStatus.textContent=''}
-      async function initializeAuth(){if(!connected){setAuthGate(true);authStatus.textContent='config.js 파일에 Supabase URL과 Publishable key를 입력해 주세요.';authSubmit.disabled=true;return}client.auth.onAuthStateChange((_event,session)=>applySession(session));const {data,error}=await client.auth.getSession();if(error){setAuthGate(true);authStatus.textContent='로그인 정보를 확인할 수 없습니다. 새로고침해 주세요.';return}applySession(data.session)}
+      async function initializeAuth(){if(!connected){setAuthGate(true);authStatus.textContent='config.js 파일에 Supabase URL과 Publishable key를 입력해 주세요.';authSubmit.disabled=true;googleLoginButton.disabled=true;return}client.auth.onAuthStateChange((event,session)=>applySession(session,event));const {data,error}=await client.auth.getSession();if(error){setAuthGate(true);authStatus.textContent='로그인 정보를 확인할 수 없습니다. 새로고침해 주세요.';return}applySession(data.session,'INITIAL_SESSION')}
       authForm.addEventListener('submit',async event=>{
         event.preventDefault();
         if(!connected)return;
@@ -623,49 +625,49 @@
         const password=authPassword.value;
         if(!email||!password)return;
         const level=updatePasswordMeter();
-        if(level<3){
-          authStatus.textContent='비밀번호 강도가 3단계 이상이어야 합니다.';
-          authPassword.focus();
-          return;
-        }
+        if(level<3){authStatus.textContent='비밀번호 강도가 3단계 이상이어야 합니다.';authPassword.focus();return}
         authSubmit.disabled=true;
         authStatus.textContent=authMode==='signup'?'가입을 확인하는 중입니다...':'로그인하는 중입니다...';
         try{
           if(authMode==='signup'){
             const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}${location.pathname}`}});
             if(error)throw error;
-            if(data.session){authStatus.textContent='가입이 완료되었습니다.';applySession(data.session)}
+            if(data.session){authStatus.textContent='가입이 완료되었습니다.';applySession(data.session,'SIGNED_IN')}
             else{authStatus.textContent='인증 메일을 보냈습니다. 메일 인증 후 로그인해 주세요.';authPassword.value='';updatePasswordMeter()}
           }else{
             const {data,error}=await client.auth.signInWithPassword({email,password});
             if(error)throw error;
-            applySession(data.session);
+            applySession(data.session,'SIGNED_IN');
           }
         }catch(error){
           authStatus.textContent=authMode==='signup'?'가입에 실패했습니다. 이메일과 비밀번호를 다시 확인해 주세요.':'로그인에 실패했습니다. 이메일과 비밀번호를 다시 확인해 주세요.';
           console.error(error);
-        }finally{
-          authSubmit.disabled=false;
+        }finally{authSubmit.disabled=false}
+      });
+      googleLoginButton.addEventListener('click',async()=>{
+        if(!connected){authStatus.textContent='config.js 설정 후 Google 로그인을 이용하실 수 있습니다.';return}
+        googleLoginButton.disabled=true;
+        authStatus.textContent='Google 로그인 페이지로 이동하는 중입니다...';
+        try{
+          const {error}=await client.auth.signInWithOAuth({
+            provider:'google',
+            options:{redirectTo:`${location.origin}${location.pathname}`}
+          });
+          if(error)throw error;
+        }catch(error){
+          authStatus.textContent='Google 로그인을 시작하지 못했습니다. 다시 시도해 주세요.';
+          console.error(error);
+          googleLoginButton.disabled=false;
         }
       });
       document.querySelector('#authModeSwitch').addEventListener('click',()=>setAuthMode(authMode==='login'?'signup':'login'));
       guestButton.addEventListener('click',()=>{if(!connected){authStatus.textContent='연결 설정이 완료되면 게스트로 둘러보실 수 있습니다.';return}guestMode=true;setAuthGate(false);load()});
       guestLoginButton.addEventListener('click',()=>{guestMode=false;setAuthMode('login');setAuthGate(true)});
-      logoutButton.addEventListener('click',async()=>{if(!connected)return;const {error}=await client.auth.signOut();if(error)showToast('로그아웃에 실패했습니다. 다시 시도해 주세요.')});
+      logoutButton.addEventListener('click',async()=>{if(!connected)return;lastNotifiedSessionKey='';const {error}=await client.auth.signOut();if(error)showToast('로그아웃에 실패했습니다. 다시 시도해 주세요.')});
       document.querySelector('#registerLink').addEventListener('click',async event=>{
-        if(editingProfile)return;
-        if(!currentUser)return;
+        if(editingProfile||!currentUser)return;
         event.preventDefault();
-        try{
-          if(await checkUserAlreadyHasProfile()){
-            showAlert('자기소개는 한 계정당 하나만 등록하실 수 있습니다.');
-            return;
-          }
-          location.hash='#write';
-        }catch(error){
-          console.error(error);
-          location.hash='#write';
-        }
+        try{if(await checkUserAlreadyHasProfile()){showAlert('자기소개는 한 계정당 하나만 등록하실 수 있습니다.');return}location.hash='#write'}catch(error){console.error(error);location.hash='#write'}
       });
       searchInput.addEventListener('input',render);
       document.querySelector('#openDeveloper').addEventListener('click',()=>developerDialog.showModal());
