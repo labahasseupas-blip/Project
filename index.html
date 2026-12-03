@@ -10,182 +10,187 @@
   <style>
     @font-face{font-family:"Mona12";src:url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030023@color-1792-1712/color-1792-1712/Mona12.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
     @font-face{font-family:"Mona12";src:url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030026@color-1792-1713/color-1792-1713/Mona12.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
-    :root{color-scheme:dark;--bg:#08090b;--panel:#111216;--panel2:#17181d;--line:#292a30;--text:#f5f5f7;--muted:#92939b;--accent:#a78bfa;--green:#a6e3b3}
+    :root{color-scheme:dark;--bg:#08090b;--panel:#111216;--panel2:#17181d;--line:#292a30;--text:#f5f5f7;--muted:#92939b;--accent:#ffffff;--green:#a6e3b3}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 78% -12%,#28213b 0,transparent 32%),var(--bg);color:var(--text);font-family:"Mona12","굴림체","Gulim",monospace;letter-spacing:0;perspective:1400px}
+    body{margin:0;background:radial-gradient(ellipse at 78% -12%,#ffffff18 0,transparent 32%),var(--bg);color:var(--text);font-family:"Mona12","굴림체","Gulim",monospace;letter-spacing:0;perspective:1400px;overflow-x:hidden}
     main.wrap{transform-style:preserve-3d}
     button,input,textarea{font:inherit}
     button{color:inherit}
     .wrap{width:min(100% - 36px,1120px);margin:0 auto}
-    .top{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;transform-style:preserve-3d}
+    .top{height:70px;display:flex;align-items:center;justify-content:space-between;transform-style:preserve-3d}
     .top-actions{display:flex;align-items:center;gap:9px;transform-style:preserve-3d}
-    .brand{display:flex;align-items:center;color:var(--text);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.03em;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 6px 0 #29243a,0 10px 18px #000b;transition:transform .16s}
+    .brand{display:flex;align-items:center;color:var(--text);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.03em;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 6px 0 #ffffff24,0 10px 18px #ffffff1f;transition:transform .16s}
     .brand:hover{transform:translateZ(32px) translateY(-2px)}
     .brand:active{transform:translateZ(6px) translateY(2px)}
     .top-link{color:#b4b4bd;text-decoration:none;font-size:12px}.top-link:hover{color:#fff}
     .hero{padding:76px 0 42px;max-width:730px;transform-style:preserve-3d}
-    .eyebrow{display:flex;align-items:center;gap:8px;color:#c1b5f4;font-size:12px;font-weight:700;letter-spacing:.04em}
-    .eyebrow i{width:6px;height:6px;border-radius:1px;background:#a78bfa;box-shadow:0 0 14px #a78bfa;transform:rotate(45deg)}
+    .eyebrow{display:flex;align-items:center;gap:8px;color:#f5f5f7;font-size:12px;font-weight:700;letter-spacing:.04em}
+    .eyebrow i{width:6px;height:6px;border-radius:1px;background:#ffffff;box-shadow:0 0 14px #ffffffaa;transform:rotate(45deg)}
     h1{margin:17px 0 13px;font-size:clamp(39px,7vw,68px);line-height:1.04;letter-spacing:-.075em;font-weight:690}
     .hero p{max-width:630px;margin:0;color:#a7a7b0;font-size:16px;line-height:1.8;letter-spacing:-.015em}
-    .hero p strong{color:#f4f1ff;font-weight:650}
+    .hero p strong{color:#ffffff;font-weight:650}
     .hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-    .btn{min-height:43px;padding:0 17px;border-radius:13px;border:1px solid #ffffff18;background:#1a1b20;color:#f5f5f7;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:650;cursor:pointer;transform:perspective(600px) translateZ(18px);transform-style:preserve-3d;transition:transform .15s ease,border-color .2s,background .2s,box-shadow .15s ease;text-shadow:0 2px 0 #050609,0 4px 8px #0009}
-    .btn:hover{transform:perspective(600px) translateY(-4px) translateZ(28px) rotateX(6deg);border-color:#ffffff38;background:#22232a;box-shadow:4px 8px 0 #050609,8px 12px 0 #29243a}
-    .btn:active{transform:perspective(600px) translateY(3px) translateZ(2px) rotateX(-3deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #29243a!important}
-    .btn.primary{background:#f4f2fb;color:#15141a;border-color:#fff;text-shadow:0 2px 0 #cfc9dc}
-    .btn.primary:hover{background:#fff;box-shadow:4px 8px 0 #050609,8px 12px 0 #29243a}
+    .btn{min-height:43px;padding:0 17px;border-radius:13px;border:1px solid #ffffff24;background:#1a1b20;color:#f5f5f7;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:650;cursor:pointer;transform:perspective(600px) translateZ(18px);transform-style:preserve-3d;transition:transform .15s ease,border-color .2s,background .2s,box-shadow .15s ease;text-shadow:0 2px 0 #050609,0 4px 10px #ffffff26}
+    .btn:hover{transform:perspective(600px) translateY(-4px) translateZ(28px) rotateX(2deg);border-color:#ffffff66;background:#22232a;box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff29,0 0 18px #ffffff24}
+    .btn:active{transform:perspective(600px) translateY(3px) translateZ(2px) rotateX(-1deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #ffffff24!important}
+    .btn.primary{background:#ffffff;color:#111216;border-color:#ffffff;text-shadow:0 1px 0 #ffffffaa;box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff33,0 0 16px #ffffff2e}
+    .btn.primary:hover{background:#ffffff;box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff3b,0 0 22px #ffffff40}
     .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start;padding-bottom:76px;transform-style:preserve-3d}
-    .panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,#15161b,#101115 70%);box-shadow:0 18px 50px #0005,inset 0 1px #ffffff08;transform:perspective(1100px) translateZ(14px);transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-    .panel:hover{transform:perspective(1100px) translateY(-4px) translateZ(24px) rotateX(1.5deg) rotateY(-1.5deg);box-shadow:5px 9px 0 #050609,10px 14px 0 #29243a}
+    .panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,#15161b,#101115 70%);box-shadow:0 18px 50px #0005,inset 0 1px #ffffff14;transform:perspective(1100px) translateZ(14px);transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+    .panel:hover{transform:perspective(1100px) translateY(-4px) translateZ(24px) rotateX(.7deg) rotateY(-.7deg);box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff26,0 0 20px #ffffff1c}
     .panel:active{transform:perspective(1100px) translateY(2px) translateZ(5px)}
     .form-panel{padding:24px}
     .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:23px;transform-style:preserve-3d}
-    .panel-head h2{margin:0;font-size:19px;letter-spacing:-.045em;transform:translateZ(26px);text-shadow:0 3px 0 #050609,0 6px 0 #29243a,0 10px 16px #000a}
-    .panel-head p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.6;transform:translateZ(18px);text-shadow:0 2px 0 #050609,0 4px 10px #0009}
-    .live{flex:none;padding:6px 9px;border:1px solid #31323a;border-radius:99px;color:#aaaab3;font-size:10px;white-space:nowrap;transform:translateZ(20px);text-shadow:0 2px 0 #050609}
+    .panel-head h2{margin:0;font-size:19px;letter-spacing:-.045em;transform:translateZ(26px);text-shadow:0 3px 0 #050609,0 6px 0 #ffffff22,0 10px 16px #ffffff1f}
+    .panel-head p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.6;transform:translateZ(18px);text-shadow:0 2px 0 #050609,0 4px 10px #ffffff1a}
+    .live{flex:none;padding:6px 9px;border:1px solid #31323a;border-radius:99px;color:#aaaab3;font-size:12px;white-space:nowrap;transform:translateZ(20px);text-shadow:0 2px 0 #050609}
     .live:before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#888;vertical-align:1px}
-    .live.connected{color:#b8e8c2;border-color:#314537}.live.connected:before{background:#80d995;box-shadow:0 0 8px #80d995}
+    .live.connected{color:#ffffff;border-color:#ffffff55}.live.connected:before{background:#ffffff;box-shadow:0 0 10px #ffffff}
     .field{margin-top:17px;transform-style:preserve-3d}
-    label,.field-label{display:block;margin:0 0 8px;color:#d3d3d9;font-size:12px;font-weight:650;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 4px 10px #0009}
-    .hint{color:#777983;font-size:10px;font-weight:400;text-shadow:0 2px 0 #050609}
+    label,.field-label{display:block;margin:0 0 8px;color:#d3d3d9;font-size:13px;font-weight:650;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 4px 10px #ffffff1a}
     input[type=text],input[type=url],textarea{width:100%;border:1px solid #33343b;border-radius:12px;background:#0d0e12;color:#f5f5f7;padding:12px 13px;outline:none;transition:transform .15s ease,border-color .18s,box-shadow .15s ease;font-size:13px;transform:perspective(700px) translateZ(14px);transform-style:preserve-3d;text-shadow:0 2px 0 #050609}
     input[type=text],input[type=url]{height:44px}
     textarea{min-height:92px;resize:vertical;line-height:1.65}
     input::placeholder,textarea::placeholder{color:#62636c}
     input[type=text]:hover,input[type=url]:hover,textarea:hover{transform:perspective(700px) translateY(-2px) translateZ(20px)}
-    input[type=text]:focus,input[type=url]:focus,textarea:focus{transform:perspective(700px) translateZ(24px);border-color:#a78bfa;box-shadow:4px 7px 0 #050609,8px 11px 0 #29243a,0 0 0 3px #a78bfa20}
+    input[type=text]:focus,input[type=url]:focus,textarea:focus{transform:perspective(700px) translateZ(24px);border-color:#ffffff;box-shadow:4px 7px 0 #050609,8px 11px 0 #ffffff26,0 0 0 3px #ffffff29}
     input[type=text]:active,input[type=url]:active,textarea:active{transform:perspective(700px) translateY(2px) translateZ(4px)}
     .logo-editor{display:flex;align-items:center;gap:16px;padding:14px;border:1px solid #2a2b31;border-radius:16px;background:#0d0e12;transform:perspective(700px) translateZ(14px);transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease}
-    .logo-editor:hover{transform:perspective(700px) translateY(-2px) translateZ(22px) rotateX(2deg)}
+    .logo-editor:hover{transform:perspective(700px) translateY(-2px) translateZ(22px) rotateX(.8deg)}
     .logo-editor:active{transform:perspective(700px) translateY(2px) translateZ(4px)}
     .logo-controls{min-width:0;flex:1;transform-style:preserve-3d}
-    .logo-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid #3a3b42;border-radius:10px;background:#1a1b20;color:#ddd;font-size:11px;cursor:pointer}
-    .logo-upload:hover{border-color:#a78bfa;color:#fff}
+    .logo-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid #3a3b42;border-radius:10px;background:#1a1b20;color:#ddd;font-size:12px;cursor:pointer}
+    .logo-upload:hover{border-color:#ffffff;color:#fff}
     .logo-upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-    .logo-file-note{margin:7px 0 0;color:#777983;font-size:10px;line-height:1.6;transform:translateZ(16px);text-shadow:0 2px 0 #050609}
     .logo-preview,.mini-logo{position:relative}
-    .logo-preview{width:82px;height:82px;flex:none;display:grid;place-items:center;overflow:hidden;background:#17181d;border:1px dashed #45464f;border-radius:17px;color:#85868e;font-size:10px;text-align:center;box-shadow:0 13px 22px #0009;transform:perspective(400px) rotateY(-8deg) rotateX(4deg) translateZ(24px);transition:transform .2s ease,box-shadow .2s ease}
-    .logo-editor:hover .logo-preview,.logo-editor:focus-within .logo-preview{transform:perspective(400px) rotateY(-14deg) rotateX(8deg) translateZ(34px);box-shadow:0 18px 28px #000b}
+    .logo-preview{width:82px;height:82px;flex:none;display:grid;place-items:center;overflow:hidden;background:#17181d;border:1px solid #45464f;border-radius:17px;color:#85868e;font-size:12px;text-align:center;box-shadow:0 13px 22px #0009;transform:perspective(400px) rotateY(-2.5deg) rotateX(1.5deg) translateZ(24px);transition:transform .2s ease,box-shadow .2s ease}
+    .logo-editor:hover .logo-preview,.logo-editor:focus-within .logo-preview{transform:perspective(400px) rotateY(-4.5deg) rotateX(2.5deg) translateZ(34px);box-shadow:0 18px 28px #ffffff24}
     .logo-preview img,.mini-logo img{width:100%;height:100%;display:block;object-fit:cover}
     .avatar-placeholder{position:absolute;inset:0;overflow:hidden;display:block;background:#151722}
     .avatar-placeholder:before,.avatar-placeholder:after{content:"";position:absolute;left:50%;display:block;background:#a9b5ce;border:2px solid #7788ad;transform:translateX(-50%);box-shadow:3px 3px 0 #08090d}
     .avatar-placeholder:before{top:12%;width:31%;height:31%;border-radius:50%!important}
     .avatar-placeholder:after{bottom:-13%;width:58%;height:54%;border-radius:50%!important}
-    .privacy-note{margin:17px 0 0;padding:11px 12px;border:1px solid #4a3c27;border-radius:12px;background:#211b12;color:#cdb98c;font-size:11px;line-height:1.65;transform:translateZ(16px);text-shadow:0 2px 0 #050609}
-    .privacy-note b{color:#f0d69e}
     .submit{width:100%;margin-top:18px}
     .preview-panel{position:sticky;top:18px;padding:19px}
-    .preview-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;color:#9b9ca4;font-size:10px;font-weight:700;letter-spacing:.09em;transform:translateZ(22px);text-shadow:0 2px 0 #050609}
-    .profile-card{position:relative;overflow:hidden;min-height:210px;padding:18px;border-radius:19px;border:1px solid #ffffff17;background:radial-gradient(circle at 100% 0%,#ffffff13,transparent 38%),linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#1d1e25),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#111216) 78%);box-shadow:0 20px 38px #0007,inset 0 1px #ffffff18;transform:perspective(900px) rotateY(-2deg) rotateX(1.5deg) translateZ(16px);transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease}
-    .profile-card:hover{transform:perspective(900px) rotateY(-5deg) rotateX(4deg) translateY(-5px) translateZ(26px);box-shadow:5px 9px 0 #050609,10px 14px 0 #29243a}
+    .preview-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;color:#9b9ca4;font-size:12px;font-weight:700;letter-spacing:.05em;transform:translateZ(22px);text-shadow:0 2px 0 #050609}
+    .profile-card{position:relative;overflow:hidden;min-height:210px;padding:18px;border-radius:19px;border:1px solid #ffffff22;background:radial-gradient(circle at 100% 0%,#ffffff1c,transparent 38%),linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#1d1e25),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#111216) 78%);box-shadow:0 20px 38px #0007,inset 0 1px #ffffff24;transform:perspective(900px) rotateY(-.8deg) rotateX(.6deg) translateZ(16px);transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease}
+    .profile-card:hover{transform:perspective(900px) rotateY(-1.8deg) rotateX(1.4deg) translateY(-5px) translateZ(26px);box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff26,0 0 22px #ffffff22}
     .profile-card:active{transform:perspective(900px) translateY(3px) translateZ(3px)!important;box-shadow:1px 1px 0 #050609!important}
     .profile-top{display:flex;align-items:center;gap:12px;transform-style:preserve-3d}
     .mini-logo{width:58px;height:58px;flex:none;overflow:hidden;display:grid;place-items:center;border:1px solid #ffffff36;background:#17181d;border-radius:15px;box-shadow:0 9px 18px #0008;transform:translateZ(28px);transition:transform .2s ease}
-    .profile-card:hover .mini-logo,.member:hover .mini-logo{transform:translateZ(44px) rotate(-5deg) scale(1.06)}
-    .profile-name{min-width:0;transform:translateZ(26px);transform-style:preserve-3d}.profile-name b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;letter-spacing:-.035em;transform:translateZ(10px);text-shadow:0 3px 0 #050609,0 5px 0 #29243a,0 8px 14px #000a}.profile-name span{color:#90919a;font-size:10px;transform:translateZ(6px);text-shadow:0 2px 0 #050609}
-    .presence-status{display:inline-flex!important;align-items:center;gap:5px;width:max-content;margin-top:5px;color:#9a9ba4!important;font-size:10px!important;white-space:nowrap;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
+    .profile-card:hover .mini-logo,.member:hover .mini-logo{transform:translateZ(44px) rotate(-2deg) scale(1.04)}
+    .profile-name{min-width:0;flex:1;transform:translateZ(26px);transform-style:preserve-3d}
+    .profile-name b{display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:15px;letter-spacing:-.035em;transform:translateZ(10px) skewX(-5deg);color:#f5f5f7;text-shadow:none!important;filter:none!important}
+    .profile-name b.gradient-text{color:transparent!important;background-image:var(--name-gradient,linear-gradient(90deg,#ff7aab 0%,#ffcf70 50%,#9de8ff 100%));background-size:100% 100%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text}
+    .profile-name span{display:block;color:#90919a;font-size:12px;transform:translateZ(6px);text-shadow:0 2px 0 #050609}
+    .presence-status{display:inline-flex!important;align-items:center;gap:5px;width:max-content;margin-top:5px;color:#9a9ba4!important;font-size:12px!important;white-space:nowrap;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
     .presence-status:before{content:"";width:7px;height:7px;border-radius:50%!important;background:#777982;box-shadow:0 0 0 2px #77798222}
-    .presence-status.is-online{color:#9de8b2!important}
-    .presence-status.is-online:before{background:#42d392;box-shadow:0 0 0 2px #42d3922c,0 0 8px #42d39288}
-    .profile-about{position:relative;z-index:1;min-height:48px;margin:19px 0 16px;color:#c0c0c7;font-size:12px;line-height:1.75;overflow-wrap:anywhere;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 6px 12px #000a}
-    .gradient-text{width:max-content;max-width:100%;color:transparent!important;background-image:var(--name-gradient,linear-gradient(100deg,#ff7aab,#ffcf70,#9de8ff,#c3a0ff,#ff7aab));background-size:280% 100%;background-clip:text;-webkit-background-clip:text;animation:gradient-flow 4.5s linear infinite;filter:drop-shadow(0 3px 0 #050609)}
-    @keyframes gradient-flow{to{background-position:280% center}}
+    .presence-status.is-online{color:#ffffff!important}
+    .presence-status.is-online:before{background:#ffffff;box-shadow:0 0 0 2px #ffffff38,0 0 10px #ffffffcc}
+    .profile-about{position:relative;z-index:1;min-height:48px;margin:19px 0 16px;color:#c0c0c7;font-size:13px;line-height:1.75;overflow-wrap:anywhere;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 6px 14px #ffffff1f}
+    .gradient-text{display:inline-block;max-width:100%;color:transparent!important;background-image:var(--name-gradient,linear-gradient(90deg,#ff7aab 0%,#ffcf70 50%,#9de8ff 100%));background-size:100% 100%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text;text-shadow:none!important;filter:none!important}
     .tags{display:flex;gap:6px;flex-wrap:wrap;transform:translateZ(20px)}
-    .tag{padding:5px 8px;border:1px solid #ffffff12;border-radius:99px;background:#ffffff09;color:#b8b8c0;font-size:10px;text-shadow:0 2px 0 #050609;box-shadow:2px 2px 0 #050609;transition:transform .15s}
+    .tag{padding:5px 9px;border:1px solid #ffffff1c;border-radius:99px;background:#ffffff12;color:#d6d6de;font-size:12px;text-shadow:0 2px 0 #050609;box-shadow:2px 2px 0 #050609;transition:transform .15s}
     .tag:hover{transform:translateZ(12px) translateY(-2px)}
     .tag:active{transform:translateZ(2px) translateY(2px)}
-    .profile-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:19px;padding-top:12px;border-top:1px solid #ffffff12;color:#777982;font-size:9px;transform:translateZ(16px);text-shadow:0 2px 0 #050609}
+    .profile-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:19px;padding-top:12px;border-top:1px solid #ffffff12;color:#777982;font-size:11px;transform:translateZ(16px);text-shadow:0 2px 0 #050609}
     .community{padding:0 0 80px;transform-style:preserve-3d}
     .page[hidden]{display:none}
     .search-page{padding:68px 0 80px;min-height:calc(100vh - 145px);transform-style:preserve-3d}
-    .search-page h1{margin:0 0 12px;font-size:clamp(32px,6vw,54px);letter-spacing:-.04em;transform:translateZ(34px);text-shadow:0 4px 0 #050609,0 8px 0 #29243a,0 16px 28px #000b}
-    .search-lead{margin:0 0 25px;color:#a7a7b0;font-size:15px;line-height:1.8;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 7px 14px #0009}
+    .search-page h1{margin:0 0 12px;font-size:clamp(32px,6vw,54px);letter-spacing:-.04em;transform:translateZ(34px);text-shadow:0 4px 0 #050609,0 8px 0 #ffffff24,0 16px 28px #ffffff22}
+    .search-lead{margin:0 0 25px;color:#a7a7b0;font-size:15px;line-height:1.8;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 7px 16px #ffffff1c}
     .search-box{position:relative;max-width:620px;margin-bottom:38px;transform-style:preserve-3d}
     .search-box input{width:100%;height:54px;padding:0 17px 0 48px;border:1px solid #383941;border-radius:15px;background:#111216;color:var(--text);outline:none;font-size:15px;transform:perspective(800px) translateZ(18px);transition:transform .15s ease,border-color .18s,box-shadow .15s ease;text-shadow:0 2px 0 #050609}
     .search-box input:hover{transform:perspective(800px) translateY(-2px) translateZ(24px)}
-    .search-box input:focus{transform:perspective(800px) translateZ(28px);border-color:#a78bfa;box-shadow:4px 8px 0 #050609,8px 12px 0 #29243a,0 0 0 3px #a78bfa20}
+    .search-box input:focus{transform:perspective(800px) translateZ(28px);border-color:#ffffff;box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff29,0 0 0 3px #ffffff29}
     .search-box input:active{transform:perspective(800px) translateY(2px) translateZ(5px)}
-    .search-box:before{content:"⌕";position:absolute;left:17px;top:8px;color:#a78bfa;font-size:28px;transform:translateZ(30px);pointer-events:none;text-shadow:0 3px 0 #050609}
-    .community-head{margin-top:0}
+    .search-box:before{content:"⌕";position:absolute;left:17px;top:8px;color:#ffffff;font-size:28px;transform:translateZ(30px);pointer-events:none;text-shadow:0 3px 0 #050609,0 0 12px #ffffff55}
     .community-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 19px;transform:translateZ(22px);transform-style:preserve-3d}
-    .community-head h2{margin:0;font-size:25px;letter-spacing:-.06em;transform:translateZ(18px);text-shadow:0 3px 0 #050609,0 7px 0 #29243a,0 12px 20px #000a}
-    .community-head p{margin:0;color:#85868e;font-size:12px;transform:translateZ(14px);text-shadow:0 2px 0 #050609,0 5px 10px #0009}
-    .count{color:#bdb5dc;font-size:11px;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 5px 10px #0009}
+    .community-head h2{margin:0;font-size:25px;letter-spacing:-.06em;transform:translateZ(18px);text-shadow:0 3px 0 #050609,0 7px 0 #ffffff22,0 12px 20px #ffffff1f}
+    .community-head p{margin:0;color:#85868e;font-size:13px;transform:translateZ(14px);text-shadow:0 2px 0 #050609,0 5px 12px #ffffff18}
+    .count{color:#e6e6ee;font-size:13px;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 5px 12px #ffffff1c}
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;transform-style:preserve-3d}
     .member{min-height:190px;padding:17px;border:1px solid #27282e;border-radius:19px;background:linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#15161b),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#101115));box-shadow:0 10px 25px #0004;animation:arrive .35s both;cursor:pointer;transform:perspective(900px) translateZ(14px);transform-style:preserve-3d;transition:transform .16s ease,box-shadow .16s ease,border-color .2s ease}
-    .member:hover{transform:perspective(900px) translateY(-6px) translateZ(28px) rotateX(4deg) rotateY(-3deg);border-color:#8170ca;box-shadow:5px 9px 0 #050609,10px 14px 0 #29243a,0 24px 38px #000a}
-    .member:active{transform:perspective(900px) translateY(3px) translateZ(2px) rotateX(-1deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #29243a!important}
-    .member-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px;transform:translateZ(18px);transform-style:preserve-3d}
-    .edit-button{min-height:34px;padding:0 11px;border:1px solid #45414f;background:#1b1c22;color:#cfc9dc;font:inherit;font-size:11px;cursor:pointer;transform:translateZ(10px);transition:transform .14s ease,background .18s,box-shadow .14s ease;text-shadow:0 2px 0 #050609}
-    .edit-button:hover{transform:translateY(-2px) translateZ(16px);background:#262730;box-shadow:3px 5px 0 #050609}
+    .member:hover{transform:perspective(900px) translateY(-6px) translateZ(28px) rotateX(1.5deg) rotateY(-1.2deg);border-color:#ffffff88;box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff29,0 24px 38px #ffffff24}
+    .member:active{transform:perspective(900px) translateY(3px) translateZ(2px) rotateX(-.5deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #ffffff24!important}
+    .member-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid #ffffff12;transform:translateZ(18px);transform-style:preserve-3d}
+    .edit-button{min-height:34px;padding:0 11px;border:1px solid #45414f;background:#1b1c22;color:#e4e4ec;font:inherit;font-size:12px;cursor:pointer;transform:translateZ(10px);transition:transform .14s ease,background .18s,box-shadow .14s ease;text-shadow:0 2px 0 #050609}
+    .edit-button:hover{transform:translateY(-2px) translateZ(16px);background:#262730;border-color:#ffffff77;box-shadow:3px 5px 0 #050609,0 0 12px #ffffff24}
     .edit-button:active{transform:translateY(2px) translateZ(1px)!important;box-shadow:1px 1px 0 #050609!important}
     .profile-owner-actions{display:flex;gap:6px;transform-style:preserve-3d}
     .delete-button{border-color:#713b43;color:#ff9a9a}
     button[hidden]{display:none!important}
-    .account-link{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:7px 10px;border:1px solid #373840;border-radius:10px;color:#d7c6ff;text-decoration:none;font-size:11px;overflow-wrap:anywhere;transform:translateZ(20px);transition:transform .14s ease,border-color .18s,color .18s,box-shadow .14s ease;text-shadow:0 2px 0 #050609}
+    .account-link{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:7px 10px;border:1px solid #373840;border-radius:10px;color:#ffffff;text-decoration:none;font-size:12px;overflow-wrap:anywhere;transform:translateZ(20px);transition:transform .14s ease,border-color .18s,color .18s,box-shadow .14s ease;text-shadow:0 2px 0 #050609}
     .account-link[hidden]{display:none}
-    .account-link:hover{transform:translateY(-2px) translateZ(26px);border-color:#a78bfa;color:#fff;box-shadow:3px 5px 0 #050609,6px 8px 0 #29243a}
+    .account-link:hover{transform:translateY(-2px) translateZ(26px);border-color:#ffffff;color:#fff;box-shadow:3px 5px 0 #050609,6px 8px 0 #ffffff29,0 0 14px #ffffff24}
     .account-link:active{transform:translateY(2px) translateZ(2px)!important;box-shadow:1px 1px 0 #050609!important}
-    .account-login-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
     .developer-profile{display:flex;align-items:center;gap:22px;margin:0 0 28px;padding:20px 24px;border:1px solid #292a30;border-radius:20px;background:linear-gradient(120deg,#17181e,#101115);box-shadow:0 16px 36px #0005;transform:perspective(1000px) rotateX(0) rotateY(0) translateZ(16px);transform-style:preserve-3d;transition:transform .24s,box-shadow .24s,border-color .24s}
-    .developer-profile:hover{transform:perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-4px) translateZ(24px);border-color:#67578f;box-shadow:5px 9px 0 #050609,10px 14px 0 #29243a}
-    .developer-avatar{width:112px;height:112px;flex:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 12px #0008);transform:translateZ(30px);transition:transform .28s}
+    .developer-profile:hover{transform:perspective(1000px) rotateX(1.2deg) rotateY(-1.2deg) translateY(-4px) translateZ(24px);border-color:#ffffff77;box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff29,0 0 20px #ffffff22}
+    .developer-avatar{width:112px;height:112px;flex:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 14px #ffffff2b);transform:translateZ(30px);transition:transform .28s}
     .developer-profile:hover .developer-avatar{transform:translateZ(48px) scale(1.06)}
-    .developer-dialog{position:fixed;inset:0;width:min(560px,calc(100% - 26px));max-width:none;max-height:calc(100% - 32px);margin:auto;padding:0;overflow:visible;border:1px solid #514873;border-radius:20px;background:#111216;color:var(--text);box-shadow:0 30px 90px #000c}
+    .developer-dialog{position:fixed;inset:0;width:min(560px,calc(100% - 26px));max-width:none;max-height:calc(100% - 32px);margin:auto;padding:0;overflow:visible;border:1px solid #ffffff66;border-radius:20px;background:#111216;color:var(--text);box-shadow:0 30px 90px #000c,0 0 28px #ffffff24}
     .developer-dialog[open]{animation:developer-window-in .24s ease-out both}
     .developer-dialog::backdrop{background:#030409c9;backdrop-filter:blur(5px)}
     @keyframes developer-window-in{from{opacity:0;transform:translateY(-12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
     .developer-dialog .developer-profile{position:relative;margin:0;border:0;background:linear-gradient(120deg,#17181e,#101115);box-shadow:none}
     .developer-close{position:absolute;top:12px;right:12px;z-index:2;width:32px;height:32px;border:1px solid #45414f;border-radius:10px;background:#202027;color:#eee;font:inherit;font-size:21px;line-height:1;cursor:pointer;transform:translateZ(24px);transition:transform .14s,background .18s}
-    .developer-close:hover{transform:translateY(-2px) translateZ(30px) rotate(5deg);background:#332a43}
+    .developer-close:hover{transform:translateY(-2px) translateZ(30px) rotate(2deg);background:#2e2f38;border-color:#ffffff88}
     .developer-close:active{transform:translateY(2px) translateZ(6px)!important}
     .developer-copy{min-width:0;transform:translateZ(24px)}
-    .developer-copy h2{margin:0 0 7px;font-size:12px;color:#bca9ff;text-shadow:0 2px 0 #050609}
-    .developer-copy strong{display:block;margin-bottom:8px;font-size:22px;text-shadow:0 3px 0 #050609,0 6px 0 #29243a}
-    .developer-copy p{margin:0;color:#a7a7b0;font-size:12px;line-height:1.8;text-shadow:0 2px 0 #050609}
+    .developer-copy h2{margin:0 0 7px;font-size:13px;color:#ffffff;text-shadow:0 2px 0 #050609,0 0 10px #ffffff44}
+    .developer-copy strong{display:block;margin-bottom:8px;font-size:22px;text-shadow:0 3px 0 #050609,0 6px 0 #ffffff24}
+    .developer-copy p{margin:0;color:#a7a7b0;font-size:13px;line-height:1.8;text-shadow:0 2px 0 #050609}
     .like-button{min-height:34px;padding:0 11px;border:1px solid #373840;border-radius:11px;background:#1b1c22;color:#aeb0b9;font-size:12px;cursor:pointer;transform:translateZ(10px);transition:transform .14s ease,border-color .18s,color .18s,background .18s,box-shadow .14s ease;text-shadow:0 2px 0 #050609}
-    .like-button:hover{transform:translateY(-2px) translateZ(16px);border-color:#e776a0;color:#ff9cba;box-shadow:3px 5px 0 #050609}
+    .like-button:hover{transform:translateY(-2px) translateZ(16px);border-color:#ffffff;color:#ffffff;box-shadow:3px 5px 0 #050609,0 0 12px #ffffff29}
     .like-button:active{transform:translateY(2px) translateZ(1px)!important;box-shadow:1px 1px 0 #050609!important}
-    .like-button.liked{border-color:#723d50;background:#2c1821;color:#ff7ca6}
+    .like-button.liked{border-color:#ffffffaa;background:#262730;color:#ffffff;box-shadow:0 0 12px #ffffff29}
     .gradient-settings{margin-top:14px;padding:12px;border:1px solid #2a2b31;background:#0d0e12;transform:perspective(700px) translateZ(14px);transform-style:preserve-3d;transition:transform .16s ease,box-shadow .16s ease}
     .gradient-settings:hover{transform:perspective(700px) translateY(-2px) translateZ(20px)}
     .gradient-settings:active{transform:perspective(700px) translateY(2px) translateZ(4px)}
-    .gradient-option{display:flex;align-items:center;gap:9px;color:#d3d3d9;font-size:12px;cursor:pointer;transform:translateZ(16px);text-shadow:0 2px 0 #050609}
-    .gradient-option input{width:16px;height:16px;accent-color:#c38cff}
-    .gradient-colors{display:flex;align-items:center;gap:8px;margin-top:11px;transform:translateZ(14px)}.gradient-colors label{display:flex;align-items:center;gap:6px;margin:0;color:#92939b;font-size:10px;text-shadow:0 2px 0 #050609}.gradient-colors input{width:31px;height:26px;padding:2px;border:1px solid #3a3b42;background:#17181d;cursor:pointer;transition:transform .14s}.gradient-colors input:active{transform:scale(.92)}
+    .gradient-option{display:flex;align-items:center;gap:9px;color:#d3d3d9;font-size:13px;cursor:pointer;transform:translateZ(16px);text-shadow:0 2px 0 #050609}
+    .gradient-option input{width:16px;height:16px;accent-color:#ffffff}
+    .gradient-colors{display:flex;align-items:center;gap:8px;margin-top:11px;transform:translateZ(14px)}.gradient-colors label{display:flex;align-items:center;gap:6px;margin:0;color:#92939b;font-size:12px;text-shadow:0 2px 0 #050609}.gradient-colors input{width:31px;height:26px;padding:2px;border:1px solid #3a3b42;background:#17181d;cursor:pointer;transition:transform .14s}.gradient-colors input:active{transform:scale(.92)}
     @keyframes arrive{from{opacity:0;transform:translateY(8px) translateZ(-12px)}to{opacity:1;transform:translateY(0) translateZ(14px)}}
     .member .profile-top{gap:10px}.member .mini-logo{width:52px;height:52px;border-radius:13px}.member .profile-about{margin:13px 0 12px;min-height:42px}
-    .empty{grid-column:1/-1;padding:34px 18px;text-align:center;border:1px dashed #34353c;border-radius:18px;color:#85868e;font-size:13px;line-height:1.7;transform:perspective(800px) translateZ(18px);text-shadow:0 2px 0 #050609,0 5px 10px #0009}
-    .empty strong{display:block;margin-bottom:5px;color:#d7d7dc;font-size:15px;transform:translateZ(10px);text-shadow:0 3px 0 #050609,0 6px 0 #29243a}
-    .foot{padding:23px 0 30px;border-top:1px solid #ffffff12;color:#9697a2;font-size:11px;line-height:1.7;letter-spacing:.12em;text-align:center;transform:translateZ(16px);text-shadow:0 2px 0 #050609,0 5px 10px #0009}
-    .toast{position:fixed;left:50%;bottom:22px;z-index:10;max-width:calc(100% - 30px);padding:11px 16px;border:1px solid #ffffff24;border-radius:13px;background:#25262c;color:#f5f5f7;box-shadow:0 12px 30px #0009;font-size:12px;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s,transform .2s;text-shadow:0 2px 0 #050609}
+    .empty{grid-column:1/-1;padding:34px 18px;text-align:center;border:1px solid #34353c;border-radius:18px;color:#85868e;font-size:13px;line-height:1.7;transform:perspective(800px) translateZ(18px);text-shadow:0 2px 0 #050609,0 5px 12px #ffffff18}
+    .empty strong{display:block;margin-bottom:5px;color:#d7d7dc;font-size:15px;transform:translateZ(10px);text-shadow:0 3px 0 #050609,0 6px 0 #ffffff22}
+    .foot{padding:23px 0 30px;color:#9697a2;font-size:12px;line-height:1.7;letter-spacing:.12em;text-align:center;transform:translateZ(16px);text-shadow:0 2px 0 #050609,0 5px 12px #ffffff18}
+    .toast{position:fixed;left:50%;bottom:22px;z-index:10;max-width:calc(100% - 30px);padding:11px 16px;border:1px solid #ffffff44;border-radius:13px;background:#25262c;color:#f5f5f7;box-shadow:0 12px 30px #0009,0 0 18px #ffffff24;font-size:13px;opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s,transform .2s;text-shadow:0 2px 0 #050609}
     .toast.show{opacity:1;transform:translate(-50%,0)}
-    .duplicate-alert{position:fixed;top:14px;left:50%;z-index:20;display:flex;align-items:center;gap:11px;width:max-content;max-width:calc(100% - 24px);padding:11px 16px 11px 11px;border:2px solid #fb5268;border-radius:3px;background:#211116;color:#ffe9ed;box-shadow:0 7px 28px #000a,0 0 0 2px #fb526822;font-size:13px;text-shadow:.35px 0 currentColor,-.35px 0 currentColor;opacity:0;visibility:hidden;transform:translate(-50%,-20px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+    .duplicate-alert{position:fixed;top:14px;left:50%;z-index:20;display:flex;align-items:center;gap:11px;width:max-content;max-width:calc(100% - 24px);padding:11px 16px 11px 11px;border:2px solid #ffffff;border-radius:3px;background:#1b1c22;color:#ffffff;box-shadow:0 7px 28px #000a,0 0 0 2px #ffffff2b,0 0 22px #ffffff29;font-size:13px;text-shadow:.35px 0 currentColor,-.35px 0 currentColor;opacity:0;visibility:hidden;transform:translate(-50%,-20px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
     .duplicate-alert.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-    .duplicate-x{width:27px;height:27px;flex:none;display:grid;place-items:center;border:2px solid #ff5369;border-radius:2px;color:#ff5369;font-size:18px;line-height:1;text-shadow:none;box-shadow:inset 0 0 0 1px #ff536944,0 0 12px #ff536933}
+    .duplicate-x{width:27px;height:27px;flex:none;display:grid;place-items:center;border:2px solid #ffffff;border-radius:2px;color:#ffffff;font-size:18px;line-height:1;text-shadow:none;box-shadow:inset 0 0 0 1px #ffffff44,0 0 12px #ffffff44}
     .auth-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#08090bf2;backdrop-filter:blur(12px);perspective:1200px}
     .auth-gate[hidden]{display:none}
     body.auth-locked{overflow:hidden}
-    .auth-panel{width:min(420px,100%);padding:25px;border:1px solid #ffffff28;background:linear-gradient(150deg,#18191f,#101115);box-shadow:4px 8px 0 #050609,8px 14px 0 #29243a,0 25px 80px #000b;transform:perspective(900px) rotateX(2deg) translateZ(18px);transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease}
-    .auth-panel:hover{transform:perspective(900px) rotateX(0deg) translateY(-3px) translateZ(26px);box-shadow:5px 10px 0 #050609,10px 16px 0 #29243a,0 32px 90px #000d}
+    .auth-panel{width:min(420px,100%);padding:25px;border:1px solid #ffffff38;background:linear-gradient(150deg,#18191f,#101115);box-shadow:4px 8px 0 #050609,8px 14px 0 #ffffff29,0 25px 80px #000b,0 0 26px #ffffff1f;transform:perspective(900px) rotateX(.8deg) translateZ(18px);transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease}
+    .auth-panel:hover{transform:perspective(900px) rotateX(0deg) translateY(-3px) translateZ(26px);box-shadow:5px 10px 0 #050609,10px 16px 0 #ffffff33,0 32px 90px #000d,0 0 32px #ffffff29}
     .auth-panel:active{transform:perspective(900px) translateY(2px) translateZ(6px)}
-    .auth-panel h1{margin:0 0 9px;font-size:27px;letter-spacing:-.05em;transform:translateZ(28px);text-shadow:0 3px 0 #050609,0 7px 0 #29243a,0 12px 20px #000b}
-    .auth-panel p,.auth-save-note{margin:0 0 14px;color:#a7a7b0;font-size:12px;line-height:1.7;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 5px 12px #0009}
+    .auth-panel h1{margin:0 0 9px;font-size:27px;letter-spacing:-.05em;transform:translateZ(28px);text-shadow:0 3px 0 #050609,0 7px 0 #ffffff24,0 12px 20px #ffffff22}
+    .auth-panel p,.auth-save-note{margin:0 0 14px;color:#a7a7b0;font-size:13px;line-height:1.7;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 5px 12px #ffffff1a}
     .auth-fields{display:grid;gap:10px;transform-style:preserve-3d}
     .auth-fields input{width:100%;height:44px;padding:0 12px;border:1px solid #393a42;background:#0b0c10;color:#fff;font:inherit;font-size:13px;transform:perspective(700px) translateZ(16px);transition:transform .15s ease,border-color .18s,box-shadow .15s ease;text-shadow:0 2px 0 #050609}
     .auth-fields input:hover{transform:perspective(700px) translateY(-2px) translateZ(22px)}
-    .auth-fields input:focus{transform:perspective(700px) translateZ(26px);border-color:#a78bfa;box-shadow:4px 7px 0 #050609,8px 11px 0 #29243a}
+    .auth-fields input:focus{transform:perspective(700px) translateZ(26px);border-color:#ffffff;box-shadow:4px 7px 0 #050609,8px 11px 0 #ffffff29,0 0 14px #ffffff24}
     .auth-fields input:active{transform:perspective(700px) translateY(2px) translateZ(4px)}
-    .auth-fields label{margin:0;color:#d3d3d9;font-size:11px;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
+    .auth-fields label{margin:0;color:#d3d3d9;font-size:12px;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
+    .pw-meter-wrap{display:grid;gap:6px;margin-top:2px;transform:translateZ(16px)}
+    .pw-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .pw-bar{height:6px;border:1px solid #ffffff38;background:#121319;transition:background .18s,border-color .18s,box-shadow .18s}
+    .pw-bars[data-level="1"] .pw-bar:nth-child(-n+1){background:#ffffff66;border-color:#ffffff;box-shadow:0 0 8px #ffffff44}
+    .pw-bars[data-level="2"] .pw-bar:nth-child(-n+2){background:#ffffff99;border-color:#ffffff;box-shadow:0 0 10px #ffffff55}
+    .pw-bars[data-level="3"] .pw-bar:nth-child(-n+3){background:#ffffffcc;border-color:#ffffff;box-shadow:0 0 12px #ffffff77}
+    .pw-bars[data-level="4"] .pw-bar:nth-child(-n+4){background:#ffffff;border-color:#ffffff;box-shadow:0 0 14px #ffffffaa}
+    .pw-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#b4b5c0;text-shadow:0 2px 0 #050609}
+    .pw-meta strong{font-weight:700;color:#ffffff;text-shadow:0 0 10px #ffffff44}
     .auth-actions{display:grid;gap:9px;margin-top:15px;transform-style:preserve-3d}
-    .auth-switch{border:0;background:transparent;color:#c5b4ff;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer;transform:translateZ(20px);transition:transform .14s ease,color .15s;text-shadow:0 2px 0 #050609,0 5px 10px #000a}
-    .auth-switch:hover{transform:translateZ(28px) translateY(-2px);color:#fff}
+    .auth-switch{border:0;background:transparent;color:#ffffff;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;transform:translateZ(20px);transition:transform .14s ease,color .15s;text-shadow:0 2px 0 #050609,0 5px 12px #ffffff24}
+    .auth-switch:hover{transform:translateZ(28px) translateY(-2px);color:#fff;text-shadow:0 0 12px #ffffff66}
     .auth-switch:active{transform:translateZ(4px) translateY(2px)!important}
-    #authStatus{min-height:18px;margin-top:13px;color:#dfd6ff;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 4px 10px #0009}
-    .avatar-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;transform:translateZ(16px)}
-    .avatar-controls label{display:flex;align-items:center;gap:6px;margin:0;color:#c9c9d0;font-size:11px;text-shadow:0 2px 0 #050609}
+    #authStatus{min-height:18px;margin-top:13px;color:#ffffff;font-size:13px;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 4px 12px #ffffff24}
+    .avatar-controls{display:flex;gap:10px;flex-wrap:wrap;transform:translateZ(16px)}
+    .avatar-controls label{display:flex;align-items:center;gap:6px;margin:0;color:#c9c9d0;font-size:12px;text-shadow:0 2px 0 #050609}
     .avatar-controls input[type=color]{width:28px;height:24px;padding:1px;border:1px solid #4c4d55;background:#111216;cursor:pointer;transition:transform .14s}
     .avatar-controls input[type=color]:active{transform:scale(.92)}
     .avatar-placeholder{background:#151722!important}
@@ -199,39 +204,41 @@
     .avatar-hat:after{position:absolute;left:-15%;bottom:-4px;width:130%;height:4px;background:#171820;content:""}
     @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) 300px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:680px){.wrap{width:min(100% - 26px,1120px)}.top{height:60px}.hero{padding:55px 0 31px}.search-page{padding:48px 0 60px}.layout{grid-template-columns:1fr;gap:13px}.preview-panel{position:static;grid-row:1}.form-panel{grid-row:2}.grid{grid-template-columns:1fr 1fr}.profile-card:hover,.member:hover{transform:translateY(-3px) translateZ(16px)}}
-    @media(max-width:430px){.hero p{font-size:14px}.form-panel{padding:17px}.panel-head h2{font-size:17px}.live{font-size:9px;padding:6px 7px}.logo-editor{padding:11px;gap:10px}.logo-preview{width:70px;height:70px}.grid{grid-template-columns:1fr}.member{min-height:0}.community-head{align-items:start;flex-direction:column}}
+    @media(max-width:430px){.hero p{font-size:14px}.form-panel{padding:17px}.panel-head h2{font-size:17px}.live{font-size:11px;padding:6px 7px}.logo-editor{padding:11px;gap:10px}.logo-preview{width:70px;height:70px}.grid{grid-template-columns:1fr}.member{min-height:0}.community-head{align-items:start;flex-direction:column}}
     @media(max-width:430px){.developer-profile{gap:13px;padding:15px}.developer-avatar{width:82px;height:92px}.developer-copy strong{font-size:19px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
     *{border-radius:0!important}
-    .panel,.member,.profile-card,.developer-dialog,.developer-profile,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.logo-upload,.privacy-note,.empty,input[type=text],input[type=url],input[type=search],textarea,.toast,.duplicate-alert,.auth-panel,.auth-fields input{box-shadow:3px 3px 0 #050609,6px 6px 0 #29243a}
-    .panel,.member,.profile-card,.developer-profile,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.logo-upload,.privacy-note,.empty,input[type=text],input[type=url],input[type=search],textarea,.auth-panel,.auth-fields input{outline:1px solid #242633;outline-offset:-5px}
-    .btn:hover{transform:perspective(600px) translateY(-4px) translateZ(28px) rotateX(6deg);box-shadow:4px 8px 0 #050609,8px 12px 0 #29243a}
-    .btn:active{transform:perspective(600px) translateY(3px) translateZ(2px) rotateX(-3deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #29243a!important}
-    .developer-profile:hover{box-shadow:5px 9px 0 #050609,10px 14px 0 #29243a}
+    .panel,.member,.profile-card,.developer-dialog,.developer-profile,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.logo-upload,.empty,input[type=text],input[type=url],input[type=search],textarea,.toast,.duplicate-alert,.auth-panel,.auth-fields input{box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff24}
+    .panel,.member,.profile-card,.developer-dialog,.logo-editor,.logo-preview,.account-link,.search-box input,.btn,.like-button,.logo-upload,.empty,input[type=text],input[type=url],input[type=search],textarea,.toast,.auth-panel,.auth-fields input{outline:1px solid #ffffff1c;outline-offset:-5px}
+    .btn:hover{transform:perspective(600px) translateY(-4px) translateZ(28px) rotateX(2deg);box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff2e,0 0 18px #ffffff24}
+    .btn:active{transform:perspective(600px) translateY(3px) translateZ(2px) rotateX(-1deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #ffffff24!important}
+    .developer-profile:hover{box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff2e,0 0 22px #ffffff24}
     .developer-dialog{border-radius:0!important}
-    .detail-dialog{position:fixed;inset:0;width:min(640px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #7163a6;background:linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#17181e),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#0d0e13));color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #29243a;transform:perspective(900px) rotateX(1.5deg)}
+    .detail-dialog{position:fixed;inset:0;width:min(640px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #ffffff88;background:linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#17181e),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#0d0e13));color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #ffffff29,0 0 28px #ffffff24;transform:perspective(900px) rotateX(.6deg);outline:1px solid #ffffff2e;outline-offset:-5px}
     .detail-dialog[open]{animation:detail-window-in .22s steps(5,end) both}
     .detail-dialog::backdrop{background:#030409d9;backdrop-filter:blur(4px)}
     @keyframes detail-window-in{from{opacity:0;transform:translateY(-9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
     .detail-window{position:relative;padding:25px;background:linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#17181e),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#0d0e13));transform-style:preserve-3d}
     .detail-close{position:absolute;top:13px;right:13px;width:34px;height:34px;border:2px solid #55505f;background:#19191f;color:#fff;font:inherit;font-size:21px;cursor:pointer;transform:translateZ(24px);transition:transform .14s}
-    .detail-close:hover{transform:translateZ(30px) scale(1.06)}
+    .detail-close:hover{transform:translateZ(30px) scale(1.06);border-color:#ffffff}
     .detail-close:active{transform:translateZ(6px) translateY(2px)!important}
-    .detail-header{display:flex;align-items:center;gap:16px;padding:5px 45px 17px 0;border-bottom:1px solid #34313f;transform-style:preserve-3d}
-    .detail-avatar{position:relative;width:88px;height:88px;flex:none;object-fit:cover;overflow:hidden;border:2px solid #8170ca;box-shadow:3px 3px 0 #050609,6px 6px 0 #29243a;transform:translateZ(30px)}
+    .detail-header{display:flex;align-items:center;gap:16px;padding:5px 45px 17px 0;border-bottom:1px solid #ffffff16;transform-style:preserve-3d}
+    .detail-avatar{position:relative;width:88px;height:88px;flex:none;object-fit:cover;overflow:hidden;border:2px solid #ffffff88;box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff29,0 0 16px #ffffff22;transform:translateZ(30px)}
     .detail-avatar img{width:100%;height:100%;display:block;object-fit:cover}
-    .detail-header h2{margin:0 0 5px;font-size:23px;transform:translateZ(26px);text-shadow:0 3px 0 #050609,0 6px 0 #29243a}.detail-header p{margin:0;color:#aaa5b5;font-size:11px;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
-    .detail-about{margin:18px 0;color:#dedbe7;font-size:14px;line-height:1.8;overflow-wrap:anywhere;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 6px 12px #000a}
-    .detail-section{margin-top:20px;padding-top:16px;border-top:1px solid #34313f}
+    .detail-header h2{display:inline-block;margin:0 0 5px;font-size:23px;max-width:100%;transform:translateZ(26px) skewX(-5deg);color:#f5f5f7;text-shadow:none!important;filter:none!important}
+    .detail-header h2.gradient-text{color:transparent!important;background-image:var(--name-gradient,linear-gradient(90deg,#ff7aab 0%,#ffcf70 50%,#9de8ff 100%));background-size:100% 100%;background-repeat:no-repeat;background-clip:text;-webkit-background-clip:text}
+    .detail-header p{margin:0;color:#aaa5b5;font-size:12px;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
+    .detail-about{margin:18px 0;color:#dedbe7;font-size:14px;line-height:1.8;overflow-wrap:anywhere;transform:translateZ(24px);text-shadow:0 3px 0 #050609,0 6px 14px #ffffff1f}
+    .detail-section{margin-top:20px;padding-top:16px;border-top:1px solid #ffffff16}
     .detail-section h3{margin:0 0 12px;font-size:15px}
-    .compat-dialog{position:fixed;inset:0;width:min(680px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #6c5d9c;background:#0d0e13;color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #29243a;transform:perspective(900px) rotateX(1.5deg)}
+    .compat-dialog{position:fixed;inset:0;width:min(680px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #ffffff88;background:#0d0e13;color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #ffffff29,0 0 28px #ffffff24;transform:perspective(900px) rotateX(.6deg);outline:1px solid #ffffff2e;outline-offset:-5px}
     .compat-dialog::backdrop{background:#030409d9;backdrop-filter:blur(4px)}
     .compat-inner{position:relative;padding:26px;transform-style:preserve-3d}
-    .compat-title{margin:0 48px 8px 0;font-size:23px;transform:translateZ(26px);text-shadow:0 3px 0 #050609,0 6px 0 #29243a}
-    .compat-caption{margin:0 0 19px;color:#aaa5b5;font-size:12px;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
+    .compat-title{margin:0 48px 8px 0;font-size:23px;transform:translateZ(26px);text-shadow:0 3px 0 #050609,0 6px 0 #ffffff24}
+    .compat-caption{margin:0 0 19px;color:#aaa5b5;font-size:13px;transform:translateZ(18px);text-shadow:0 2px 0 #050609}
     .device-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;transform-style:preserve-3d}
-    .device-card{display:grid;justify-items:center;gap:8px;padding:12px 7px;border:2px solid #33313d;background:#14151b;font-size:10px;box-shadow:3px 3px 0 #050609,6px 6px 0 #29243a;transform:translateZ(14px);transition:transform .15s ease,box-shadow .15s ease;text-shadow:0 2px 0 #050609}
-    .device-card:hover{transform:translateZ(26px) translateY(-3px) rotateX(4deg);box-shadow:4px 8px 0 #050609,8px 12px 0 #29243a}
+    .device-card{display:grid;justify-items:center;gap:8px;padding:12px 7px;border:2px solid #33313d;background:#14151b;font-size:12px;box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff24;transform:translateZ(14px);transition:transform .15s ease,box-shadow .15s ease;text-shadow:0 2px 0 #050609}
+    .device-card:hover{transform:translateZ(26px) translateY(-3px) rotateX(1.5deg);border-color:#ffffff77;box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff2e,0 0 16px #ffffff22}
     .device-card:active{transform:translateZ(3px) translateY(2px)!important;box-shadow:1px 1px 0 #050609!important}
     .device-icon{position:relative;width:68px;height:58px;background:#10121a;overflow:hidden}
     .device-icon i{position:absolute;display:block}
@@ -265,15 +272,16 @@
     .device-car i{left:9px;top:25px;width:50px;height:19px;border:4px solid #acd7f2;background:#30445b}
     .device-car:before{content:"";position:absolute;left:19px;top:15px;width:31px;height:15px;border:4px solid #acd7f2;border-bottom:0;background:#30445b;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
     .device-car:after{content:"";position:absolute;left:17px;bottom:6px;width:10px;height:10px;border:3px solid #11151d;background:#ffd073;box-shadow:26px 0 0 -3px #ffd073,26px 0 0 0 #11151d}
-    .compat-footer{margin:18px 0 0;padding:14px;border:2px solid #8673ca;background:#211b31;color:#e4dbff;text-align:center;font-size:16px;box-shadow:3px 3px 0 #050609,6px 6px 0 #29243a;transform:translateZ(22px);text-shadow:0 2px 0 #050609}
-    .secret-dog{position:fixed;right:18px;bottom:-66px;z-index:12;width:84px;height:128px;padding:0;border:0;background:transparent;cursor:pointer;transition:bottom .28s steps(4,end);touch-action:manipulation}
-    .secret-dog img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(3px 3px 0 #08090d)}
-    .secret-dog.found{bottom:8px}
+    .compat-footer{margin:18px 0 0;padding:14px;border:2px solid #ffffff88;background:#1c1d24;color:#ffffff;text-align:center;font-size:16px;box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff29,0 0 18px #ffffff22;transform:translateZ(22px);text-shadow:0 2px 0 #050609}
+    .secret-dog{position:fixed;right:-56px;bottom:28px;z-index:12;width:96px;height:96px;padding:0;border:0;background:transparent;cursor:pointer;transition:right .28s steps(4,end);touch-action:manipulation}
+    .secret-dog:hover{right:-44px}
+    .secret-dog.found{right:8px}
+    .secret-dog img{position:absolute;right:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:right bottom;transform:rotate(-16deg);filter:drop-shadow(0 0 10px #ffffff44) drop-shadow(-3px 3px 0 #08090d)}
     .secret-dog.shake img{animation:dog-shiver .52s steps(6,end)}
-    @keyframes dog-shiver{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-3px,1px) rotate(-4deg)}40%{transform:translate(4px,-1px) rotate(4deg)}60%{transform:translate(-3px,0) rotate(-3deg)}80%{transform:translate(2px,1px) rotate(2deg)}}
-    .dog-bubble{position:absolute;right:55px;bottom:98px;width:max-content;max-width:min(230px,calc(100vw - 110px));padding:12px 15px;border:4px solid #111;background:#fff;color:#111;font-size:13px;line-height:1.4;box-shadow:4px 4px 0 #000;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .15s,transform .15s,visibility .15s}
-    .dog-bubble:after{content:"";position:absolute;right:14px;bottom:-11px;width:12px;height:12px;background:#fff;border-right:4px solid #111;border-bottom:4px solid #111;transform:rotate(45deg)}
-    .secret-dog.found .dog-bubble{opacity:1;visibility:visible;transform:translateY(0)}
+    @keyframes dog-shiver{0%,100%{transform:rotate(-16deg) translate(0,0)}20%{transform:rotate(-20deg) translate(-3px,1px)}40%{transform:rotate(-12deg) translate(3px,-1px)}60%{transform:rotate(-19deg) translate(-3px,0)}80%{transform:rotate(-14deg) translate(2px,1px)}}
+    .dog-bubble{position:absolute;right:84px;bottom:52px;width:max-content;max-width:min(230px,calc(100vw - 120px));padding:10px 14px;border:4px solid #111;background:#fff;color:#111;font-size:13px;font-weight:700;line-height:1.4;box-shadow:4px 4px 0 #000,0 0 16px #ffffff44;opacity:0;visibility:hidden;transform:translateX(8px);transition:opacity .15s,transform .15s,visibility .15s}
+    .dog-bubble:after{content:"";position:absolute;right:-10px;bottom:12px;width:12px;height:12px;background:#fff;border-top:4px solid #111;border-right:4px solid #111;transform:rotate(45deg)}
+    .secret-dog.found .dog-bubble{opacity:1;visibility:visible;transform:translateX(0)}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
     @media(max-width:430px){.detail-window{padding:18px}.detail-avatar{width:70px;height:70px}.detail-header h2{font-size:19px}}
     @media(max-width:430px){.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compat-inner{padding:19px}.compat-title{font-size:19px}}
@@ -285,73 +293,181 @@
   <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <form class="auth-panel" id="authForm">
       <h1 id="authTitle">로그인</h1>
-      <p id="authDescription">로그인하거나 게스트로 소개를 둘러볼 수 있어요.</p>
-      <p class="auth-save-note">로그인하면 이 브라우저에 저장되어 다음에도 로그인 상태가 유지돼요.</p>
-      <div class="auth-fields"><input id="authEmail" type="email" autocomplete="email" placeholder="이메일" aria-label="이메일" required><input id="authPassword" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" minlength="6" required></div>
-      <div class="auth-actions"><button class="btn primary" id="authSubmit" type="submit">로그인</button><button class="auth-switch" id="authModeSwitch" type="button">처음이야? 이메일로 가입하기</button><button class="auth-switch" id="guestButton" type="button">게스트로 둘러보기</button></div>
+      <p id="authDescription">로그인하거나 게스트로 둘러보실 수 있습니다.</p>
+      <div class="auth-fields">
+        <input id="authEmail" type="email" autocomplete="email" placeholder="이메일 주소" aria-label="이메일" required>
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" required>
+        <div class="pw-meter-wrap" aria-live="polite">
+          <div class="pw-bars" id="pwBars" data-level="0" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-label="비밀번호 보안 강도">
+            <span class="pw-bar"></span>
+            <span class="pw-bar"></span>
+            <span class="pw-bar"></span>
+            <span class="pw-bar"></span>
+          </div>
+          <div class="pw-meta" id="pwMeta" data-level="0">
+            <span id="pwHint"></span>
+            <strong id="pwLevelText">0 / 4단계</strong>
+          </div>
+        </div>
+      </div>
+      <div class="auth-actions">
+        <button class="btn primary" id="authSubmit" type="submit">로그인</button>
+        <button class="auth-switch" id="authModeSwitch" type="button">처음이신가요? 이메일로 가입하기</button>
+        <button class="auth-switch" id="guestButton" type="button">게스트로 둘러보기</button>
+      </div>
       <p id="authStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
   <header class="top wrap">
     <a class="brand" href="#home">자기소개</a>
-    <nav class="top-actions" aria-label="바로가기"><button class="btn" type="button" id="openDeveloper">개발자 소개</button><button class="btn" type="button" id="openCompatibility">호환기기</button><a class="btn primary" id="registerLink" href="#write">자기소개 등록</a><button class="btn" type="button" id="guestLoginButton" hidden>로그인</button><button class="btn" type="button" id="logoutButton" hidden>로그아웃</button></nav>
+    <nav class="top-actions" aria-label="바로가기">
+      <button class="btn" type="button" id="openDeveloper">개발자 소개</button>
+      <button class="btn" type="button" id="openCompatibility">호환기기</button>
+      <a class="btn primary" id="registerLink" href="#write">자기소개 등록</a>
+      <button class="btn" type="button" id="guestLoginButton" hidden>로그인</button>
+      <button class="btn" type="button" id="logoutButton" hidden>로그아웃</button>
+    </nav>
   </header>
   <main id="top" class="wrap">
     <section class="page search-page" id="homePage">
       <h1>소개</h1>
-      <p class="search-lead">이름을 검색해 소개를 찾아보세요.</p>
-      <p class="search-lead" id="guestNotice" hidden>게스트예요. 소개를 둘러볼 수 있어요. 등록과 수정은 로그인한 뒤 이용해 주세요.</p>
-        <div class="search-box"><input id="nameSearch" type="search" placeholder="이름으로 검색" aria-label="이름으로 검색" autocomplete="off"></div>
+      <p class="search-lead">이름을 검색해 등록된 소개를 찾아보세요.</p>
+      <p class="search-lead" id="guestNotice" hidden>게스트 모드입니다. 둘러보기는 자유롭게 가능하며, 등록과 수정은 로그인 후 이용하실 수 있습니다.</p>
+      <div class="search-box"><input id="nameSearch" type="search" placeholder="이름으로 검색" aria-label="이름으로 검색" autocomplete="off"></div>
       <section class="community" id="people">
-        <div class="community-head"><div><h2>인기 소개</h2><p id="searchStatus">좋아요가 많은 순서로 보여드립니다.</p></div><span class="count" id="profileCount">0명</span></div>
-        <div class="grid" id="profileGrid"><div class="empty" id="emptyState"><strong>아직 소개가 없습니다.</strong>먼저 자기소개를 등록해 보세요.</div></div>
+        <div class="community-head">
+          <div>
+            <h2>인기 소개</h2>
+            <p id="searchStatus">좋아요가 많은 순서대로 표시됩니다.</p>
+          </div>
+          <span class="count" id="profileCount">0명</span>
+        </div>
+        <div class="grid" id="profileGrid">
+          <div class="empty" id="emptyState"><strong>아직 등록된 소개가 없습니다</strong>첫 번째로 자기소개를 등록해 보세요.</div>
+        </div>
       </section>
     </section>
 
     <section class="page" id="writePage" hidden>
-      <div class="community-head" style="margin:42px 0 20px"><div><h2 id="writeHeading">자기소개 등록</h2><p>소개를 작성해 등록해 주세요.</p></div><a class="btn" href="#home">소개로 돌아가기</a></div>
+      <div class="community-head" style="margin:42px 0 20px">
+        <div>
+          <h2 id="writeHeading">자기소개 등록</h2>
+          <p>내용을 작성한 뒤 등록 버튼을 눌러주세요.</p>
+        </div>
+        <a class="btn" href="#home">목록으로 돌아가기</a>
+      </div>
       <section class="layout" id="make" aria-label="자기소개 작성">
-      <form class="panel form-panel" id="profileForm">
-        <div class="panel-head"><div><h2 id="formTitle">자기소개 작성</h2><p id="formHint">로그인하면 본인 소개를 수정하거나 삭제할 수 있습니다.</p></div><span class="live" id="connectionState">연결 준비 중</span></div>
-        <div class="field"><label for="nickname">이름 또는 닉네임 <span class="hint">최대 18자</span></label><input id="nickname" name="nickname" type="text" maxlength="18" placeholder="예: 베이스" autocomplete="nickname" required></div>
-        <div class="field"><label for="about">자기소개 <span class="hint">최대 110자</span></label><textarea id="about" name="about" maxlength="110" placeholder="좋아하는 것이나 요즘 관심 있는 내용을 적어주세요." required></textarea></div>
-        <div class="field"><label for="interest">좋아해요 <span class="hint">최대 24자</span></label><input id="interest" name="interest" type="text" maxlength="24" placeholder="예: 게임, 그림, 강아지"></div>
-        <input id="accountName" name="accountName" type="hidden">
-        <div class="field"><label for="accountUrl">계정 링크 <span class="hint">선택</span></label><input id="accountUrl" name="accountUrl" type="url" maxlength="300" placeholder="https://... 계정 링크"><p class="logo-file-note">링크만 넣으면 프로필에 연결됩니다. GitHub 링크는 이름도 자동으로 표시됩니다.</p></div>
-        <div class="gradient-settings"><label class="gradient-option"><input id="gradientText" name="gradientText" type="checkbox"> 그라데이션 적용</label><div class="gradient-colors" aria-label="이름 그라데이션 색 고르기"><label>색 1 <input id="gradientColor1" type="color" value="#ff7aab" aria-label="그라데이션 첫 번째 색"></label><label>색 2 <input id="gradientColor2" type="color" value="#ffcf70" aria-label="그라데이션 두 번째 색"></label><label>색 3 <input id="gradientColor3" type="color" value="#9de8ff" aria-label="그라데이션 세 번째 색"></label></div></div>
-        <div class="field">
-          <span class="field-label">프로필 꾸미기</span>
-          <div class="logo-editor">
-            <div class="logo-controls">
-              <div class="avatar-controls"><label><input id="avatarSunglasses" type="checkbox"> 선글라스</label><label><input id="avatarHat" type="checkbox"> 모자</label><label>카드 배경 <input id="avatarBackground" type="color" value="#34384f" aria-label="프로필 카드 배경색"></label></div>
-              <p class="logo-file-note" id="logoFileNote">고른 색은 프로필 네모칸 전체에 적용돼요. 사진은 올릴 수 없습니다.</p>
+        <form class="panel form-panel" id="profileForm">
+          <div class="panel-head">
+            <div>
+              <h2 id="formTitle">자기소개 작성</h2>
+              <p id="formHint">로그인하시면 작성한 소개를 언제든 수정하거나 삭제하실 수 있습니다.</p>
             </div>
-            <div class="logo-preview" id="logoPreview" aria-label="꾸민 프로필 미리보기"></div>
+            <span class="live" id="connectionState">연결 준비 중</span>
           </div>
-        </div>
-        <button class="btn primary submit" type="submit" id="submitProfile">소개 등록 <span aria-hidden="true">↗</span></button>
-      </form>
+          <div class="field"><label for="nickname">이름 또는 닉네임</label><input id="nickname" name="nickname" type="text" maxlength="18" placeholder="닉네임을 입력하세요 (최대 18자)" autocomplete="nickname" required></div>
+          <div class="field"><label for="about">자기소개</label><textarea id="about" name="about" maxlength="110" placeholder="자기소개를 입력하세요 (최대 110자)" required></textarea></div>
+          <div class="field"><label for="interest">관심사</label><input id="interest" name="interest" type="text" maxlength="24" placeholder="좋아하는 것을 입력하세요 (최대 24자)"></div>
+          <input id="accountName" name="accountName" type="hidden">
+          <div class="field"><label for="accountUrl">계정 링크</label><input id="accountUrl" name="accountUrl" type="url" maxlength="300" placeholder="https://... (선택 사항)"></div>
+          <div class="gradient-settings">
+            <label class="gradient-option"><input id="gradientText" name="gradientText" type="checkbox" checked> 그라데이션 적용</label>
+            <div class="gradient-colors" aria-label="이름 그라데이션 색상 선택">
+              <label>색상 1 <input id="gradientColor1" type="color" value="#ff7aab" aria-label="그라데이션 첫 번째 색상"></label>
+              <label>색상 2 <input id="gradientColor2" type="color" value="#ffcf70" aria-label="그라데이션 두 번째 색상"></label>
+              <label>색상 3 <input id="gradientColor3" type="color" value="#9de8ff" aria-label="그라데이션 세 번째 색상"></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">프로필 꾸미기</span>
+            <div class="logo-editor">
+              <div class="logo-controls">
+                <div class="avatar-controls">
+                  <label><input id="avatarSunglasses" type="checkbox"> 선글라스</label>
+                  <label><input id="avatarHat" type="checkbox"> 모자</label>
+                  <label>카드 배경 <input id="avatarBackground" type="color" value="#34384f" aria-label="프로필 카드 배경색"></label>
+                </div>
+              </div>
+              <div class="logo-preview" id="logoPreview" aria-label="꾸민 프로필 미리보기"></div>
+            </div>
+          </div>
+          <button class="btn primary submit" type="submit" id="submitProfile">소개 등록 <span aria-hidden="true">↗</span></button>
+        </form>
 
-      <aside class="panel preview-panel" aria-label="자기소개 미리보기">
-        <div class="preview-title"><span>미리보기</span><span>바로 반영</span></div>
-        <div class="profile-card" id="profilePreview">
-          <div class="profile-top"><div class="mini-logo" id="previewLogo"></div><div class="profile-name"><b id="previewName">이름 또는 닉네임</b><span>자기소개</span><span class="presence-status" id="previewPresence">오프라인</span></div></div>
-          <p class="profile-about" id="previewAbout">소개를 적으면 여기에 표시됩니다.</p>
-          <div class="tags"><span class="tag" id="previewInterest">좋아해요</span></div>
-          <a class="account-link" id="previewAccount" hidden target="_blank" rel="noopener noreferrer"></a>
-          <div class="profile-bottom"><span>자기소개</span><span>방금 등록됨</span></div>
-        </div>
-      </aside>
+        <aside class="panel preview-panel" aria-label="자기소개 미리보기">
+          <div class="preview-title"><span>미리보기</span><span>실시간 반영</span></div>
+          <div class="profile-card" id="profilePreview">
+            <div class="profile-top">
+              <div class="mini-logo" id="previewLogo"></div>
+              <div class="profile-name">
+                <b id="previewName">닉네임</b>
+                <span>자기소개</span>
+                <span class="presence-status" id="previewPresence">오프라인</span>
+              </div>
+            </div>
+            <p class="profile-about" id="previewAbout">작성하신 자기소개가 이곳에 표시됩니다.</p>
+            <div class="tags"><span class="tag" id="previewInterest">관심사</span></div>
+            <a class="account-link" id="previewAccount" hidden target="_blank" rel="noopener noreferrer"></a>
+            <div class="profile-bottom"><span>자기소개</span><span>방금 등록됨</span></div>
+          </div>
+        </aside>
       </section>
     </section>
   </main>
-  <dialog class="developer-dialog" id="developerDialog" aria-labelledby="developerTitle"><section class="developer-profile"><button class="developer-close" id="closeDeveloper" type="button" aria-label="닫기">×</button><img class="developer-avatar" src="assets/base-profile.png" alt="베이스의 강아지 사진"><div class="developer-copy"><h2 id="developerTitle">개발자 소개</h2><strong>베이스</strong><p>안녕하세요, 베이스입니다. 게임 좋아합니다.</p></div></section></dialog>
-  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailName"><div class="detail-window"><button class="detail-close" id="closeDetail" type="button" aria-label="닫기">×</button><div class="detail-header"><div class="detail-avatar" id="detailAvatar"></div><div><p id="detailRank"></p><h2 id="detailName"></h2><p>자기소개</p><span class="presence-status" id="detailPresence">오프라인</span></div></div><p class="detail-about" id="detailAbout"></p><div id="detailInterest" class="tag" hidden></div><a class="account-link" id="detailAccount" hidden target="_blank" rel="noopener noreferrer"></a></div></dialog>
-  <dialog class="compat-dialog" id="compatDialog" aria-labelledby="compatTitle"><div class="compat-inner"><button class="detail-close" id="closeCompat" type="button" aria-label="닫기">×</button><h2 class="compat-title" id="compatTitle">호환기기</h2><p class="compat-caption">여러 가지가 다 되네.</p><div class="device-grid"><div class="device-card"><div class="device-icon device-tv"><i></i></div><span>TV</span></div><div class="device-card"><div class="device-icon device-fridge"><i></i></div><span>냉장고</span></div><div class="device-card"><div class="device-icon device-microwave"><i></i></div><span>전자레인지</span></div><div class="device-card"><div class="device-icon device-laptop"><i></i></div><span>노트북</span></div><div class="device-card"><div class="device-icon device-phone"><i></i></div><span>휴대폰</span></div><div class="device-card"><div class="device-icon device-console"><i></i></div><span>게임기</span></div><div class="device-card"><div class="device-icon device-camera"><i></i></div><span>카메라</span></div><div class="device-card"><div class="device-icon device-radio"><i></i></div><span>라디오</span></div><div class="device-card"><div class="device-icon device-vr"><i></i></div><span>VR</span></div><div class="device-card"><div class="device-icon device-keyboard"><i></i></div><span>키보드 인터페이스</span></div><div class="device-card"><div class="device-icon device-house"><i></i></div><span>집</span></div><div class="device-card"><div class="device-icon device-car"><i></i></div><span>차</span></div></div><p class="compat-footer">모든 기기 지원 가능</p></div></dialog>
-  <button class="secret-dog" id="secretDog" type="button" aria-label="숨은 강아지를 찾아보세요"><span class="dog-bubble" role="status">왜 만져</span><img src="assets/base-profile.png" alt=""></button>
+  <dialog class="developer-dialog" id="developerDialog" aria-labelledby="developerTitle">
+    <section class="developer-profile">
+      <button class="developer-close" id="closeDeveloper" type="button" aria-label="닫기">×</button>
+      <img class="developer-avatar" src="assets/base-profile.png" alt="베이스 강아지">
+      <div class="developer-copy">
+        <h2 id="developerTitle">개발자 소개</h2>
+        <strong>베이스</strong>
+        <p>안녕하세요, 베이스입니다. 게임을 좋아합니다.</p>
+      </div>
+    </section>
+  </dialog>
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailName">
+    <div class="detail-window">
+      <button class="detail-close" id="closeDetail" type="button" aria-label="닫기">×</button>
+      <div class="detail-header">
+        <div class="detail-avatar" id="detailAvatar"></div>
+        <div>
+          <p id="detailRank"></p>
+          <h2 id="detailName"></h2>
+          <p>자기소개</p>
+          <span class="presence-status" id="detailPresence">오프라인</span>
+        </div>
+      </div>
+      <p class="detail-about" id="detailAbout"></p>
+      <div id="detailInterest" class="tag" hidden></div>
+      <a class="account-link" id="detailAccount" hidden target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </dialog>
+  <dialog class="compat-dialog" id="compatDialog" aria-labelledby="compatTitle">
+    <div class="compat-inner">
+      <button class="detail-close" id="closeCompat" type="button" aria-label="닫기">×</button>
+      <h2 class="compat-title" id="compatTitle">호환기기</h2>
+      <p class="compat-caption">다양한 기기에서 이용하실 수 있습니다.</p>
+      <div class="device-grid">
+        <div class="device-card"><div class="device-icon device-tv"><i></i></div><span>TV</span></div>
+        <div class="device-card"><div class="device-icon device-fridge"><i></i></div><span>냉장고</span></div>
+        <div class="device-card"><div class="device-icon device-microwave"><i></i></div><span>전자레인지</span></div>
+        <div class="device-card"><div class="device-icon device-laptop"><i></i></div><span>노트북</span></div>
+        <div class="device-card"><div class="device-icon device-phone"><i></i></div><span>휴대폰</span></div>
+        <div class="device-card"><div class="device-icon device-console"><i></i></div><span>게임기</span></div>
+        <div class="device-card"><div class="device-icon device-camera"><i></i></div><span>카메라</span></div>
+        <div class="device-card"><div class="device-icon device-radio"><i></i></div><span>라디오</span></div>
+        <div class="device-card"><div class="device-icon device-vr"><i></i></div><span>VR</span></div>
+        <div class="device-card"><div class="device-icon device-keyboard"><i></i></div><span>키보드 인터페이스</span></div>
+        <div class="device-card"><div class="device-icon device-house"><i></i></div><span>집</span></div>
+        <div class="device-card"><div class="device-icon device-car"><i></i></div><span>차</span></div>
+      </div>
+      <p class="compat-footer">모든 기기에서 지원됩니다</p>
+    </div>
+  </dialog>
+  <button class="secret-dog" id="secretDog" type="button" aria-label="숨은 강아지"><span class="dog-bubble" role="status">ㅠㅠㅠ</span><img src="assets/base-profile.png" alt=""></button>
   <footer class="wrap foot">Copyright © 2026 EXE Community All rights reserved</footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="duplicate-alert" id="duplicateAlert" role="alert" aria-live="assertive"><span class="duplicate-x" aria-hidden="true">×</span><span>이 이름은 이미 사용 중입니다</span></div>
+  <div class="duplicate-alert" id="duplicateAlert" role="alert" aria-live="assertive"><span class="duplicate-x" aria-hidden="true">×</span><span>이미 사용 중인 이름입니다.</span></div>
   <script>
     (()=>{
       const cfg=window.PROFILE_CONFIG||{};
@@ -365,6 +481,10 @@
       const authPassword=document.querySelector('#authPassword');
       const authStatus=document.querySelector('#authStatus');
       const authSubmit=document.querySelector('#authSubmit');
+      const pwBars=document.querySelector('#pwBars');
+      const pwMeta=document.querySelector('#pwMeta');
+      const pwHint=document.querySelector('#pwHint');
+      const pwLevelText=document.querySelector('#pwLevelText');
       const logoutButton=document.querySelector('#logoutButton');
       const guestButton=document.querySelector('#guestButton');
       const guestLoginButton=document.querySelector('#guestLoginButton');
@@ -382,7 +502,6 @@
       const nicknameInput=document.querySelector('#nickname');
       const logoPreview=document.querySelector('#logoPreview');
       const previewLogo=document.querySelector('#previewLogo');
-      const logoFileNote=document.querySelector('#logoFileNote');
       const submitButton=form.querySelector('[type="submit"]');
       let editingProfile=null;
       let currentUser=null;
@@ -400,31 +519,61 @@
       let nameCheckTimer;
       let nameCheckVersion=0;
       let duplicateTimer;
+
+      function measurePasswordStrength(pw){
+        const value=String(pw||'');
+        if(!value)return {level:0,label:'0 / 4단계',hint:''};
+        const checks=[
+          value.length>=8,
+          /[A-Z]/.test(value),
+          /[0-9]/.test(value),
+          /[^A-Za-z0-9]/.test(value)
+        ];
+        const level=checks.filter(Boolean).length;
+        const labels=['약함','보통','괜찮음','좋음','완벽'];
+        return {
+          level,
+          label:`${level} / 4단계`,
+          hint:labels[level]||''
+        };
+      }
+      function updatePasswordMeter(){
+        const result=measurePasswordStrength(authPassword.value);
+        pwBars.dataset.level=String(result.level);
+        pwBars.setAttribute('aria-valuenow',String(result.level));
+        pwMeta.dataset.level=String(result.level);
+        pwLevelText.textContent=result.label;
+        pwHint.textContent=result.hint;
+        return result.level;
+      }
+      authPassword.addEventListener('input',updatePasswordMeter);
+      updatePasswordMeter();
+
       const profileData=()=>({nickname:document.querySelector('#nickname').value.trim(),about:document.querySelector('#about').value.trim(),interest:cleanInterest(document.querySelector('#interest').value),account_name:document.querySelector('#accountName').value.trim(),account_url:document.querySelector('#accountUrl').value.trim(),avatar_style:{sunglasses:document.querySelector('#avatarSunglasses').checked,hat:document.querySelector('#avatarHat').checked,background:document.querySelector('#avatarBackground').value},gradient_text:document.querySelector('#gradientText').checked,gradient_colors:['#gradientColor1','#gradientColor2','#gradientColor3'].map(selector=>document.querySelector(selector).value).join(',')});
       function cleanInterest(value){return value.trim().replace(/[을를]\s*$/,'')}
       function safeAccountUrl(value){try{const parsed=new URL(value);return parsed.protocol==='https:'?parsed.href:''}catch{return ''}}
-      function applyNameGradient(el,enabled,colorString){const colors=String(colorString||'').split(',').map(color=>color.trim()).filter(color=>/^#[\da-f]{6}$/i.test(color));const palette=colors.length===3?colors:['#ff7aab','#ffcf70','#9de8ff'];el.classList.toggle('gradient-text',Boolean(enabled));if(enabled)el.style.setProperty('--name-gradient',`linear-gradient(100deg,${palette[0]},${palette[1]},${palette[2]},${palette[0]})`);else el.style.removeProperty('--name-gradient')}
+      function applyNameGradient(el,enabled,colorString){const colors=String(colorString||'').split(',').map(color=>color.trim()).filter(color=>/^#[\da-f]{6}$/i.test(color));const palette=colors.length===3?colors:['#ff7aab','#ffcf70','#9de8ff'];el.classList.toggle('gradient-text',enabled!==false);el.style.setProperty('--name-gradient',`linear-gradient(90deg,${palette[0]} 0%,${palette[1]} 50%,${palette[2]} 100%)`)}
       function normalizedName(value){return String(value||'').trim().toLocaleLowerCase('ko')}
       function setPresenceBadge(element,nickname){const online=onlineNicknames.has(normalizedName(nickname));element.textContent=online?'온라인':'오프라인';element.classList.toggle('is-online',online)}
       function startPresence(){if(!connected||presenceChannel||(!currentUser&&!guestMode))return;const presenceKey=currentUser?.id||`guest-${visitorId}`;presenceReady=false;presenceChannel=client.channel('profile-presence',{config:{private:true,presence:{key:presenceKey}}});presenceChannel.on('presence',{event:'sync'},()=>{const names=new Set();Object.values(presenceChannel.presenceState()).flat().forEach(payload=>(payload.nicknames||[]).forEach(name=>names.add(normalizedName(name))));onlineNicknames=names;render()}).subscribe(status=>{if(status==='SUBSCRIBED'){presenceReady=true;syncOwnPresence()}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){presenceReady=false;onlineNicknames=new Set();render()}})}
-      async function syncOwnPresence(){if(!presenceChannel||!presenceReady||!currentUser)return;const nicknames=profiles.filter(profile=>profile.user_id===currentUser.id).map(profile=>profile.nickname);try{if(nicknames.length)await presenceChannel.track({nicknames});else await presenceChannel.untrack()}catch(error){console.warn('온라인 상태를 갱신하지 못했습니다.',error)}}
+      async function syncOwnPresence(){if(!presenceChannel||!presenceReady||!currentUser)return;const nicknames=profiles.filter(profile=>profile.user_id===currentUser.id).map(profile=>profile.nickname);try{if(nicknames.length)await presenceChannel.track({nicknames});else await presenceChannel.untrack()}catch(error){console.warn('온라인 상태 갱신 실패',error)}}
       function stopPresence(){const channel=presenceChannel;presenceChannel=null;presenceReady=false;onlineNicknames=new Set();if(channel&&client)client.removeChannel(channel);render()}
-      async function findAccountIdentity(value){const parsed=new URL(value);if(['www.github.com','github.com'].includes(parsed.hostname.toLowerCase())){const login=parsed.pathname.split('/').filter(Boolean)[0];if(!login)return null;const response=await fetch(`https://api.github.com/users/${encodeURIComponent(login)}`,{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw new Error('GitHub 계정을 찾을 수 없습니다');const user=await response.json();return {name:user.name||user.login,aliases:[user.name,user.login].filter(Boolean),url:`https://github.com/${user.login}`}}return null}
+      async function findAccountIdentity(value){const parsed=new URL(value);if(['www.github.com','github.com'].includes(parsed.hostname.toLowerCase())){const login=parsed.pathname.split('/').filter(Boolean)[0];if(!login)return null;const response=await fetch(`https://api.github.com/users/${encodeURIComponent(login)}`,{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw new Error('GitHub 계정을 찾을 수 없습니다.');const user=await response.json();return {name:user.name||user.login,aliases:[user.name,user.login].filter(Boolean),url:`https://github.com/${user.login}`}}return null}
       function userHasProfile(){return Boolean(currentUser&&profiles.some(p=>p.user_id===currentUser.id))}
       async function checkUserAlreadyHasProfile(){if(!currentUser)return false;if(userHasProfile())return true;if(connected){const {data,error}=await client.from('profiles').select('id').eq('user_id',currentUser.id).limit(1);if(error)throw error;return Boolean(data?.length)}return false}
-      function setPage(){let writing=location.hash==='#write';if(writing&&!currentUser){writing=false;history.replaceState(null,'',`${location.pathname}${location.search}#home`);guestMode=false;setAuthMode('login');setAuthGate(true);authStatus.textContent='소개 등록과 수정은 로그인한 뒤 이용할 수 있어요.'}if(writing&&!editingProfile&&userHasProfile()){writing=false;history.replaceState(null,'',`${location.pathname}${location.search}#home`);showAlert('두개 이상의 자기소개는 만들수 없습니다!')}if(!writing&&editingProfile){editingProfile=null;form.reset();document.querySelector('#formTitle').textContent='자기소개 작성';document.querySelector('#writeHeading').textContent='자기소개 등록';submitButton.innerHTML='소개 등록 <span aria-hidden="true">↗</span>';logoFileNote.textContent='고른 색은 프로필 네모칸 전체에 적용돼요. 사진은 올릴 수 없습니다.';updatePreview()}document.querySelector('#homePage').hidden=writing;document.querySelector('#writePage').hidden=!writing;window.scrollTo({top:0,behavior:'smooth'})}
+      function setPage(){let writing=location.hash==='#write';if(writing&&!currentUser){writing=false;history.replaceState(null,'',`${location.pathname}${location.search}#home`);guestMode=false;setAuthMode('login');setAuthGate(true);authStatus.textContent='등록과 수정은 로그인 후 이용하실 수 있습니다.'}if(writing&&!editingProfile&&userHasProfile()){writing=false;history.replaceState(null,'',`${location.pathname}${location.search}#home`);showAlert('자기소개는 한 계정당 하나만 등록하실 수 있습니다.')}if(!writing&&editingProfile){editingProfile=null;form.reset();document.querySelector('#gradientText').checked=true;document.querySelector('#formTitle').textContent='자기소개 작성';document.querySelector('#writeHeading').textContent='자기소개 등록';submitButton.innerHTML='소개 등록 <span aria-hidden="true">↗</span>';updatePreview()}document.querySelector('#homePage').hidden=writing;document.querySelector('#writePage').hidden=!writing;window.scrollTo({top:0,behavior:'smooth'})}
       function showAlert(message){duplicateAlert.querySelector('span:last-child').textContent=message;duplicateAlert.classList.add('show');clearTimeout(duplicateTimer);duplicateTimer=setTimeout(()=>duplicateAlert.classList.remove('show'),2000)}
-      function showDuplicate(){showAlert('이 이름은 이미 사용 중입니다')}
+      function showDuplicate(){showAlert('이미 사용 중인 이름입니다.')}
       function hideDuplicate(){duplicateAlert.classList.remove('show');clearTimeout(duplicateTimer)}
       async function nameIsTaken(value,ignoreId=''){const name=value.trim();if(!name)return false;const normalized=name.toLocaleLowerCase('ko');if(profiles.some(p=>String(p.id)!==String(ignoreId)&&p.nickname.toLocaleLowerCase('ko')===normalized))return true;if(connected){let query=client.from('profiles').select('id').ilike('nickname',name.replace(/[\\%_]/g,'\\$&')).limit(1);if(ignoreId)query=query.neq('id',ignoreId);const {data,error}=await query;if(error)throw error;return Boolean(data?.length)}return false}
-      function beginEdit(profile){editingProfile=profile;document.querySelector('#nickname').value=profile.nickname||'';document.querySelector('#about').value=profile.about||'';document.querySelector('#interest').value=profile.interest||'';document.querySelector('#accountName').value=profile.account_name||'';document.querySelector('#accountUrl').value=profile.account_url||'';document.querySelector('#gradientText').checked=Boolean(profile.gradient_text);const colors=String(profile.gradient_colors||'').split(',');['#gradientColor1','#gradientColor2','#gradientColor3'].forEach((selector,index)=>{if(colors[index])document.querySelector(selector).value=colors[index]});const avatar=normalizeAvatarStyle(profile.avatar_style);document.querySelector('#avatarSunglasses').checked=avatar.sunglasses;document.querySelector('#avatarHat').checked=avatar.hat;document.querySelector('#avatarBackground').value=avatar.background;logoFileNote.textContent='프로필 꾸미기를 바꾸고 저장해 주세요.';document.querySelector('#formTitle').textContent='자기소개 수정';document.querySelector('#writeHeading').textContent='자기소개 수정';submitButton.innerHTML='수정 내용 저장 <span aria-hidden="true">↗</span>';location.hash='#write';updatePreview()}
+      function beginEdit(profile){editingProfile=profile;document.querySelector('#nickname').value=profile.nickname||'';document.querySelector('#about').value=profile.about||'';document.querySelector('#interest').value=profile.interest||'';document.querySelector('#accountName').value=profile.account_name||'';document.querySelector('#accountUrl').value=profile.account_url||'';document.querySelector('#gradientText').checked=profile.gradient_text!==false;const colors=String(profile.gradient_colors||'').split(',');['#gradientColor1','#gradientColor2','#gradientColor3'].forEach((selector,index)=>{if(colors[index])document.querySelector(selector).value=colors[index]});const avatar=normalizeAvatarStyle(profile.avatar_style);document.querySelector('#avatarSunglasses').checked=avatar.sunglasses;document.querySelector('#avatarHat').checked=avatar.hat;document.querySelector('#avatarBackground').value=avatar.background;document.querySelector('#formTitle').textContent='자기소개 수정';document.querySelector('#writeHeading').textContent='자기소개 수정';submitButton.innerHTML='수정 내용 저장 <span aria-hidden="true">↗</span>';location.hash='#write';updatePreview()}
       function checkNameAfterTyping(){clearTimeout(nameCheckTimer);const version=++nameCheckVersion;const value=nicknameInput.value.trim();if(!value){hideDuplicate();return}nameCheckTimer=setTimeout(async()=>{try{const taken=await nameIsTaken(value,editingProfile?.id||'');if(version!==nameCheckVersion)return;if(taken)showDuplicate();else hideDuplicate()}catch(error){console.error(error)}},240)}
       function normalizeAvatarStyle(style){let value=style;if(typeof value==='string'){try{value=JSON.parse(value)}catch{value={}}}value=value&&typeof value==='object'?value:{};return {sunglasses:Boolean(value.sunglasses),hat:Boolean(value.hat),background:/^#[\da-f]{6}$/i.test(value.background||'')?value.background:'#34384f'}}
       function setAvatar(el,style){const avatarStyle=normalizeAvatarStyle(style);const face=document.createElement('div');face.className='avatar-placeholder';face.setAttribute('aria-hidden','true');const head=document.createElement('span');head.className='avatar-face';const body=document.createElement('span');body.className='avatar-body';face.append(head,body);if(avatarStyle.sunglasses){const glasses=document.createElement('span');glasses.className='avatar-glasses';glasses.innerHTML='<i></i><i></i>';face.append(glasses)}if(avatarStyle.hat){const hat=document.createElement('span');hat.className='avatar-hat';face.append(hat)}el.replaceChildren(face)}
       function updatePreview(){
         const p=profileData();
-        document.querySelector('#previewName').textContent=p.nickname||'이름 또는 닉네임';
-        document.querySelector('#previewAbout').textContent=p.about||'소개를 적으면 여기에 표시됩니다.';
+        document.querySelector('#previewName').textContent=p.nickname||'닉네임';
+        document.querySelector('#previewAbout').textContent=p.about||'작성하신 자기소개가 이곳에 표시됩니다.';
         document.querySelector('#previewInterest').textContent=interestText(p.interest);
         applyNameGradient(document.querySelector('#previewName'),p.gradient_text,p.gradient_colors);
         document.querySelector('#profilePreview').style.setProperty('--profile-bg',p.avatar_style.background);
@@ -444,20 +593,20 @@
         applyNameGradient(name,p.gradient_text,p.gradient_colors);
         const label=document.createElement('span');label.textContent='자기소개';const presence=document.createElement('span');presence.className='presence-status';setPresenceBadge(presence,p.nickname);identity.append(name,label,presence);top.append(logo,identity);
         const about=document.createElement('p');about.className='profile-about';about.textContent=p.about;
-        const tags=document.createElement('div');tags.className='tags';const tag=document.createElement('span');tag.className='tag';tag.textContent=interestText(p.interest);tags.append(tag)
+        const tags=document.createElement('div');tags.className='tags';const tag=document.createElement('span');tag.className='tag';tag.textContent=interestText(p.interest);tags.append(tag);
         let accountLink=null;const accountUrl=safeAccountUrl(p.account_url||'');if(accountUrl){accountLink=document.createElement('a');accountLink.className='account-link';accountLink.href=accountUrl;accountLink.target='_blank';accountLink.rel='noopener noreferrer';accountLink.textContent=`계정 보기 · ${p.account_name||'계정 링크'}`}
-        const footer=document.createElement('div');footer.className='member-footer';const like=document.createElement('button');like.type='button';like.className='like-button';const isLiked=likedIds.has(String(p.id));like.classList.toggle('liked',isLiked);like.setAttribute('aria-pressed',String(isLiked));like.setAttribute('aria-label',`${p.nickname} 소개 좋아요`);like.textContent=`${isLiked?'♥':'♡'} 좋아요 ${p.like_count||0}`;like.addEventListener('click',()=>{if(!currentUser){showToast('좋아요는 로그인한 뒤 누를 수 있어요.');return}toggleLike(p,like)});footer.append(like);if(currentUser&&p.user_id===currentUser.id){const actions=document.createElement('span');actions.className='profile-owner-actions';const edit=document.createElement('button');edit.type='button';edit.className='edit-button';edit.textContent='수정';edit.addEventListener('click',event=>{event.stopPropagation();beginEdit(p)});const remove=document.createElement('button');remove.type='button';remove.className='edit-button delete-button';remove.textContent='삭제';remove.addEventListener('click',event=>{event.stopPropagation();deleteProfile(p)});actions.append(edit,remove);footer.append(actions)}
+        const footer=document.createElement('div');footer.className='member-footer';const like=document.createElement('button');like.type='button';like.className='like-button';const isLiked=likedIds.has(String(p.id));like.classList.toggle('liked',isLiked);like.setAttribute('aria-pressed',String(isLiked));like.setAttribute('aria-label',`${p.nickname} 소개 좋아요`);like.textContent=`${isLiked?'♥':'♡'} 좋아요 ${p.like_count||0}`;like.addEventListener('click',()=>{if(!currentUser){showToast('좋아요는 로그인 후 누르실 수 있습니다.');return}toggleLike(p,like)});footer.append(like);if(currentUser&&p.user_id===currentUser.id){const actions=document.createElement('span');actions.className='profile-owner-actions';const edit=document.createElement('button');edit.type='button';edit.className='edit-button';edit.textContent='수정';edit.addEventListener('click',event=>{event.stopPropagation();beginEdit(p)});const remove=document.createElement('button');remove.type='button';remove.className='edit-button delete-button';remove.textContent='삭제';remove.addEventListener('click',event=>{event.stopPropagation();deleteProfile(p)});actions.append(edit,remove);footer.append(actions)}
         item.append(top,about,tags);if(accountLink)item.append(accountLink);item.append(footer);item.addEventListener('click',event=>{if(event.target.closest('button,a'))return;openProfile(p)});item.addEventListener('keydown',event=>{if(event.target===item&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openProfile(p)}});return item;
       }
-      function render(){const query=searchInput.value.trim().toLocaleLowerCase('ko');const rank=p=>p.nickname.trim()==='김또깡대디'?0:p.nickname.trim()==='베이스'?1:2;const shown=profiles.filter(p=>p.nickname.toLocaleLowerCase('ko').includes(query)).sort((a,b)=>rank(a)-rank(b)||(b.like_count||0)-(a.like_count||0)||new Date(b.created_at||0)-new Date(a.created_at||0));grid.replaceChildren();document.querySelector('#profileCount').textContent=`${shown.length}명`;document.querySelector('#searchStatus').textContent=query?`'${searchInput.value.trim()}' 검색 결과입니다.`:'인기 소개를 둘러보세요.';if(!shown.length){empty.querySelector('strong').textContent=query?'검색 결과가 없습니다.':'아직 소개가 없습니다.';empty.lastChild.textContent=query?'이름을 다시 확인해 주세요.':'먼저 자기소개를 등록해 보세요.';grid.append(empty);return}shown.forEach(p=>grid.append(card(p)))}
-      async function deleteProfile(profile){if(!currentUser||profile.user_id!==currentUser.id)return;if(!window.confirm('이 소개를 삭제할까요? 삭제하면 되돌릴 수 없습니다.'))return;try{const {error}=await client.from('profiles').delete().eq('id',profile.id);if(error)throw error;profiles=profiles.filter(item=>String(item.id)!==String(profile.id));render();await syncOwnPresence();showToast('소개를 삭제했습니다.')}catch(error){showToast('소개를 삭제하지 못했습니다. 다시 시도해 주세요.');console.error(error)}}
+      function render(){const query=searchInput.value.trim().toLocaleLowerCase('ko');const rank=p=>p.nickname.trim()==='김또깡대디'?0:p.nickname.trim()==='베이스'?1:2;const shown=profiles.filter(p=>p.nickname.toLocaleLowerCase('ko').includes(query)).sort((a,b)=>rank(a)-rank(b)||(b.like_count||0)-(a.like_count||0)||new Date(b.created_at||0)-new Date(a.created_at||0));grid.replaceChildren();document.querySelector('#profileCount').textContent=`${shown.length}명`;document.querySelector('#searchStatus').textContent=query?`'${searchInput.value.trim()}' 검색 결과`:'좋아요가 많은 순서대로 표시됩니다.';if(!shown.length){empty.querySelector('strong').textContent=query?'검색 결과가 없습니다':'아직 등록된 소개가 없습니다';empty.lastChild.textContent=query?'이름을 다시 확인해 주세요.':'첫 번째로 자기소개를 등록해 보세요.';grid.append(empty);return}shown.forEach(p=>grid.append(card(p)))}
+      async function deleteProfile(profile){if(!currentUser||profile.user_id!==currentUser.id)return;if(!window.confirm('이 소개를 삭제하시겠습니까? 삭제 후에는 되돌릴 수 없습니다.'))return;try{const {error}=await client.from('profiles').delete().eq('id',profile.id);if(error)throw error;profiles=profiles.filter(item=>String(item.id)!==String(profile.id));render();await syncOwnPresence();showToast('소개가 삭제되었습니다.')}catch(error){showToast('삭제에 실패했습니다. 다시 시도해 주세요.');console.error(error)}}
       async function openProfile(profile){detailDialog.style.setProperty('--profile-bg',normalizeAvatarStyle(profile.avatar_style).background);setAvatar(document.querySelector('#detailAvatar'),profile.avatar_style);document.querySelector('#detailName').textContent=profile.nickname;applyNameGradient(document.querySelector('#detailName'),profile.gradient_text,profile.gradient_colors);setPresenceBadge(document.querySelector('#detailPresence'),profile.nickname);document.querySelector('#detailAbout').textContent=profile.about;document.querySelector('#detailRank').textContent=`좋아요 ${profile.like_count||0}`;const interest=document.querySelector('#detailInterest');interest.hidden=false;interest.textContent=interestText(profile.interest);const account=document.querySelector('#detailAccount');const link=safeAccountUrl(profile.account_url||'');account.hidden=!link;account.href=link;account.textContent=link?`계정 보기 · ${profile.account_name||'계정 링크'}`:'';detailDialog.showModal()}
       const profanityPatterns=[/(?:시|씨)발/u,/ㅅ+ㅂ/u,/ㅂ+ㅅ/u,/병+신/u,/좆|좇/u,/개새끼|새끼/u,/지랄|ㅈㄹ/u,/미친놈/u,/느금마/u,/엠창/u];
       function hasProfanity(text){const normalized=text.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu,'');return profanityPatterns.some(pattern=>pattern.test(normalized))}
-      async function toggleLike(profile,button){const id=String(profile.id);const wasLiked=likedIds.has(id);button.disabled=true;try{const likes=client.from('profile_likes');const result=wasLiked?await likes.delete().eq('profile_id',profile.id).eq('visitor_id',visitorId):await likes.insert({profile_id:profile.id,visitor_id:visitorId});if(result.error)throw result.error;likedIds[wasLiked?'delete':'add'](id);profile.like_count=Math.max(0,(profile.like_count||0)+(wasLiked?-1:1));render();showToast(wasLiked?'좋아요를 취소했습니다.':`${profile.nickname}${objectParticle(profile.nickname)} 좋아해요`)}catch(error){showToast('좋아요를 누르지 못했습니다. 잠시 후 다시 시도해 주세요.');console.error(error)}finally{button.disabled=false}}
+      async function toggleLike(profile,button){const id=String(profile.id);const wasLiked=likedIds.has(id);button.disabled=true;try{const likes=client.from('profile_likes');const result=wasLiked?await likes.delete().eq('profile_id',profile.id).eq('visitor_id',visitorId):await likes.insert({profile_id:profile.id,visitor_id:visitorId});if(result.error)throw result.error;likedIds[wasLiked?'delete':'add'](id);profile.like_count=Math.max(0,(profile.like_count||0)+(wasLiked?-1:1));render();showToast(wasLiked?'좋아요를 취소했습니다.':`${profile.nickname}님을 좋아합니다.`)}catch(error){showToast('좋아요 반영에 실패했습니다. 다시 시도해 주세요.');console.error(error)}finally{button.disabled=false}}
       function objectParticle(value){const last=[...value].at(-1)||'';const code=last.charCodeAt(0);return code>=0xac00&&code<=0xd7a3&&(code-0xac00)%28!==0?'을':'를'}
-      function likedPhrase(value){const cleaned=cleanInterest(value);return `${cleaned}${objectParticle(cleaned)} 좋아해요`}
-      function interestText(value){return value?likedPhrase(value):'좋아하는건 딱히..'}
+      function likedPhrase(value){const cleaned=cleanInterest(value);return `${cleaned}${objectParticle(cleaned)} 좋아합니다`}
+      function interestText(value){return value?likedPhrase(value):'특별한 관심사 없음'}
       async function load(){
         if(!connected||(!currentUser&&!guestMode)){profiles=[];render();return}try{const columns=currentUser?'id,user_id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors':'id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors';const {data,error}=await client.from('profiles').select(columns).order('created_at',{ascending:false}).limit(60);if(error)throw error;profiles=data||[];const likesQuery=client.from('profile_likes').select(currentUser?'profile_id,visitor_id':'profile_id');const {data:likes,error:likesError}=await likesQuery;if(likesError)throw likesError;const counts=new Map();likedIds=new Set();(likes||[]).forEach(row=>{const id=String(row.profile_id);counts.set(id,(counts.get(id)||0)+1);if(currentUser&&row.visitor_id===visitorId)likedIds.add(id)});profiles.forEach(p=>p.like_count=counts.get(String(p.id))||0);render();startPresence();syncOwnPresence()}catch(error){showToast('목록을 불러오지 못했습니다. 설정을 확인해 주세요.');console.error(error)}
       }
@@ -465,20 +614,51 @@
       function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
       function setAuthGate(locked){authGate.hidden=!locked;document.body.classList.toggle('auth-locked',locked);for(const child of document.body.children){if(child!==authGate)child.inert=locked}logoutButton.hidden=locked||!currentUser;guestLoginButton.hidden=locked||!guestMode;guestNotice.hidden=!guestMode}
       function applySession(session){const previousId=currentUser?.id||'';currentUser=session?.user||null;if(currentUser){guestMode=false;if(previousId&&previousId!==currentUser.id)stopPresence()}else stopPresence();setAuthGate(!currentUser);if(currentUser){visitorId=currentUser.id;localStorage.setItem('intro-board-visitor',visitorId);authStatus.textContent='';if(currentUser.id!==previousId)load()}else{profiles=[];render()}}
-      function setAuthMode(mode){authMode=mode;const signingUp=mode==='signup';document.querySelector('#authTitle').textContent=signingUp?'계정 만들기':'로그인';document.querySelector('#authDescription').textContent=signingUp?'이메일과 비밀번호로 가입해 주세요. 이메일 인증을 마치면 로그인할 수 있습니다.':'로그인하거나 게스트로 소개를 둘러볼 수 있어요.';authSubmit.textContent=signingUp?'가입하고 인증 메일 받기':'로그인';document.querySelector('#authModeSwitch').textContent=signingUp?'이미 계정이 있나요? 로그인하기':'처음이신가요? 이메일로 가입하기';authPassword.autocomplete=signingUp?'new-password':'current-password';authStatus.textContent=''}
-      async function initializeAuth(){if(!connected){setAuthGate(true);authStatus.textContent='Supabase URL과 Publishable key를 config.js에 넣어야 로그인할 수 있습니다.';authSubmit.disabled=true;return}client.auth.onAuthStateChange((_event,session)=>applySession(session));const {data,error}=await client.auth.getSession();if(error){setAuthGate(true);authStatus.textContent='로그인 정보를 확인하지 못했습니다. 새로고침해 주세요.';return}applySession(data.session)}
-      authForm.addEventListener('submit',async event=>{event.preventDefault();if(!connected)return;const email=authEmail.value.trim();const password=authPassword.value;if(!email||!password)return;authSubmit.disabled=true;authStatus.textContent=authMode==='signup'?'가입 정보를 확인하고 있습니다…':'로그인 중입니다…';try{if(authMode==='signup'){const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}${location.pathname}`}});if(error)throw error;if(data.session){authStatus.textContent='가입이 완료되었습니다.';applySession(data.session)}else{authStatus.textContent='인증 메일을 보냈습니다. 메일의 인증 버튼을 누른 뒤 로그인해 주세요.';authPassword.value=''}}else{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;applySession(data.session)}}catch(error){authStatus.textContent=authMode==='signup'?'가입하지 못했습니다. 이메일 주소와 비밀번호를 확인해 주세요.':'로그인하지 못했습니다. 이메일이나 비밀번호를 확인해 주세요.';console.error(error)}finally{authSubmit.disabled=false}});
+      function setAuthMode(mode){authMode=mode;const signingUp=mode==='signup';document.querySelector('#authTitle').textContent=signingUp?'계정 만들기':'로그인';document.querySelector('#authDescription').textContent=signingUp?'이메일과 비밀번호를 입력해 가입해 주세요. 인증 메일을 확인하시면 로그인됩니다.':'로그인하거나 게스트로 둘러보실 수 있습니다.';authSubmit.textContent=signingUp?'가입하고 인증 메일 받기':'로그인';document.querySelector('#authModeSwitch').textContent=signingUp?'이미 계정이 있으신가요? 로그인하기':'처음이신가요? 이메일로 가입하기';authPassword.autocomplete=signingUp?'new-password':'current-password';authStatus.textContent=''}
+      async function initializeAuth(){if(!connected){setAuthGate(true);authStatus.textContent='config.js 파일에 Supabase URL과 Publishable key를 입력해 주세요.';authSubmit.disabled=true;return}client.auth.onAuthStateChange((_event,session)=>applySession(session));const {data,error}=await client.auth.getSession();if(error){setAuthGate(true);authStatus.textContent='로그인 정보를 확인할 수 없습니다. 새로고침해 주세요.';return}applySession(data.session)}
+      authForm.addEventListener('submit',async event=>{
+        event.preventDefault();
+        if(!connected)return;
+        const email=authEmail.value.trim();
+        const password=authPassword.value;
+        if(!email||!password)return;
+        const level=updatePasswordMeter();
+        if(level<3){
+          authStatus.textContent='비밀번호 강도가 3단계 이상이어야 합니다.';
+          authPassword.focus();
+          return;
+        }
+        authSubmit.disabled=true;
+        authStatus.textContent=authMode==='signup'?'가입을 확인하는 중입니다...':'로그인하는 중입니다...';
+        try{
+          if(authMode==='signup'){
+            const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}${location.pathname}`}});
+            if(error)throw error;
+            if(data.session){authStatus.textContent='가입이 완료되었습니다.';applySession(data.session)}
+            else{authStatus.textContent='인증 메일을 보냈습니다. 메일 인증 후 로그인해 주세요.';authPassword.value='';updatePasswordMeter()}
+          }else{
+            const {data,error}=await client.auth.signInWithPassword({email,password});
+            if(error)throw error;
+            applySession(data.session);
+          }
+        }catch(error){
+          authStatus.textContent=authMode==='signup'?'가입에 실패했습니다. 이메일과 비밀번호를 다시 확인해 주세요.':'로그인에 실패했습니다. 이메일과 비밀번호를 다시 확인해 주세요.';
+          console.error(error);
+        }finally{
+          authSubmit.disabled=false;
+        }
+      });
       document.querySelector('#authModeSwitch').addEventListener('click',()=>setAuthMode(authMode==='login'?'signup':'login'));
-      guestButton.addEventListener('click',()=>{if(!connected){authStatus.textContent='사이트 연결 설정이 끝나면 게스트로 둘러볼 수 있어요.';return}guestMode=true;setAuthGate(false);load()});
+      guestButton.addEventListener('click',()=>{if(!connected){authStatus.textContent='연결 설정이 완료되면 게스트로 둘러보실 수 있습니다.';return}guestMode=true;setAuthGate(false);load()});
       guestLoginButton.addEventListener('click',()=>{guestMode=false;setAuthMode('login');setAuthGate(true)});
-      logoutButton.addEventListener('click',async()=>{if(!connected)return;const {error}=await client.auth.signOut();if(error)showToast('로그아웃하지 못했습니다. 다시 시도해 주세요.')});
+      logoutButton.addEventListener('click',async()=>{if(!connected)return;const {error}=await client.auth.signOut();if(error)showToast('로그아웃에 실패했습니다. 다시 시도해 주세요.')});
       document.querySelector('#registerLink').addEventListener('click',async event=>{
         if(editingProfile)return;
         if(!currentUser)return;
         event.preventDefault();
         try{
           if(await checkUserAlreadyHasProfile()){
-            showAlert('두개 이상의 자기소개는 만들수 없습니다!');
+            showAlert('자기소개는 한 계정당 하나만 등록하실 수 있습니다.');
             return;
           }
           location.hash='#write';
@@ -493,8 +673,20 @@
       document.querySelector('#closeCompat').addEventListener('click',()=>compatDialog.close());
       compatDialog.addEventListener('click',event=>{if(event.target===compatDialog)compatDialog.close()});
       document.querySelector('#accountUrl').addEventListener('input',()=>{document.querySelector('#accountName').value='';updatePreview()});
-      document.querySelector('#accountUrl').addEventListener('blur',async event=>{const raw=event.target.value.trim();if(!raw)return;const valid=safeAccountUrl(raw);if(!valid)return;try{const identity=await findAccountIdentity(valid);if(!identity)return;const nameInput=document.querySelector('#accountName');if(nameInput.value.trim()&&!identity.aliases.some(name=>name.toLocaleLowerCase('ko')===nameInput.value.trim().toLocaleLowerCase('ko'))){showToast('이건 틀렸어요');return}nameInput.value=identity.name;event.target.value=identity.url;updatePreview()}catch(error){showToast(error.message||'계정 이름을 확인하지 못했습니다.');console.error(error)}});
-      const secretDog=document.querySelector('#secretDog');let dogTimer;secretDog.addEventListener('click',()=>{secretDog.classList.add('found');secretDog.classList.remove('shake');void secretDog.offsetWidth;secretDog.classList.add('shake');clearTimeout(dogTimer);dogTimer=setTimeout(()=>secretDog.classList.remove('shake'),650)});
+      document.querySelector('#accountUrl').addEventListener('blur',async event=>{const raw=event.target.value.trim();if(!raw)return;const valid=safeAccountUrl(raw);if(!valid)return;try{const identity=await findAccountIdentity(valid);if(!identity)return;const nameInput=document.querySelector('#accountName');if(nameInput.value.trim()&&!identity.aliases.some(name=>name.toLocaleLowerCase('ko')===nameInput.value.trim().toLocaleLowerCase('ko'))){showToast('입력하신 정보와 일치하지 않습니다.');return}nameInput.value=identity.name;event.target.value=identity.url;updatePreview()}catch(error){showToast(error.message||'계정 이름 확인에 실패했습니다.');console.error(error)}});
+      const secretDog=document.querySelector('#secretDog');
+      let dogShakeTimer;
+      let dogHideTimer;
+      secretDog.addEventListener('click',()=>{
+        secretDog.classList.add('found');
+        secretDog.classList.remove('shake');
+        void secretDog.offsetWidth;
+        secretDog.classList.add('shake');
+        clearTimeout(dogShakeTimer);
+        clearTimeout(dogHideTimer);
+        dogShakeTimer=setTimeout(()=>secretDog.classList.remove('shake'),650);
+        dogHideTimer=setTimeout(()=>secretDog.classList.remove('found'),2000);
+      });
       document.querySelector('#closeDeveloper').addEventListener('click',()=>developerDialog.close());
       developerDialog.addEventListener('click',event=>{if(event.target===developerDialog)developerDialog.close()});
       document.querySelector('#closeDetail').addEventListener('click',()=>detailDialog.close());
@@ -505,23 +697,23 @@
       nicknameInput.addEventListener('input',()=>{updatePreview();checkNameAfterTyping()});
       form.addEventListener('submit',async event=>{
         event.preventDefault();let profile=profileData();
-        if(!profile.nickname||!profile.about){showToast('이름과 자기소개를 입력해 주세요.');return}
-        if([profile.nickname,profile.about,profile.interest].some(hasProfanity)){showAlert('비속어는 검열입니다');return}
-        if(profile.account_url&&!safeAccountUrl(profile.account_url)){showToast('계정 링크는 https:// 주소로 입력해 주세요.');return}
-        if(profile.account_url){try{const identity=await findAccountIdentity(profile.account_url);if(identity){profile.account_name=identity.name;profile.account_url=identity.url;document.querySelector('#accountName').value=identity.name;document.querySelector('#accountUrl').value=identity.url;updatePreview()}}catch(error){showToast(error.message||'계정 링크를 확인하지 못했습니다.');return}}
-        try{if(await nameIsTaken(profile.nickname,editingProfile?.id||'')){showDuplicate();nicknameInput.focus();return}}catch(error){showToast('이름을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');console.error(error);return}
+        if(!profile.nickname||!profile.about){showToast('이름과 자기소개를 모두 입력해 주세요.');return}
+        if([profile.nickname,profile.about,profile.interest].some(hasProfanity)){showAlert('부적절한 표현은 등록할 수 없습니다.');return}
+        if(profile.account_url&&!safeAccountUrl(profile.account_url)){showToast('계정 링크는 https:// 로 시작하는 주소를 입력해 주세요.');return}
+        if(profile.account_url){try{const identity=await findAccountIdentity(profile.account_url);if(identity){profile.account_name=identity.name;profile.account_url=identity.url;document.querySelector('#accountName').value=identity.name;document.querySelector('#accountUrl').value=identity.url;updatePreview()}}catch(error){showToast(error.message||'계정 링크 확인에 실패했습니다.');return}}
+        try{if(await nameIsTaken(profile.nickname,editingProfile?.id||'')){showDuplicate();nicknameInput.focus();return}}catch(error){showToast('이름 중복 확인에 실패했습니다. 다시 시도해 주세요.');console.error(error);return}
         if(!currentUser){showToast('먼저 로그인해 주세요.');return}
-        if(!editingProfile){try{if(await checkUserAlreadyHasProfile()){showAlert('두개 이상의 자기소개는 만들수 없습니다!');return}}catch(error){showToast('기존 소개 여부를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');console.error(error);return}}
-        submitButton.disabled=true;submitButton.textContent=editingProfile?'수정 중…':'등록 중…';
+        if(!editingProfile){try{if(await checkUserAlreadyHasProfile()){showAlert('자기소개는 한 계정당 하나만 등록하실 수 있습니다.');return}}catch(error){showToast('기존 소개 확인에 실패했습니다. 다시 시도해 주세요.');console.error(error);return}}
+        submitButton.disabled=true;submitButton.textContent=editingProfile?'수정 중...':'등록 중...';
         try{
           const row={nickname:profile.nickname,about:profile.about,interest:profile.interest,account_name:profile.account_name,account_url:profile.account_url,logo_url:null,avatar_style:profile.avatar_style,gradient_text:profile.gradient_text,gradient_colors:profile.gradient_colors};
           if(editingProfile){
-            const original=editingProfile;const {data,error}=await client.from('profiles').update(row).eq('id',original.id).select('id,user_id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors').single();if(error)throw error;profile={...data,like_count:original.like_count||0};const index=profiles.findIndex(item=>String(item.id)===String(profile.id));if(index>=0)profiles[index]=profile;showToast('소개를 수정했습니다.');
+            const original=editingProfile;const {data,error}=await client.from('profiles').update(row).eq('id',original.id).select('id,user_id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors').single();if(error)throw error;profile={...data,like_count:original.like_count||0};const index=profiles.findIndex(item=>String(item.id)===String(profile.id));if(index>=0)profiles[index]=profile;showToast('소개가 수정되었습니다.');
           }else{
-            const {data,error}=await client.from('profiles').insert({...row,user_id:currentUser.id}).select('id,user_id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors').single();if(error)throw error;profile={...data,like_count:0};profiles.unshift(profile);showToast('소개를 등록했습니다.');
+            const {data,error}=await client.from('profiles').insert({...row,user_id:currentUser.id}).select('id,user_id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors').single();if(error)throw error;profile={...data,like_count:0};profiles.unshift(profile);showToast('소개가 등록되었습니다.');
           }
-          editingProfile=null;render();await syncOwnPresence();form.reset();document.querySelector('#formTitle').textContent='자기소개 작성';document.querySelector('#writeHeading').textContent='자기소개 등록';submitButton.innerHTML='소개 등록 <span aria-hidden="true">↗</span>';logoFileNote.textContent='고른 색은 프로필 네모칸 전체에 적용돼요. 사진은 올릴 수 없습니다.';updatePreview();location.hash='#home';
-        }catch(error){if(error.code==='23505'){showDuplicate();nicknameInput.focus()}else{showToast(error.message||'저장에 실패했습니다. 잠시 후 다시 시도해 주세요.');console.error(error)}}finally{submitButton.disabled=false;submitButton.innerHTML=editingProfile?'수정 내용 저장 <span aria-hidden="true">↗</span>':'소개 등록 <span aria-hidden="true">↗</span>'}
+          editingProfile=null;render();await syncOwnPresence();form.reset();document.querySelector('#gradientText').checked=true;document.querySelector('#formTitle').textContent='자기소개 작성';document.querySelector('#writeHeading').textContent='자기소개 등록';submitButton.innerHTML='소개 등록 <span aria-hidden="true">↗</span>';updatePreview();location.hash='#home';
+        }catch(error){if(error.code==='23505'){showDuplicate();nicknameInput.focus()}else{showToast(error.message||'저장에 실패했습니다. 다시 시도해 주세요.');console.error(error)}}finally{submitButton.disabled=false;submitButton.innerHTML=editingProfile?'수정 내용 저장 <span aria-hidden="true">↗</span>':'소개 등록 <span aria-hidden="true">↗</span>'}
       });
       updatePreview();setPage();setAuthMode('login');initializeAuth();
     })();
