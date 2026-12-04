@@ -28,7 +28,6 @@
     .btn:active{transform:perspective(600px) translateY(3px) translateZ(2px) rotateX(-1deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #ffffff24!important}
     .btn.primary{background:#ffffff;color:#111216;border-color:#ffffff;text-shadow:0 1px 0 #ffffffaa;box-shadow:3px 3px 0 #050609,6px 6px 0 #ffffff33,0 0 16px #ffffff2e}
     .btn.primary:hover{background:#ffffff;box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff3b,0 0 22px #ffffff40}
-    .btn.google-btn{background:#181a22;color:#ffffff;border-color:#ffffff55}
     .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start;padding-bottom:76px;transform-style:preserve-3d}
     .panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,#15161b,#101115 70%);box-shadow:0 18px 50px #0005,inset 0 1px #ffffff14;transform:perspective(1100px) translateZ(14px);transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
     .panel:hover{transform:perspective(1100px) translateY(-4px) translateZ(24px) rotateX(.7deg) rotateY(-.7deg);box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff26,0 0 20px #ffffff1c}
@@ -271,7 +270,6 @@
       </div>
       <div class="auth-actions">
         <button class="btn primary" id="authSubmit" type="submit">로그인</button>
-        <button class="btn google-btn" id="googleLoginButton" type="button">Google로 로그인</button>
         <button class="auth-switch" id="authModeSwitch" type="button">처음이신가요? 이메일로 가입하기</button>
         <button class="auth-switch" id="guestButton" type="button">게스트로 둘러보기</button>
       </div>
@@ -442,7 +440,6 @@
       const authPassword=document.querySelector('#authPassword');
       const authStatus=document.querySelector('#authStatus');
       const authSubmit=document.querySelector('#authSubmit');
-      const googleLoginButton=document.querySelector('#googleLoginButton');
       const logoutButton=document.querySelector('#logoutButton');
       const guestButton=document.querySelector('#guestButton');
       const guestLoginButton=document.querySelector('#guestLoginButton');
@@ -587,7 +584,7 @@
       function setAuthGate(locked){authGate.hidden=!locked;document.body.classList.toggle('auth-locked',locked);for(const child of document.body.children){if(child!==authGate)child.inert=locked}logoutButton.hidden=locked||!currentUser;guestLoginButton.hidden=locked||!guestMode;guestNotice.hidden=!guestMode}
       function applySession(session,eventName=''){const previousId=currentUser?.id||'';currentUser=session?.user||null;if(currentUser){guestMode=false;if(previousId&&previousId!==currentUser.id)stopPresence()}else stopPresence();setAuthGate(!currentUser);if(currentUser){visitorId=currentUser.id;localStorage.setItem('intro-board-visitor',visitorId);authStatus.textContent='';if(currentUser.id!==previousId)load();if(eventName==='SIGNED_IN'||eventName==='INITIAL_SESSION')sendLoginEmailAlert(session,currentUser.app_metadata?.provider||'password')}else{profiles=[];render()}}
       function setAuthMode(mode){authMode=mode;const signingUp=mode==='signup';document.querySelector('#authTitle').textContent=signingUp?'계정 만들기':'로그인';document.querySelector('#authDescription').textContent=signingUp?'이메일과 비밀번호를 입력해 가입해 주세요. 인증 메일을 확인하시면 로그인됩니다.':'로그인하거나 게스트로 둘러보실 수 있습니다.';authSubmit.textContent=signingUp?'가입하고 인증 메일 받기':'로그인';document.querySelector('#authModeSwitch').textContent=signingUp?'이미 계정이 있으신가요? 로그인하기':'처음이신가요? 이메일로 가입하기';authPassword.autocomplete=signingUp?'new-password':'current-password';authStatus.textContent=''}
-      async function initializeAuth(){if(!connected){setAuthGate(true);authStatus.textContent='config.js 파일에 Supabase URL과 Publishable key를 입력해 주세요.';authSubmit.disabled=true;googleLoginButton.disabled=true;return}client.auth.onAuthStateChange((event,session)=>applySession(session,event));const {data,error}=await client.auth.getSession();if(error){setAuthGate(true);authStatus.textContent='로그인 정보를 확인할 수 없습니다. 새로고침해 주세요.';return}applySession(data.session,'INITIAL_SESSION')}
+      async function initializeAuth(){if(!connected){setAuthGate(true);authStatus.textContent='config.js 파일에 Supabase URL과 Publishable key를 입력해 주세요.';authSubmit.disabled=true;return}client.auth.onAuthStateChange((event,session)=>applySession(session,event));const {data,error}=await client.auth.getSession();if(error){setAuthGate(true);authStatus.textContent='로그인 정보를 확인할 수 없습니다. 새로고침해 주세요.';return}applySession(data.session,'INITIAL_SESSION')}
       authForm.addEventListener('submit',async event=>{
         event.preventDefault();
         if(!connected)return;
@@ -611,22 +608,6 @@
           authStatus.textContent=authMode==='signup'?'가입에 실패했습니다. 이메일과 비밀번호를 다시 확인해 주세요.':'로그인에 실패했습니다. 이메일과 비밀번호를 다시 확인해 주세요.';
           console.error(error);
         }finally{authSubmit.disabled=false}
-      });
-      googleLoginButton.addEventListener('click',async()=>{
-        if(!connected){authStatus.textContent='config.js 설정 후 Google 로그인을 이용하실 수 있습니다.';return}
-        googleLoginButton.disabled=true;
-        authStatus.textContent='Google 로그인 페이지로 이동하는 중입니다...';
-        try{
-          const {error}=await client.auth.signInWithOAuth({
-            provider:'google',
-            options:{redirectTo:`${location.origin}${location.pathname}`}
-          });
-          if(error)throw error;
-        }catch(error){
-          authStatus.textContent='Google 로그인을 시작하지 못했습니다. 다시 시도해 주세요.';
-          console.error(error);
-          googleLoginButton.disabled=false;
-        }
       });
       document.querySelector('#authModeSwitch').addEventListener('click',()=>setAuthMode(authMode==='login'?'signup':'login'));
       guestButton.addEventListener('click',()=>{if(!connected){authStatus.textContent='연결 설정이 완료되면 게스트로 둘러보실 수 있습니다.';return}guestMode=true;setAuthGate(false);load()});
