@@ -255,6 +255,19 @@
     .dog-bubble:after{content:"";position:absolute;right:-10px;bottom:12px;width:12px;height:12px;background:#fff;border-top:4px solid #111;border-right:4px solid #111;transform:rotate(45deg)}
     .secret-dog.found .dog-bubble{opacity:1;visibility:visible;transform:translateX(0)}
     @media(max-width:430px){.detail-window{padding:18px}.detail-avatar{width:70px;height:70px}.detail-header h2{font-size:19px}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compat-inner{padding:19px}.compat-title{font-size:19px}}
+    /* 개발자 소개 창: 입체 효과 제거 */
+    .developer-dialog,.developer-dialog *{transform:none!important;transform-style:flat!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+    .developer-dialog{outline:none!important}
+    /* 오른쪽 강아지: 로그인 화면에서도 작동 */
+    .secret-dog{z-index:1001;bottom:120px;height:150px}
+    /* 상단 버튼과 로그인 버튼: 상자는 평평하게, 글씨만 입체 */
+    #openDeveloper,#openCompatibility,#registerLink,#guestLoginButton,#logoutButton,#authSubmit{transform:none!important;box-shadow:none!important;outline-color:transparent;text-shadow:1px 1px 0 #777b88,2px 2px 0 #555966,3px 3px 0 #333641,4px 5px 5px #000!important}
+    #registerLink,#authSubmit{text-shadow:1px 1px 0 #c4c6ce,2px 2px 0 #a2a5b0,3px 3px 0 #80838f,4px 5px 5px #0005!important}
+    :is(#openDeveloper,#openCompatibility,#registerLink,#guestLoginButton,#logoutButton,#authSubmit):focus-visible{outline:2px solid #7c9cff}
+    /* 이름 글씨: 기울임 없이, 그라데이션은 끊김 없이 한 방향으로 */
+    .profile-name b,.detail-header h2{transform:none!important}
+    .gradient-text,.profile-name b.gradient-text,.detail-header h2.gradient-text{background-size:200% 100%!important;background-repeat:repeat!important;animation:gradient-run 3s linear infinite!important}
+    @keyframes gradient-run{from{background-position:0% 50%}to{background-position:200% 50%}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -379,7 +392,7 @@
       <div class="developer-copy">
         <h2 id="developerTitle">개발자 소개</h2>
         <strong>베이스</strong>
-        <p>안녕하세요, 베이스입니다. 게임을 좋아합니다.</p>
+        <p>안녕하세요, 베이스입니다아아아너라ㅐㅣㅁㄷ절ㄷㄱㅈ마ㅣㅓ라!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!❤❤❤ 게임을 좋아합니다!!!!!!!!!!!!!!!!!!!👍😁🎉😉🤞🤦‍♀️👍🙌🎂🤦‍♂️💖💖💖😜😜😜😜.</p>
       </div>
     </section>
   </dialog>
@@ -422,8 +435,8 @@
       <p class="compat-footer">모든 기기에서 지원됩니다</p>
     </div>
   </dialog>
-  <button class="secret-dog" id="secretDog" type="button" aria-label="숨은 강아지"><span class="dog-bubble" role="status">ㅠㅠㅠ</span><img src="assets/base-profile.png" alt=""></button>
-  <footer class="wrap foot">Copyright © 2026 EXE Community All rights reserved</footer>
+  <button class="secret-dog" id="secretDog" type="button" aria-label="숨은 강아지"><span class="dog-bubble" role="status">ㅠㅠㅠ</span><img src="assets/side-dog.png" alt=""></button>
+  <footer class="wrap foot">Copyright © 2026 자기소개 All rights reserved</footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="duplicate-alert" id="duplicateAlert" role="alert" aria-live="assertive"><span class="duplicate-x" aria-hidden="true">×</span><span>이미 사용 중인 이름입니다.</span></div>
   <script>
@@ -581,7 +594,7 @@
       }
       let toastTimer;
       function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
-      function setAuthGate(locked){authGate.hidden=!locked;document.body.classList.toggle('auth-locked',locked);for(const child of document.body.children){if(child!==authGate)child.inert=locked}logoutButton.hidden=locked||!currentUser;guestLoginButton.hidden=locked||!guestMode;guestNotice.hidden=!guestMode}
+      function setAuthGate(locked){authGate.hidden=!locked;document.body.classList.toggle('auth-locked',locked);for(const child of document.body.children){if(child!==authGate&&child.id!=='secretDog')child.inert=locked}logoutButton.hidden=locked||!currentUser;guestLoginButton.hidden=locked||!guestMode;guestNotice.hidden=!guestMode}
       function applySession(session,eventName=''){const previousId=currentUser?.id||'';currentUser=session?.user||null;if(currentUser){guestMode=false;if(previousId&&previousId!==currentUser.id)stopPresence()}else stopPresence();setAuthGate(!currentUser);if(currentUser){visitorId=currentUser.id;localStorage.setItem('intro-board-visitor',visitorId);authStatus.textContent='';if(currentUser.id!==previousId)load();if(eventName==='SIGNED_IN'||eventName==='INITIAL_SESSION')sendLoginEmailAlert(session,currentUser.app_metadata?.provider||'password')}else{profiles=[];render()}}
       function setAuthMode(mode){authMode=mode;const signingUp=mode==='signup';document.querySelector('#authTitle').textContent=signingUp?'계정 만들기':'로그인';document.querySelector('#authDescription').textContent=signingUp?'이메일과 비밀번호를 입력해 가입해 주세요. 인증 메일을 확인하시면 로그인됩니다.':'로그인하거나 게스트로 둘러보실 수 있습니다.';authSubmit.textContent=signingUp?'가입하고 인증 메일 받기':'로그인';document.querySelector('#authModeSwitch').textContent=signingUp?'이미 계정이 있으신가요? 로그인하기':'처음이신가요? 이메일로 가입하기';authPassword.autocomplete=signingUp?'new-password':'current-password';authStatus.textContent=''}
       async function initializeAuth(){if(!connected){setAuthGate(true);authStatus.textContent='config.js 파일에 Supabase URL과 Publishable key를 입력해 주세요.';authSubmit.disabled=true;return}client.auth.onAuthStateChange((event,session)=>applySession(session,event));const {data,error}=await client.auth.getSession();if(error){setAuthGate(true);authStatus.textContent='로그인 정보를 확인할 수 없습니다. 새로고침해 주세요.';return}applySession(data.session,'INITIAL_SESSION')}
@@ -592,7 +605,7 @@
         const password=authPassword.value;
         if(!email||!password)return;
         authSubmit.disabled=true;
-        authStatus.textContent=authMode==='signup'?'가입을 확인하는 중입니다...':'로그인하는 중입니다...';
+        authStatus.textContent=authMode==='signup'?'거의 다 됐습니다':'로그인하는 중입니다...';
         try{
           if(authMode==='signup'){
             const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}${location.pathname}`}});
