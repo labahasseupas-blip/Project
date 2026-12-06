@@ -131,6 +131,7 @@
     .developer-copy h2{margin:0 0 7px;font-size:13px;color:#ffffff;text-shadow:0 2px 0 #050609,0 0 10px #ffffff44}
     .developer-copy strong{display:block;margin-bottom:8px;font-size:22px;text-shadow:0 3px 0 #050609,0 6px 0 #ffffff24}
     .developer-copy p{margin:0;color:#a7a7b0;font-size:13px;line-height:1.8;text-shadow:0 2px 0 #050609}
+    .tag-manager{margin:0;padding:17px;border:1px solid #343640;border-radius:16px;background:#0d0e12}.tag-manager h3{margin:0 0 6px;font-size:14px}.tag-manager p{margin:0 0 13px;color:#9b9ca5;font-size:12px;line-height:1.6}.tag-manager-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tag-manager label{margin:0;color:#cfd0d6;font-size:11px}.tag-manager input{width:100%;height:38px;margin-top:5px;padding:0 9px;border:1px solid #373840;border-radius:8px;background:#17181d;color:#fff}.tag-manager-actions{display:flex;gap:8px;align-items:center;margin-top:11px}.tag-manager-actions button{min-height:34px;padding:0 11px;border:1px solid #596070;background:#20232d;color:#fff;border-radius:8px;cursor:pointer}.tag-manager-actions button:hover{border-color:#fff}.tag-manager-note{margin-top:10px!important;color:#6f7380!important;font-size:11px!important}
     .like-button{min-height:34px;padding:0 11px;border:1px solid #373840;border-radius:11px;background:#1b1c22;color:#aeb0b9;font-size:12px;cursor:pointer;transform:translateZ(10px);transition:transform .14s ease,border-color .18s,color .18s,background .18s,box-shadow .14s ease;text-shadow:0 2px 0 #050609}
     .like-button:hover{transform:translateY(-2px) translateZ(16px);border-color:#ffffff;color:#ffffff;box-shadow:3px 5px 0 #050609,0 0 12px #ffffff29}
     .like-button:active{transform:translateY(2px) translateZ(1px)!important;box-shadow:1px 1px 0 #050609!important}
@@ -405,6 +406,18 @@
         <p>안녕하세요, 베이스입니다아아아너라ㅐㅣㅁㄷ절ㄷㄱㅈ마ㅣㅓ라!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!❤❤❤ 게임을 좋아합니다!!!!!!!!!!!!!!!!!!!👍😁🎉😉🤞🤦‍♀️👍🙌🎂🤦‍♂️💖💖💖😜😜😜😜.</p>
       </div>
     </section>
+    <section class="tag-manager" id="tagManager" hidden>
+      <h3>프로필 표시 커스터마이저</h3>
+      <p>대상 닉네임을 입력해 개발자 태그를 켜거나 끄고, 모든 사람에게 같은 표시 이름과 태그를 지정할 수 있습니다.</p>
+      <div class="tag-manager-grid">
+        <label>대상 닉네임 또는 전체<input id="tagTarget" type="text" placeholder="베이스 또는 전체"></label>
+        <label>화면에 표시할 이름<input id="tagDisplayName" type="text" placeholder="비워두면 원래 이름"></label>
+        <label>커스텀 태그 문구<input id="tagText" type="text" placeholder="예: 개발자 자기소개"></label>
+        <label>태그 글씨 색상<input id="tagColor" type="text" value="#ffffff" placeholder="#ffffff"></label>
+      </div>
+      <div class="tag-manager-actions"><label><input id="tagEnabled" type="checkbox" checked> 태그 표시</label><label><input id="baseSquareEnabled" type="checkbox" checked> Base 네모 표시</label><button id="saveTagRule" type="button">지정 저장</button><button id="clearTagRule" type="button">대상 해제</button></div>
+      <p class="tag-manager-note">현재 브라우저의 관리자 설정으로 저장됩니다. 대상에 <b>전체</b>를 입력하면 모든 프로필에 적용됩니다.</p>
+    </section>
   </dialog>
   <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailName">
     <div class="detail-window">
@@ -501,6 +514,14 @@
       const isThankedProfile=profile=>normalizedName(profile?.nickname)==='김또깡대디';
       const isCappedProfile=profile=>['베이스','김또깡대디'].includes(String(profile?.nickname||'').trim());
       const displayLikeCount=profile=>isCappedProfile(profile)?67:Number(profile?.like_count||0);
+      const TAG_RULES_KEY='intro-board-admin-tag-rules';
+      const BASE_SHAPE_KEY='intro-board-base-shape';
+      let tagRules={};
+      try{tagRules=JSON.parse(localStorage.getItem(TAG_RULES_KEY)||'{}')||{}}catch{tagRules={}}
+      const tagRuleFor=profile=>tagRules[String(profile?.nickname||'').trim()]||tagRules['전체']||null;
+      const displayProfileName=profile=>tagRuleFor(profile)?.displayName||profile?.nickname||'';
+      const profileTag=profile=>{const rule=tagRuleFor(profile);if(rule&&rule.enabled===false)return '';if(rule?.tag)return rule.tag;return isDeveloperProfile(profile)?'개발자 자기소개':'자기소개'};
+      const tagColor=profile=>tagRuleFor(profile)?.color||'';
       const canManage=profile=>Boolean(currentUser&&(isAdmin()||profile.user_id===currentUser.id));
       const canEnterDevRoom=()=>Boolean(currentUser&&(isAdmin()||profiles.some(p=>p.user_id===currentUser.id&&String(p.nickname||'').trim()==='베이스')));
       let guestVisitorId=null;
@@ -597,9 +618,9 @@
         const logo=document.createElement('div');logo.className='mini-logo';
         setAvatar(logo,p.avatar_style);
         const identity=document.createElement('div');identity.className='profile-name';
-        const name=document.createElement('b');name.textContent=p.nickname;
+        const name=document.createElement('b');name.textContent=displayProfileName(p);
         applyNameGradient(name,p.gradient_text,p.gradient_colors);
-        const label=document.createElement('span');label.textContent=isDeveloperProfile(p)?'개발자 자기소개':'자기소개';if(isDeveloperProfile(p))label.className='developer-label';const presence=document.createElement('span');presence.className='presence-status';setPresenceBadge(presence,p.nickname);identity.append(name,label,presence);if(isThankedProfile(p)){const thanks=document.createElement('span');thanks.className='base-thanks';thanks.textContent='베이스의 가장 고마운 사람';identity.append(thanks)}top.append(logo,identity);
+        const label=document.createElement('span');const customTag=profileTag(p);label.textContent=customTag;if(customTag!=='자기소개'){label.className='developer-label';if(tagColor(p)){label.style.setProperty('color',tagColor(p),'important');label.style.setProperty('-webkit-text-fill-color',tagColor(p),'important')}}const presence=document.createElement('span');presence.className='presence-status';setPresenceBadge(presence,p.nickname);identity.append(name);if(customTag)identity.append(label);identity.append(presence);if(isThankedProfile(p)){const thanks=document.createElement('span');thanks.className='base-thanks';thanks.textContent='베이스의 가장 고마운 사람';identity.append(thanks)}top.append(logo,identity);
         const about=document.createElement('p');about.className='profile-about';about.textContent=p.about;
         const tags=document.createElement('div');tags.className='tags';const tag=document.createElement('span');tag.className='tag';tag.textContent=interestText(p.interest);tags.append(tag);
         let accountLink=null;const accountUrl=safeAccountUrl(p.account_url||'');if(accountUrl){accountLink=document.createElement('a');accountLink.className='account-link';accountLink.href=accountUrl;accountLink.target='_blank';accountLink.rel='noopener noreferrer';accountLink.textContent=`계정 보기 · ${p.account_name||'계정 링크'}`}
@@ -608,7 +629,7 @@
       }
       function render(){updateDevButton();const query=searchInput.value.trim().toLocaleLowerCase('ko');const rank=p=>p.nickname.trim()==='김또깡대디'?0:p.nickname.trim()==='베이스'?1:2;const shown=profiles.filter(p=>p.nickname.toLocaleLowerCase('ko').includes(query)).sort((a,b)=>rank(a)-rank(b)||(b.like_count||0)-(a.like_count||0)||new Date(b.created_at||0)-new Date(a.created_at||0));grid.replaceChildren();document.querySelector('#profileCount').textContent=`${shown.length}명`;document.querySelector('#searchStatus').textContent=query?`'${searchInput.value.trim()}' 검색 결과`:'좋아요가 많은 순서대로 표시됩니다.';if(!shown.length){empty.querySelector('strong').textContent=query?'검색 결과가 없습니다':'아직 등록된 소개가 없습니다';empty.lastChild.textContent=query?'이름을 다시 확인해 주세요.':'첫 번째로 자기소개를 등록해 보세요.';grid.append(empty);return}shown.forEach(p=>grid.append(card(p)))}
       async function deleteProfile(profile){if(!canManage(profile))return;if(!window.confirm('이 소개를 삭제하시겠습니까? 삭제 후에는 되돌릴 수 없습니다.'))return;try{const {data,error}=await client.from('profiles').delete().eq('id',profile.id).select('id');if(error)throw error;if(!data?.length)throw new Error('권한 없음');profiles=profiles.filter(item=>String(item.id)!==String(profile.id));render();await syncOwnPresence();showToast('소개가 삭제되었습니다.')}catch(error){showToast(isAdmin()&&profile.user_id!==currentUser.id?'삭제 권한이 없습니다. admin_setup.sql을 실행해 주세요.':'삭제에 실패했습니다. 다시 시도해 주세요.');console.error(error)}}
-      async function openProfile(profile){detailDialog.style.setProperty('--profile-bg',normalizeAvatarStyle(profile.avatar_style).background);setAvatar(document.querySelector('#detailAvatar'),profile.avatar_style);document.querySelector('#detailName').textContent=profile.nickname;applyNameGradient(document.querySelector('#detailName'),profile.gradient_text,profile.gradient_colors);setPresenceBadge(document.querySelector('#detailPresence'),profile.nickname);document.querySelector('#detailAbout').textContent=profile.about;document.querySelector('#detailRank').textContent=`${isDeveloperProfile(profile)?'개발자 자기소개 · ':''}${isThankedProfile(profile)?'베이스의 가장 고마운 사람 · ':''}좋아요 ${displayLikeCount(profile)}`;const interest=document.querySelector('#detailInterest');interest.hidden=false;interest.textContent=interestText(profile.interest);const account=document.querySelector('#detailAccount');const link=safeAccountUrl(profile.account_url||'');account.hidden=!link;account.href=link;account.textContent=link?`계정 보기 · ${profile.account_name||'계정 링크'}`:'';detailDialog.showModal()}
+      async function openProfile(profile){detailDialog.style.setProperty('--profile-bg',normalizeAvatarStyle(profile.avatar_style).background);setAvatar(document.querySelector('#detailAvatar'),profile.avatar_style);document.querySelector('#detailName').textContent=displayProfileName(profile);applyNameGradient(document.querySelector('#detailName'),profile.gradient_text,profile.gradient_colors);setPresenceBadge(document.querySelector('#detailPresence'),profile.nickname);document.querySelector('#detailAbout').textContent=profile.about;document.querySelector('#detailRank').textContent=`${profileTag(profile)?profileTag(profile)+' · ':''}${isThankedProfile(profile)?'베이스의 가장 고마운 사람 · ':''}좋아요 ${displayLikeCount(profile)}`;const interest=document.querySelector('#detailInterest');interest.hidden=false;interest.textContent=interestText(profile.interest);const account=document.querySelector('#detailAccount');const link=safeAccountUrl(profile.account_url||'');account.hidden=!link;account.href=link;account.textContent=link?`계정 보기 · ${profile.account_name||'계정 링크'}`:'';detailDialog.showModal()}
       const profanityPatterns=[/(?:시|씨)발/u,/ㅅ+ㅂ/u,/ㅂ+ㅅ/u,/병+신/u,/좆|좇/u,/개새끼|새끼/u,/지랄|ㅈㄹ/u,/미친놈/u,/느금마/u,/엠창/u];
       function hasProfanity(text){const normalized=text.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu,'');return profanityPatterns.some(pattern=>pattern.test(normalized))}
       async function toggleLike(profile,button){
@@ -671,7 +692,9 @@
         try{if(!isAdmin()&&await checkUserAlreadyHasProfile()){showAlert('자기소개는 한 계정당 하나만 등록하실 수 있습니다.');return}location.hash='#write'}catch(error){console.error(error);location.hash='#write'}
       });
       searchInput.addEventListener('input',render);
-      document.querySelector('#openDeveloper').addEventListener('click',()=>developerDialog.showModal());
+      document.querySelector('#openDeveloper').addEventListener('click',()=>{document.querySelector('#tagManager').hidden=!isAdmin();document.querySelector('#baseSquareEnabled').checked=localStorage.getItem(BASE_SHAPE_KEY)!=='text';developerDialog.showModal()});
+      document.querySelector('#saveTagRule').addEventListener('click',()=>{if(!isAdmin()){showToast('개발자 계정만 태그를 지정할 수 있습니다.');return}const target=document.querySelector('#tagTarget').value.trim()||'전체';const color=document.querySelector('#tagColor').value.trim();const rule={enabled:document.querySelector('#tagEnabled').checked,tag:document.querySelector('#tagText').value.trim(),displayName:document.querySelector('#tagDisplayName').value.trim(),color:/^#[0-9a-f]{6}$/i.test(color)?color:'#ffffff'};tagRules[target]=rule;try{localStorage.setItem(TAG_RULES_KEY,JSON.stringify(tagRules));localStorage.setItem(BASE_SHAPE_KEY,document.querySelector('#baseSquareEnabled').checked?'square':'text')}catch{}render();showToast(`${target} 태그와 Base 표시 설정을 저장했습니다.`)});
+      document.querySelector('#clearTagRule').addEventListener('click',()=>{if(!isAdmin())return;const target=document.querySelector('#tagTarget').value.trim()||'전체';delete tagRules[target];try{localStorage.setItem(TAG_RULES_KEY,JSON.stringify(tagRules))}catch{}render();showToast(`${target} 태그 설정을 해제했습니다.`)});
       document.querySelector('#openCompatibility').addEventListener('click',()=>compatDialog.showModal());
       document.querySelector('#closeCompat').addEventListener('click',()=>compatDialog.close());
       compatDialog.addEventListener('click',event=>{if(event.target===compatDialog)compatDialog.close()});
