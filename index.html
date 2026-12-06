@@ -261,13 +261,19 @@
     /* 오른쪽 강아지: 로그인 화면에서도 작동 */
     .secret-dog{z-index:1001;bottom:120px;height:150px}
     /* 상단 버튼과 로그인 버튼: 상자는 평평하게, 글씨만 입체 */
-    #openDeveloper,#openCompatibility,#registerLink,#guestLoginButton,#logoutButton,#authSubmit{transform:none!important;box-shadow:none!important;outline-color:transparent;text-shadow:1px 1px 0 #777b88,2px 2px 0 #555966,3px 3px 0 #333641,4px 5px 5px #000!important}
+    #openDeveloper,#openCompatibility,#openDevRoom,#registerLink,#guestLoginButton,#logoutButton,#authSubmit{transform:none!important;box-shadow:none!important;outline-color:transparent;text-shadow:1px 1px 0 #777b88,2px 2px 0 #555966,3px 3px 0 #333641,4px 5px 5px #000!important}
     #registerLink,#authSubmit{text-shadow:1px 1px 0 #c4c6ce,2px 2px 0 #a2a5b0,3px 3px 0 #80838f,4px 5px 5px #0005!important}
-    :is(#openDeveloper,#openCompatibility,#registerLink,#guestLoginButton,#logoutButton,#authSubmit):focus-visible{outline:2px solid #7c9cff}
+    :is(#openDeveloper,#openCompatibility,#openDevRoom,#registerLink,#guestLoginButton,#logoutButton,#authSubmit):focus-visible{outline:2px solid #7c9cff}
     /* 이름 글씨: 기울임 없이, 그라데이션은 끊김 없이 한 방향으로 */
     .profile-name b,.detail-header h2{transform:none!important}
     .gradient-text,.profile-name b.gradient-text,.detail-header h2.gradient-text{background-size:200% 100%!important;background-repeat:repeat!important;animation:gradient-run 3s linear infinite!important}
     @keyframes gradient-run{from{background-position:0% 50%}to{background-position:200% 50%}}
+    /* 작성·수정 화면: 상자 아래에 겹쳐 보이던 선 제거 */
+    #writePage :is(.panel,.profile-card,.logo-editor,.logo-preview,.gradient-settings,.account-link,.btn,input[type=text],input[type=url],textarea,.tag),
+    #writePage :is(.panel,.profile-card,.logo-editor,.logo-preview,.gradient-settings,.account-link,.btn,input[type=text],input[type=url],textarea,.tag):is(:hover,:focus,:focus-within,:active){box-shadow:none!important}
+    #writePage .profile-bottom{border-top:0}
+    /* 좁은 화면: 상단 버튼 줄바꿈 */
+    @media(max-width:680px){.top{height:auto;min-height:60px;flex-wrap:wrap;gap:8px;padding:10px 0}.top-actions{flex-wrap:wrap;gap:7px}.top-actions .btn{padding:0 11px;font-size:12px}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -294,6 +300,7 @@
     <nav class="top-actions" aria-label="바로가기">
       <button class="btn" type="button" id="openDeveloper">개발자 소개</button>
       <button class="btn" type="button" id="openCompatibility">호환기기</button>
+      <button class="btn" type="button" id="openDevRoom" hidden>개발자 창</button>
       <a class="btn primary" id="registerLink" href="#write">자기소개 등록</a>
       <button class="btn" type="button" id="guestLoginButton" hidden>로그인</button>
       <button class="btn" type="button" id="logoutButton" hidden>로그아웃</button>
@@ -485,6 +492,18 @@
       let likedIds=connected?new Set(JSON.parse(localStorage.getItem('intro-board-likes')||'[]').map(String)):new Set();
       let visitorId=connected?localStorage.getItem('intro-board-visitor'):null;
       if(!visitorId){visitorId=crypto.randomUUID?.()||`visitor-${Date.now()}-${Math.random().toString(36).slice(2)}`;if(connected)localStorage.setItem('intro-board-visitor',visitorId)}
+      const ADMIN_EMAIL='labahasseupas@gmail.com';
+      const isAdmin=()=>Boolean(currentUser&&String(currentUser.email||'').toLowerCase()===ADMIN_EMAIL);
+      const canManage=profile=>Boolean(currentUser&&(isAdmin()||profile.user_id===currentUser.id));
+      const canEnterDevRoom=()=>Boolean(currentUser&&(isAdmin()||profiles.some(p=>p.user_id===currentUser.id&&String(p.nickname||'').trim()==='베이스')));
+      let guestVisitorId=null;
+      let guestLikedIds=new Set();
+      try{guestVisitorId=localStorage.getItem('intro-board-guest-visitor');guestLikedIds=new Set(JSON.parse(localStorage.getItem('intro-board-guest-likes')||'[]').map(String))}catch{}
+      if(!guestVisitorId){guestVisitorId=crypto.randomUUID?.()||`guest-${Date.now()}-${Math.random().toString(36).slice(2)}`;try{localStorage.setItem('intro-board-guest-visitor',guestVisitorId)}catch{}}
+      let devRoomLoading=null;
+      function loadDevRoom(){if(window.DevRoom)return Promise.resolve();if(!devRoomLoading)devRoomLoading=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='devroom.js?v=1';script.onload=resolve;script.onerror=()=>{devRoomLoading=null;script.remove();reject(new Error('devroom.js'))};document.head.append(script)});return devRoomLoading}
+      function updateDevButton(){const allowed=canEnterDevRoom();document.querySelector('#openDevRoom').hidden=!allowed;if(!allowed)window.DevRoom?.close()}
+      document.querySelector('#openDevRoom').addEventListener('click',async()=>{if(!canEnterDevRoom())return;try{await loadDevRoom();if(canEnterDevRoom())window.DevRoom.open()}catch(error){console.error(error);showToast('devroom.js 파일을 찾을 수 없습니다.')}});
       let nameCheckTimer;
       let nameCheckVersion=0;
       let duplicateTimer;
@@ -577,20 +596,32 @@
         const about=document.createElement('p');about.className='profile-about';about.textContent=p.about;
         const tags=document.createElement('div');tags.className='tags';const tag=document.createElement('span');tag.className='tag';tag.textContent=interestText(p.interest);tags.append(tag);
         let accountLink=null;const accountUrl=safeAccountUrl(p.account_url||'');if(accountUrl){accountLink=document.createElement('a');accountLink.className='account-link';accountLink.href=accountUrl;accountLink.target='_blank';accountLink.rel='noopener noreferrer';accountLink.textContent=`계정 보기 · ${p.account_name||'계정 링크'}`}
-        const footer=document.createElement('div');footer.className='member-footer';const like=document.createElement('button');like.type='button';like.className='like-button';const isLiked=likedIds.has(String(p.id));like.classList.toggle('liked',isLiked);like.setAttribute('aria-pressed',String(isLiked));like.setAttribute('aria-label',`${p.nickname} 소개 좋아요`);like.textContent=`${isLiked?'♥':'♡'} 좋아요 ${p.like_count||0}`;like.addEventListener('click',()=>{if(!currentUser){showToast('좋아요는 로그인 후 누르실 수 있습니다.');return}toggleLike(p,like)});footer.append(like);if(currentUser&&p.user_id===currentUser.id){const actions=document.createElement('span');actions.className='profile-owner-actions';const edit=document.createElement('button');edit.type='button';edit.className='edit-button';edit.textContent='수정';edit.addEventListener('click',event=>{event.stopPropagation();beginEdit(p)});const remove=document.createElement('button');remove.type='button';remove.className='edit-button delete-button';remove.textContent='삭제';remove.addEventListener('click',event=>{event.stopPropagation();deleteProfile(p)});actions.append(edit,remove);footer.append(actions)}
+        const footer=document.createElement('div');footer.className='member-footer';const like=document.createElement('button');like.type='button';like.className='like-button';const isLiked=(currentUser?likedIds:guestLikedIds).has(String(p.id));like.classList.toggle('liked',isLiked);like.setAttribute('aria-pressed',String(isLiked));like.setAttribute('aria-label',`${p.nickname} 소개 좋아요`);like.textContent=`${isLiked?'♥':'♡'} 좋아요 ${p.like_count||0}`;like.addEventListener('click',()=>toggleLike(p,like));footer.append(like);if(canManage(p)){const actions=document.createElement('span');actions.className='profile-owner-actions';const edit=document.createElement('button');edit.type='button';edit.className='edit-button';edit.textContent='수정';edit.addEventListener('click',event=>{event.stopPropagation();beginEdit(p)});const remove=document.createElement('button');remove.type='button';remove.className='edit-button delete-button';remove.textContent='삭제';remove.addEventListener('click',event=>{event.stopPropagation();deleteProfile(p)});actions.append(edit,remove);footer.append(actions)}
         item.append(top,about,tags);if(accountLink)item.append(accountLink);item.append(footer);item.addEventListener('click',event=>{if(event.target.closest('button,a'))return;openProfile(p)});item.addEventListener('keydown',event=>{if(event.target===item&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openProfile(p)}});return item;
       }
-      function render(){const query=searchInput.value.trim().toLocaleLowerCase('ko');const rank=p=>p.nickname.trim()==='김또깡대디'?0:p.nickname.trim()==='베이스'?1:2;const shown=profiles.filter(p=>p.nickname.toLocaleLowerCase('ko').includes(query)).sort((a,b)=>rank(a)-rank(b)||(b.like_count||0)-(a.like_count||0)||new Date(b.created_at||0)-new Date(a.created_at||0));grid.replaceChildren();document.querySelector('#profileCount').textContent=`${shown.length}명`;document.querySelector('#searchStatus').textContent=query?`'${searchInput.value.trim()}' 검색 결과`:'좋아요가 많은 순서대로 표시됩니다.';if(!shown.length){empty.querySelector('strong').textContent=query?'검색 결과가 없습니다':'아직 등록된 소개가 없습니다';empty.lastChild.textContent=query?'이름을 다시 확인해 주세요.':'첫 번째로 자기소개를 등록해 보세요.';grid.append(empty);return}shown.forEach(p=>grid.append(card(p)))}
-      async function deleteProfile(profile){if(!currentUser||profile.user_id!==currentUser.id)return;if(!window.confirm('이 소개를 삭제하시겠습니까? 삭제 후에는 되돌릴 수 없습니다.'))return;try{const {error}=await client.from('profiles').delete().eq('id',profile.id);if(error)throw error;profiles=profiles.filter(item=>String(item.id)!==String(profile.id));render();await syncOwnPresence();showToast('소개가 삭제되었습니다.')}catch(error){showToast('삭제에 실패했습니다. 다시 시도해 주세요.');console.error(error)}}
+      function render(){updateDevButton();const query=searchInput.value.trim().toLocaleLowerCase('ko');const rank=p=>p.nickname.trim()==='김또깡대디'?0:p.nickname.trim()==='베이스'?1:2;const shown=profiles.filter(p=>p.nickname.toLocaleLowerCase('ko').includes(query)).sort((a,b)=>rank(a)-rank(b)||(b.like_count||0)-(a.like_count||0)||new Date(b.created_at||0)-new Date(a.created_at||0));grid.replaceChildren();document.querySelector('#profileCount').textContent=`${shown.length}명`;document.querySelector('#searchStatus').textContent=query?`'${searchInput.value.trim()}' 검색 결과`:'좋아요가 많은 순서대로 표시됩니다.';if(!shown.length){empty.querySelector('strong').textContent=query?'검색 결과가 없습니다':'아직 등록된 소개가 없습니다';empty.lastChild.textContent=query?'이름을 다시 확인해 주세요.':'첫 번째로 자기소개를 등록해 보세요.';grid.append(empty);return}shown.forEach(p=>grid.append(card(p)))}
+      async function deleteProfile(profile){if(!canManage(profile))return;if(!window.confirm('이 소개를 삭제하시겠습니까? 삭제 후에는 되돌릴 수 없습니다.'))return;try{const {data,error}=await client.from('profiles').delete().eq('id',profile.id).select('id');if(error)throw error;if(!data?.length)throw new Error('권한 없음');profiles=profiles.filter(item=>String(item.id)!==String(profile.id));render();await syncOwnPresence();showToast('소개가 삭제되었습니다.')}catch(error){showToast(isAdmin()&&profile.user_id!==currentUser.id?'삭제 권한이 없습니다. admin_setup.sql을 실행해 주세요.':'삭제에 실패했습니다. 다시 시도해 주세요.');console.error(error)}}
       async function openProfile(profile){detailDialog.style.setProperty('--profile-bg',normalizeAvatarStyle(profile.avatar_style).background);setAvatar(document.querySelector('#detailAvatar'),profile.avatar_style);document.querySelector('#detailName').textContent=profile.nickname;applyNameGradient(document.querySelector('#detailName'),profile.gradient_text,profile.gradient_colors);setPresenceBadge(document.querySelector('#detailPresence'),profile.nickname);document.querySelector('#detailAbout').textContent=profile.about;document.querySelector('#detailRank').textContent=`좋아요 ${profile.like_count||0}`;const interest=document.querySelector('#detailInterest');interest.hidden=false;interest.textContent=interestText(profile.interest);const account=document.querySelector('#detailAccount');const link=safeAccountUrl(profile.account_url||'');account.hidden=!link;account.href=link;account.textContent=link?`계정 보기 · ${profile.account_name||'계정 링크'}`:'';detailDialog.showModal()}
       const profanityPatterns=[/(?:시|씨)발/u,/ㅅ+ㅂ/u,/ㅂ+ㅅ/u,/병+신/u,/좆|좇/u,/개새끼|새끼/u,/지랄|ㅈㄹ/u,/미친놈/u,/느금마/u,/엠창/u];
       function hasProfanity(text){const normalized=text.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu,'');return profanityPatterns.some(pattern=>pattern.test(normalized))}
-      async function toggleLike(profile,button){const id=String(profile.id);const wasLiked=likedIds.has(id);button.disabled=true;try{const likes=client.from('profile_likes');const result=wasLiked?await likes.delete().eq('profile_id',profile.id).eq('visitor_id',visitorId):await likes.insert({profile_id:profile.id,visitor_id:visitorId});if(result.error)throw result.error;likedIds[wasLiked?'delete':'add'](id);profile.like_count=Math.max(0,(profile.like_count||0)+(wasLiked?-1:1));render();showToast(wasLiked?'좋아요를 취소했습니다.':`${profile.nickname}님을 좋아합니다.`)}catch(error){showToast('좋아요 반영에 실패했습니다. 다시 시도해 주세요.');console.error(error)}finally{button.disabled=false}}
+      async function toggleLike(profile,button){
+        if(!connected)return;
+        const id=String(profile.id);const asGuest=!currentUser;const set=asGuest?guestLikedIds:likedIds;const wasLiked=set.has(id);button.disabled=true;
+        try{
+          let result;
+          if(asGuest)result=await client.rpc('guest_like',{p_profile:id,p_visitor:guestVisitorId,p_like:!wasLiked});
+          else{const likes=client.from('profile_likes');result=wasLiked?await likes.delete().eq('profile_id',profile.id).eq('visitor_id',visitorId):await likes.insert({profile_id:profile.id,visitor_id:visitorId})}
+          if(result.error)throw result.error;
+          set[wasLiked?'delete':'add'](id);
+          if(asGuest)try{localStorage.setItem('intro-board-guest-likes',JSON.stringify([...set]))}catch{}
+          profile.like_count=Math.max(0,(profile.like_count||0)+(wasLiked?-1:1));render();showToast(wasLiked?'좋아요를 취소했습니다.':`${profile.nickname}님을 좋아합니다.`)
+        }catch(error){showToast('좋아요 반영에 실패했습니다. 다시 시도해 주세요.');console.error(error)}finally{button.disabled=false}
+      }
       function objectParticle(value){const last=[...value].at(-1)||'';const code=last.charCodeAt(0);return code>=0xac00&&code<=0xd7a3&&(code-0xac00)%28!==0?'을':'를'}
       function likedPhrase(value){const cleaned=cleanInterest(value);return `${cleaned}${objectParticle(cleaned)} 좋아합니다`}
       function interestText(value){return value?likedPhrase(value):'특별한 관심사 없음'}
       async function load(){
-        if(!connected||(!currentUser&&!guestMode)){profiles=[];render();return}try{const columns=currentUser?'id,user_id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors':'id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors';const {data,error}=await client.from('profiles').select(columns).order('created_at',{ascending:false}).limit(60);if(error)throw error;profiles=data||[];const likesQuery=client.from('profile_likes').select(currentUser?'profile_id,visitor_id':'profile_id');const {data:likes,error:likesError}=await likesQuery;if(likesError)throw likesError;const counts=new Map();likedIds=new Set();(likes||[]).forEach(row=>{const id=String(row.profile_id);counts.set(id,(counts.get(id)||0)+1);if(currentUser&&row.visitor_id===visitorId)likedIds.add(id)});profiles.forEach(p=>p.like_count=counts.get(String(p.id))||0);render();startPresence();syncOwnPresence()}catch(error){showToast('목록을 불러오지 못했습니다. 설정을 확인해 주세요.');console.error(error)}
+        if(!connected||(!currentUser&&!guestMode)){profiles=[];render();return}try{const columns=currentUser?'id,user_id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors':'id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors';const {data,error}=await client.from('profiles').select(columns).order('created_at',{ascending:false}).limit(60);if(error)throw error;profiles=data||[];if(currentUser&&!profiles.some(p=>p.user_id===currentUser.id)){const own=await client.from('profiles').select(columns).eq('user_id',currentUser.id).limit(1);if(!own.error&&own.data?.length&&!profiles.some(p=>p.id===own.data[0].id))profiles.push(own.data[0])}const likesQuery=client.from('profile_likes').select(currentUser?'profile_id,visitor_id':'profile_id');const {data:likes,error:likesError}=await likesQuery;if(likesError)throw likesError;const counts=new Map();likedIds=new Set();(likes||[]).forEach(row=>{const id=String(row.profile_id);counts.set(id,(counts.get(id)||0)+1);if(currentUser&&row.visitor_id===visitorId)likedIds.add(id)});profiles.forEach(p=>p.like_count=counts.get(String(p.id))||0);render();startPresence();syncOwnPresence()}catch(error){showToast('목록을 불러오지 못했습니다. 설정을 확인해 주세요.');console.error(error)}
       }
       let toastTimer;
       function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
@@ -677,7 +708,7 @@
             const {data,error}=await client.from('profiles').insert({...row,user_id:currentUser.id}).select('id,user_id,nickname,about,interest,avatar_style,account_name,account_url,created_at,gradient_text,gradient_colors').single();if(error)throw error;profile={...data,like_count:0};profiles.unshift(profile);showToast('소개가 등록되었습니다.');
           }
           editingProfile=null;render();await syncOwnPresence();form.reset();document.querySelector('#gradientText').checked=true;document.querySelector('#formTitle').textContent='자기소개 작성';document.querySelector('#writeHeading').textContent='자기소개 등록';submitButton.innerHTML='소개 등록 <span aria-hidden="true">↗</span>';updatePreview();location.hash='#home';
-        }catch(error){if(error.code==='23505'){showDuplicate();nicknameInput.focus()}else{showToast(error.message||'저장에 실패했습니다. 다시 시도해 주세요.');console.error(error)}}finally{submitButton.disabled=false;submitButton.innerHTML=editingProfile?'수정 내용 저장 <span aria-hidden="true">↗</span>':'소개 등록 <span aria-hidden="true">↗</span>'}
+        }catch(error){if(error.code==='23505'){showDuplicate();nicknameInput.focus()}else if(error.code==='PGRST116'&&isAdmin()){showToast('수정 권한이 없습니다. admin_setup.sql을 실행해 주세요.')}else{showToast(error.message||'저장에 실패했습니다. 다시 시도해 주세요.');console.error(error)}}finally{submitButton.disabled=false;submitButton.innerHTML=editingProfile?'수정 내용 저장 <span aria-hidden="true">↗</span>':'소개 등록 <span aria-hidden="true">↗</span>'}
       });
       updatePreview();setPage();setAuthMode('login');initializeAuth();
     })();
