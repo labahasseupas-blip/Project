@@ -840,7 +840,7 @@
         for (let i = 8; i > 0; i--) { const ox = Math.sin(now * 25 + i) * i * 6, oy = Math.cos(now * 31 + i) * i * 3; g.fillStyle = i % 2 ? `rgba(255,36,120,${.12 / i})` : `rgba(58,250,255,${.15 / i})`; g.fillRect(baseX - 31 + ox, baseY - 84 + oy, 62, 62); }
       }
       g.fillStyle = second ? '#f7f7ff' : '#ff365f'; g.shadowColor = second ? '#43ffff' : '#ff315c'; g.shadowBlur = second ? 24 : 15; g.fillRect(baseX - 31, baseY - 84, 62, 62); g.shadowBlur = 0;
-      g.fillStyle = second ? '#ff2eaa' : '#160b24'; g.fillRect(baseX - 17, baseY - 63, 10, 7); g.fillRect(baseX + 7, baseY - 63, 10, 7); g.fillStyle = '#fff'; g.fillRect(baseX - 9, baseY - 42, 18, 4);
+      // Base는 얼굴이 없는 흰색/적색 픽셀 네모로 표현한다. 잔상과 글리치만으로 존재감을 만든다.
       if (fxTime > 0) {
         const a = Math.min(1, fxTime * 2);
         if (fx === 'slash' || fx === 'finish') {
