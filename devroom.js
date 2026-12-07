@@ -15,10 +15,11 @@
   @keyframes dr-flow{to{background-position:300% 0}}
   .dr-title{font-size:clamp(17px,4.5vw,25px);font-weight:700;text-shadow:2px 0 #ff4fd8,-2px 0 #4ff5ff;white-space:nowrap}
   .dr-tabs,.dr-tools{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;flex:none}
-  .dr-stage{position:relative;flex:1;min-height:0;margin:0 16px 14px;border:2px solid #6f63d9;background:#0b0926;box-shadow:0 0 28px #6f63d988,inset 0 0 40px #000}
+  .dr-stage{position:relative;flex:1;min-height:clamp(250px,52vh,560px);margin:0 16px 14px;border:2px solid #6f63d9;background:#0b0926;box-shadow:0 0 28px #6f63d988,inset 0 0 40px #000;contain:strict}
   .dr-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
   .dr-ui{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:16px;text-align:center}
-  .dr-ui p{margin:0;line-height:1.7}
+  .dr-ui p{margin:0;line-height:1.7;max-width:min(92vw,760px);overflow-wrap:anywhere}
+  @media (max-width:600px){#devroom .dr-head{padding:9px 10px}.dr-tabs,.dr-tools{padding:7px 9px;gap:6px}.dr-stage{margin:0 8px 8px;min-height:clamp(230px,48vh,430px)}#devroom button{font-size:11px;padding:7px 9px}.dr-title{font-size:clamp(15px,5vw,21px)}}
   .dr-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
   .dr-cards{display:grid;grid-template-columns:repeat(4,minmax(52px,72px));gap:8px}
   #devroom .dr-cards button{height:72px;padding:0;font-size:28px}
@@ -60,7 +61,7 @@
     const g = c.getContext('2d');
     const size = { w: 0, h: 0 };
     const fit = () => {
-      const r = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      const r = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
       size.w = stage.clientWidth || r.width; size.h = stage.clientHeight || r.height;
       c.width = size.w * d; c.height = size.h * d; g.setTransform(d, 0, 0, d, 0, 0);
     };
@@ -784,7 +785,9 @@
 
   /* ───── 초각성 Base 전투장 ───── */
   function battleRoom() {
-    let boss = 100, fx = '', fxTime = 0, second = false, won = false, now = 0, hits = 0;
+    let boss = 100, fx = '', fxTime = 0, second = false, won = false, now = 0, hits = 0, combo = 0, comboClock = 0, eventText = '';
+    let techTitle = '', techTitleTime = 0, dialogueText = '', dialogueSpeaker = '', dialogueClock = 0;
+    let playerX = 230, playerY = 320;
     const battleLines = [
       ['BASE', '이번에는 내가 끝낸다.'],
       ['BLUE SCREEN', '삭제 절차를 시작합니다.'],
@@ -800,19 +803,21 @@
     ui.append(info, hint); stage.append(ui);
 
     const paint = () => {
-      info.textContent = won ? '보스 격파! Base가 전투장을 지배했다.' : `보스 HP ${Math.max(0, Math.ceil(boss))}%  ·  ${second ? 'GLITCH 2차 각성' : '초각성 BASE'}  ·  타격 ${hits}`;
-      hint.textContent = won ? '다시 기술을 눌러 전투 연출을 재생할 수 있어.' : second ? '각성 완료 · 전투 시스템 동기화됨 · 모든 기술 무쿨다운' : '1 백색 질주 · 2 적색 폭쇄 · 3 잔상 난무 · Q 각성';
+      info.textContent = won ? '보스 격파! Base가 전투장을 지배했다.' : `보스 HP ${Math.max(0, Math.ceil(boss))}%  ·  ${second ? 'GLITCH 2차 각성' : '초각성 BASE'}  ·  타격 ${hits}  ·  COMBO ${combo}`;
+      hint.textContent = won ? '다시 기술을 눌러 전투 연출을 재생할 수 있어.' : second ? 'WASD 이동 · 각성 완료 · 전투 시스템 동기화됨' : 'WASD 이동 · 1 백색 질주 · 2 적색 폭쇄 · 3 잔상 난무 · Q 각성';
     };
     const attack = kind => {
       if (won && kind !== 'slash') return;
       if (['dash2', 'chain10', 'chain20', 'overdrive1000'].includes(kind) && !second) return;
       const damage = kind === 'slash' ? 19 : kind === 'burst' ? 27 : kind === 'rain' ? 23 : kind === 'dash2' ? 25 : kind === 'chain10' ? 34 : kind === 'chain20' ? 48 : 72;
-      boss = Math.max(0, boss - damage); fx = kind; fxTime = kind === 'overdrive1000' ? 2.5 : kind === 'chain20' ? 1.8 : 1.05; hits++; paint();
+      const names={slash:'홍련질주',burst:'적색 폭쇄',rain:'잔상 난무',dash2:'적색 편위',chain10:'홍련 십자',chain20:'적멸 이십연',overdrive1000:'극점·천연쇄'};
+      const words={slash:['BASE','내가 먼저 간다.'],burst:['BLUE SCREEN','궤도를 계산했다.'],rain:['BASE','검은 불꽃은 꺼지지 않는다.'],dash2:['BLUE SCREEN','그 움직임, 읽었다.'],chain10:['BASE','대칭 따위는 베어 넘긴다.'],chain20:['BLUE SCREEN','오류가… 누적된다.'],overdrive1000:['BASE','이 한 번에 끝낸다.']};
+      boss = Math.max(0, boss - damage); fx = kind; fxTime = kind === 'slash' ? .32 : kind === 'overdrive1000' ? 2.5 : kind === 'chain20' ? 1.8 : 1.05; hits++; combo++; comboClock = 2.2; techTitle=names[kind]||'일격'; techTitleTime=kind==='slash'?.42:1.05; dialogueSpeaker=words[kind]?.[0]||'BASE'; dialogueText=words[kind]?.[1]||'간다.'; dialogueClock=2.2; eventText = combo > 1 ? `${combo}연속 입력 확인` : '첫 타격—직선 돌파'; paint();
       if (boss <= 0) { won = true; fx = 'finish'; fxTime = 1.6; }
     };
     const awaken = () => {
       if (second) return;
-      second = true; fx = 'glitch'; fxTime = .8; paint();
+      second = true; fx = 'glitch'; fxTime = .8; techTitle='초각성'; techTitleTime=1.15; dialogueSpeaker='BASE'; dialogueText='이제부터는, 내가 길을 만든다.'; dialogueClock=3; paint();
     };
     tools.append(
       btn('백색 질주 ⚡', () => attack('slash')),
@@ -822,6 +827,7 @@
     );
     const key = e => {
       const k = e.key.toLowerCase();
+      if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) { e.preventDefault(); keyState[k] = e.type === 'keydown'; return; }
       if (!['1', '2', '3', '4', '5', 'q'].includes(k)) return;
       e.preventDefault(); keyState[k] = e.type === 'keydown';
       if (e.type === 'keydown' && !e.repeat) ({ '1': () => attack('slash'), '2': () => attack(second ? 'dash2' : 'burst'), '3': () => attack(second ? 'chain10' : 'rain'), '4': () => attack('chain20'), '5': () => attack('overdrive1000'), q: awaken }[k])();
@@ -830,7 +836,7 @@
     paint();
 
     const view = makeCanvas((g, s, t, tick) => {
-      if (tick) { now += 1 / 60; fxTime = Math.max(0, fxTime - 1 / 60); }
+      if (tick) { now += 1 / 60; fxTime = Math.max(0, fxTime - 1 / 60); techTitleTime = Math.max(0, techTitleTime - 1 / 60); dialogueClock = Math.max(0, dialogueClock - 1 / 60); comboClock = Math.max(0, comboClock - 1 / 60); if (!comboClock) combo = 0; const moveSpeed = second ? 4.8 : 3.2; if (keyState.w || keyState.arrowup) playerY -= moveSpeed; if (keyState.s || keyState.arrowdown) playerY += moveSpeed; if (keyState.a || keyState.arrowleft) playerX -= moveSpeed; if (keyState.d || keyState.arrowright) playerX += moveSpeed; playerX = clamp(playerX, 90, 430); playerY = clamp(playerY, 286, 320); }
       g.fillStyle = '#070615'; g.fillRect(0, 0, s.w, s.h);
       const sx = s.w / 960, sy = s.h / 420;
       g.save(); g.scale(sx, sy);
@@ -841,33 +847,52 @@
       g.fillStyle = '#160f32'; g.fillRect(0, 345, W, 75); g.strokeStyle = '#754fff'; g.lineWidth = 3; g.strokeRect(18, 18, W - 36, H - 36);
       g.fillStyle = '#ff365f'; g.fillRect(42, 38, 260 * boss / 100, 12); g.strokeStyle = '#ffd7e2'; g.strokeRect(42, 38, 260, 12);
       g.fillStyle = '#8ffcff'; g.font = 'bold 18px monospace'; g.fillText('BOSS // BLUE SCREEN', 650, 53);
-      const sway = Math.sin(now * (second ? 2.4 : 1.35)) * 92;
-      const bx = 735 - sway, by = 215 - Math.cos(now * 1.35) * 18;
-      const baseX = 230 + sway, baseY = 318 + Math.cos(now * 1.35) * 18, speed = second ? 1.8 : 1;
-      // 작은 블루스크린 보스: 장식 텍스트 없이 파란 네모 실루엣으로 읽히게 한다.
-      for (let i = 0; i < 3; i++) { g.strokeStyle = `rgba(64,170,255,${.24 - i * .05})`; g.lineWidth = 2; g.strokeRect(bx - 66 - i * 6, by - 58 - i * 6, 132 + i * 12, 116 + i * 12); }
-      g.fillStyle = '#155acb'; g.shadowColor = '#38bfff'; g.shadowBlur = 20; g.fillRect(bx - 66, by - 58, 132, 116); g.shadowBlur = 0;
+      const bx = 720 + Math.sin(now * .8) * 18, by = 320;
+      const baseX = playerX, baseY = playerY, speed = second ? 1.8 : 1;
+      // 바닥에 붙은 작은 파란 네모 보스.
+      for (let i = 0; i < 2; i++) { g.strokeStyle = `rgba(64,170,255,${.24 - i * .06})`; g.lineWidth = 2; g.strokeRect(bx - 25 - i * 4, by - 23 - i * 4, 50 + i * 8, 46 + i * 8); }
+      g.fillStyle = '#155acb'; g.shadowColor = '#38bfff'; g.shadowBlur = 10; g.fillRect(bx - 25, by - 23, 50, 46); g.shadowBlur = 0;
+      g.fillStyle = '#0008'; g.beginPath(); g.ellipse(bx, 346, 28, 4, 0, 0, Math.PI * 2); g.fill();
       // 기본은 얼굴 없는 Base 네모. 개발자 설정에서 네모를 끄면 문자형으로 전환한다.
       const useSquare = (() => { try { return localStorage.getItem('intro-board-base-shape') !== 'text'; } catch { return true; } })();
       if (useSquare) {
         g.save();
-        if (second) for (let i = 8; i > 0; i--) { const ox = Math.sin(now * 25 + i) * i * 6, oy = Math.cos(now * 31 + i) * i * 3; g.fillStyle = i % 2 ? `rgba(255,36,120,${.12 / i})` : `rgba(58,250,255,${.15 / i})`; g.fillRect(baseX - 31 + ox, baseY - 84 + oy, 62, 62); }
-        g.fillStyle = second ? '#f7f7ff' : '#ff365f'; g.shadowColor = second ? '#43ffff' : '#ff315c'; g.shadowBlur = second ? 24 : 15; g.fillRect(baseX - 31, baseY - 84, 62, 62); g.restore();
+        if (second) for (let i = 5; i > 0; i--) { const ox = Math.sin(now * 25 + i) * i * 3, oy = Math.cos(now * 31 + i) * i * 1.5; g.fillStyle = i % 2 ? `rgba(255,36,120,${.12 / i})` : `rgba(58,250,255,${.15 / i})`; g.fillRect(baseX - 14 + ox, baseY - 28 + oy, 28, 28); }
+        g.fillStyle = second ? '#f7f7ff' : '#ff365f'; g.shadowColor = second ? '#43ffff' : '#ff315c'; g.shadowBlur = second ? 14 : 9; g.fillRect(baseX - 14, baseY - 28, 28, 28); g.restore();
+        g.fillStyle = '#0008'; g.beginPath(); g.ellipse(baseX, 346, 18, 3, 0, 0, Math.PI * 2); g.fill();
       } else {
-        g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 54px monospace';
-        if (second) for (let i = 8; i > 0; i--) { const ox = Math.sin(now * 25 + i) * i * 6, oy = Math.cos(now * 31 + i) * i * 3; g.fillStyle = i % 2 ? `rgba(255,36,120,${.16 / i})` : `rgba(58,250,255,${.18 / i})`; g.fillText('BASE', baseX + ox, baseY - 54 + oy); }
-        g.shadowColor = second ? '#43ffff' : '#ff315c'; g.shadowBlur = second ? 28 : 20; g.fillStyle = second ? '#f7f7ff' : '#ff365f'; g.fillText('BASE', baseX, baseY - 54); g.shadowBlur = 0;
-        if (second) { g.font = 'bold 12px monospace'; g.fillStyle = '#ff4fc7'; g.fillText('GLITCH // ASCENDED', baseX, baseY - 10); } g.restore();
+        g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 34px monospace';
+        if (second) for (let i = 5; i > 0; i--) { const ox = Math.sin(now * 25 + i) * i * 3, oy = Math.cos(now * 31 + i) * i * 1.5; g.fillStyle = i % 2 ? `rgba(255,36,120,${.16 / i})` : `rgba(58,250,255,${.18 / i})`; g.fillText('BASE', baseX + ox, baseY - 19 + oy); }
+        g.shadowColor = second ? '#43ffff' : '#ff315c'; g.shadowBlur = second ? 16 : 12; g.fillStyle = second ? '#f7f7ff' : '#ff365f'; g.fillText('BASE', baseX, baseY - 19); g.shadowBlur = 0;
+        if (second) { g.font = 'bold 7px monospace'; g.fillStyle = '#ff4fc7'; g.fillText('GLITCH', baseX, baseY - 1); } g.restore();
+        g.fillStyle = '#0008'; g.beginPath(); g.ellipse(baseX, 346, 18, 3, 0, 0, Math.PI * 2); g.fill();
       }
+      // Base의 검은 검과 검 끝의 불꽃. 두 캐릭터 모두 얼굴은 그리지 않는다.
+      g.save(); g.lineCap='round';
+      g.strokeStyle='#090a10'; g.lineWidth=7; g.beginPath(); g.moveTo(baseX+10,baseY-12); g.lineTo(baseX+48,baseY-52); g.stroke();
+      g.strokeStyle='#2b2d38'; g.lineWidth=2; g.beginPath(); g.moveTo(baseX+14,baseY-16); g.lineTo(baseX+49,baseY-51); g.stroke();
+      g.strokeStyle='#17151c'; g.lineWidth=6; g.beginPath(); g.moveTo(baseX+5,baseY-9); g.lineTo(baseX+17,baseY-21); g.stroke();
+      g.strokeStyle='#ff3b1f'; g.lineWidth=3; g.beginPath(); g.moveTo(baseX+47,baseY-53); g.quadraticCurveTo(baseX+59,baseY-64,baseX+51,baseY-75); g.moveTo(baseX+49,baseY-53); g.quadraticCurveTo(baseX+66,baseY-57,baseX+58,baseY-68); g.stroke();
+      if (second) { g.fillStyle='#b51f42'; g.beginPath(); g.arc(baseX-6,baseY-21,3,0,Math.PI*2); g.arc(baseX+3,baseY-13,2.5,0,Math.PI*2); g.arc(baseX-10,baseY-10,2,0,Math.PI*2); g.fill(); }
+      g.restore();
       // 전투 중간중간 짧은 대사를 띄운다. Base의 대사는 무겁고 진지한 톤으로 유지한다.
       if (!won) {
-        const speech = battleLines[Math.floor(now / 3.2) % battleLines.length];
+        const speech = dialogueClock > 0 ? [dialogueSpeaker, dialogueText] : battleLines[Math.floor(now / 3.2) % battleLines.length];
         const speakerX = speech[0] === 'BASE' ? baseX : bx;
         const speakerY = speech[0] === 'BASE' ? baseY - 112 : by - 78;
         const bubbleW = Math.max(170, speech[1].length * 16 + 28);
         g.fillStyle = speech[0] === 'BASE' ? '#160b24dd' : '#071b45dd'; g.strokeStyle = speech[0] === 'BASE' ? '#ff527f' : '#62d8ff'; g.lineWidth = 2;
         g.fillRect(speakerX - bubbleW / 2, speakerY - 22, bubbleW, 32); g.strokeRect(speakerX - bubbleW / 2, speakerY - 22, bubbleW, 32);
         g.fillStyle = speech[0] === 'BASE' ? '#ffd7e2' : '#c8f5ff'; g.font = 'bold 13px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(`${speech[0]}: ${speech[1]}`, speakerX, speakerY - 6);
+      }
+      if (eventText && comboClock > 0) { g.fillStyle = '#ff526c'; g.font = 'bold 15px monospace'; g.textAlign = 'center'; g.fillText(`◆ ${eventText} ◆`, 480, 82); }
+      if (techTitleTime > 0) {
+        const ta = Math.min(1, techTitleTime * 3);
+        g.save(); g.globalAlpha=ta; g.strokeStyle='#fff'; g.lineWidth=3;
+        g.beginPath(); g.moveTo(-80,H+80); g.lineTo(W+80,-80); g.stroke();
+        g.strokeStyle='#ff304d'; g.lineWidth=9; g.beginPath(); g.moveTo(-80,H+104); g.lineTo(W+80,-56); g.stroke();
+        g.translate(W/2,H/2); g.rotate(-.18); g.fillStyle='#0b0a13e8'; g.fillRect(-190,-31,380,62); g.strokeStyle='#fff'; g.lineWidth=2; g.strokeRect(-190,-31,380,62);
+        g.fillStyle='#fff'; g.font='900 27px monospace'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(techTitle,0,0); g.restore();
       }
       if (fxTime > 0) {
         const a = Math.min(1, fxTime * 2);
@@ -896,11 +921,10 @@
           for (let i = 0; i < (fx === 'overdrive1000' ? 24 : 10); i++) { const p = ((i / 24) + now * 2.4) % 1; g.fillStyle = i % 2 ? `rgba(255,255,255,${a * .9})` : `rgba(69,245,255,${a * .9})`; g.fillRect(baseX + (bx - baseX) * p, baseY - 54 + (by - (baseY - 54)) * p, 5, 5); }
           g.restore();
         } else if (fx === 'slash' || fx === 'finish') {
-          const path = [Vector2(286, 278), Vector2(410, 160), Vector2(530, 272), Vector2(650, 130), Vector2(760, 215)];
-          g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-          g.strokeStyle = second ? `rgba(255,42,190,${a * .55})` : `rgba(255,50,110,${a * .45})`; g.lineWidth = 12; g.beginPath(); g.moveTo(path[0].x, path[0].y); path.slice(1).forEach(p => g.lineTo(p.x, p.y)); g.stroke();
-          g.strokeStyle = second ? `rgba(61,255,255,${a})` : `rgba(255,240,250,${a})`; g.lineWidth = 4; g.beginPath(); g.moveTo(path[0].x, path[0].y); path.slice(1).forEach(p => g.lineTo(p.x, p.y)); g.stroke();
-          g.restore();
+          // 1번은 빨간 단일 선 + 이동 점만 사용한다. 그림자, 링, 파티클을 모두 생략한다.
+          const p = Math.min(1, (0.32 - fxTime) / 0.32); const sx = baseX + 26 + (bx - baseX - 74) * p; const sy = baseY - 47 + (by - baseY + 37) * p;
+          g.strokeStyle = `rgba(255,34,58,${a})`; g.lineWidth = 5; g.beginPath(); g.moveTo(baseX + 26, baseY - 47); g.lineTo(sx, sy); g.stroke();
+          g.fillStyle = '#ff263f'; g.fillRect(sx - 6, sy - 6, 12, 12);
           if (fx === 'finish') { g.fillStyle = `rgba(255,255,255,${a * .18})`; g.fillRect(0, 0, W, H); }
         } else if (fx === 'burst') {
           for (let i = 0; i < 42; i++) { const ang = i * .9 + now * 4, r = pulse * 210 + i * 3; g.fillStyle = i % 4 ? `rgba(255,${70 + i * 4},${90 + i * 2},${a})` : `rgba(90,245,255,${a})`; g.fillRect(baseX + Math.cos(ang) * r, baseY - 55 + Math.sin(ang) * r, 5 + i % 8, 5 + i % 5); }
