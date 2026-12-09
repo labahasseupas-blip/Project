@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090b">
-  <title>자기소개</title>
+  <title>자기소개 🌊</title>
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
   <link rel="apple-touch-icon" href="assets/favicon.png?v=2">
   <style>
@@ -402,7 +402,7 @@
           <span class="count" id="profileCount">0명</span>
         </div>
         <div class="grid" id="profileGrid">
-          <div class="empty" id="emptyState"><strong>아직 등록된 소개가 없습니다</strong>첫 번째로 자기소개를 등록해 보세요.</div>
+          <div class="empty" id="emptyState"><strong>아직 등록된 소개가 없습니다</strong>첫 번째로 자기소개를 등록해 보세요(님이 최초임).</div>
         </div>
       </section>
     </section>
@@ -452,14 +452,14 @@
                   <label>카드 배경 <input id="avatarBackground" type="color" value="#34384f" aria-label="프로필 카드 배경색"></label>
                 </div>
               </div>
-              <div class="logo-preview" id="logoPreview" aria-label="꾸민 프로필 미리보기"></div>
+              <div class="logo-preview" id="logoPreview" aria-label="미리보기"></div>
             </div>
           </div>
           <button class="btn primary submit" type="submit" id="submitProfile">소개 등록 <span aria-hidden="true">↗</span></button>
         </form>
 
         <aside class="panel preview-panel" aria-label="자기소개 미리보기">
-          <div class="preview-title"><span>미리보기</span><span>실시간 반영</span></div>
+          <div class="preview-title"><span>미리보기</span></div>
           <div class="profile-card" id="profilePreview">
             <div class="profile-top">
               <div class="mini-logo" id="previewLogo"></div>
@@ -485,7 +485,7 @@
       <div class="developer-copy">
         <h2 id="developerTitle">개발자 프로필 / 2026</h2>
         <strong>베이스</strong>
-        <p>자기소개 보드를 설계하고 관리하는 개발자입니다. 카드의 정보 구조부터 화면 연출까지 직접 다듬었습니다.</p>
+        <p>제작자.</p>
         
       </div>
     </section>
@@ -535,7 +535,7 @@
         <div class="device-card"><div class="device-icon device-camera"><i></i></div><span>카메라</span></div>
         <div class="device-card"><div class="device-icon device-radio"><i></i></div><span>라디오</span></div>
         <div class="device-card"><div class="device-icon device-vr"><i></i></div><span>VR</span></div>
-        <div class="device-card"><div class="device-icon device-keyboard"><i></i></div><span>키보드 인터페이스</span></div>
+        <div class="device-card"><div class="device-icon device-keyboard"><i></i></div><span>키보드 인터페이스(?)</span></div>
         <div class="device-card"><div class="device-icon device-house"><i></i></div><span>집</span></div>
         <div class="device-card"><div class="device-icon device-car"><i></i></div><span>차</span></div>
       </div>
@@ -543,7 +543,7 @@
     </div>
   </dialog>
   <dialog class="credits-dialog" id="creditsDialog" aria-label="크레딧">
-    <button class="credits-skip" id="closeCredits" type="button">건너뛰기 ✕</button>
+    <button class="credits-skip" id="closeCredits" type="button">나가기✕</button>
     <div class="credits-scroll" id="creditsScroll"><div class="credits-inner">
       <h2>자기소개</h2><p class="ver">VERSION 10.0 2026</p>
       <p class="role">기획 개발 디자인</p><p class="name">베이스</p>
@@ -829,7 +829,7 @@
       searchInput.addEventListener('input',render);
       document.querySelector('#openDeveloper').addEventListener('click',()=>{document.querySelector('#tagManager').hidden=!canEditTags();developerDialog.showModal()});
       document.querySelector('#tagTarget').addEventListener('input',event=>{const rule=tagRules[event.target.value.trim()]||{};document.querySelector('#tagText').value=rule.tag||'';document.querySelector('#tagDeveloperText').value=rule.developerTag||'';document.querySelector('#tagDisplayName').value=rule.displayName||'';document.querySelector('#tagEnabled').checked=rule.enabled!==false});
-      document.querySelector('#saveTagRule').addEventListener('click',()=>{if(!canEditTags()){showToast('개발자 김또깡대디 베이스 계정만 태그를 지정할 수 있습니다.');return}const target=document.querySelector('#tagTarget').value.trim()||'전체';const color=document.querySelector('#tagColor').value.trim();const rule={enabled:document.querySelector('#tagEnabled').checked,tag:document.querySelector('#tagText').value.trim(),developerTag:document.querySelector('#tagDeveloperText').value.trim(),displayName:document.querySelector('#tagDisplayName').value.trim(),color:/^#[0-9a-f]{6}$/i.test(color)?color:'#ffffff'};tagRules[target]=rule;try{localStorage.setItem(TAG_RULES_KEY,JSON.stringify(tagRules));localStorage.setItem(BASE_SHAPE_KEY,document.querySelector('#baseSquareEnabled').checked?'square':'text')}catch{}render();showToast(`${target}의 일반 태그와 개발자 태그를 저장했습니다.`)});
+      document.querySelector('#saveTagRule').addEventListener('click',()=>{if(!canEditTags()){showToast('태그지정은 개발자만 가능합니다');return}const target=document.querySelector('#tagTarget').value.trim()||'전체';const color=document.querySelector('#tagColor').value.trim();const rule={enabled:document.querySelector('#tagEnabled').checked,tag:document.querySelector('#tagText').value.trim(),developerTag:document.querySelector('#tagDeveloperText').value.trim(),displayName:document.querySelector('#tagDisplayName').value.trim(),color:/^#[0-9a-f]{6}$/i.test(color)?color:'#ffffff'};tagRules[target]=rule;try{localStorage.setItem(TAG_RULES_KEY,JSON.stringify(tagRules));localStorage.setItem(BASE_SHAPE_KEY,document.querySelector('#baseSquareEnabled').checked?'square':'text')}catch{}render();showToast(`${target}의 일반 태그와 개발자 태그를 저장했습니다.`)});
       document.querySelector('#clearTagRule').addEventListener('click',()=>{if(!canEditTags())return;const target=document.querySelector('#tagTarget').value.trim()||'전체';delete tagRules[target];try{localStorage.setItem(TAG_RULES_KEY,JSON.stringify(tagRules))}catch{}render();showToast(`${target} 태그 설정을 해제했습니다.`)});
       document.querySelector('#openCompatibility').addEventListener('click',()=>compatDialog.showModal());
       document.querySelector('#closeCompat').addEventListener('click',()=>compatDialog.close());
