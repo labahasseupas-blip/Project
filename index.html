@@ -60,7 +60,7 @@
     .submit{width:100%;margin-top:18px}
     .preview-panel{position:sticky;top:18px;padding:19px}
     .preview-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;color:#9b9ca4;font-size:12px;font-weight:700;letter-spacing:.05em;transform:translateZ(22px);text-shadow:0 2px 0 #050609}
-    .profile-card{position:relative;overflow:hidden;min-height:210px;padding:18px;border-radius:19px;border:1px solid #ffffff22;background:radial-gradient(circle at 100% 0%,#ffffff1c,transparent 38%),linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#1d1e25),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#111216) 78%);box-shadow:0 20px 38px #0007,inset 0 1px #ffffff24;transform:perspective(900px) rotateY(-.8deg) rotateX(.6deg) translateZ(16px);transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease}
+    .profile-card{position:relative;overflow:hidden;min-height:210px;padding:18px;border-radius:19px;border:1px solid #ffffff22;background:radial-gradient(circle at 100% 0%,#ffffff1c,transparent 38%),linear-gradient(145deg,var(--profile-bg,#34384f),color-mix(in srgb,var(--profile-bg,#34384f) 62%,#000) 78%);box-shadow:0 20px 38px #0007,inset 0 1px #ffffff24;transform:perspective(900px) rotateY(-.8deg) rotateX(.6deg) translateZ(16px);transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease}
     .profile-card:hover{transform:perspective(900px) rotateY(-1.8deg) rotateX(1.4deg) translateY(-5px) translateZ(26px);box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff26,0 0 22px #ffffff22}
     .profile-card:active{transform:perspective(900px) translateY(3px) translateZ(3px)!important;box-shadow:1px 1px 0 #050609!important}
     .profile-top{display:flex;align-items:center;gap:12px;transform-style:preserve-3d}
@@ -101,7 +101,7 @@
     .community-head p{margin:0;color:#85868e;font-size:13px;transform:translateZ(14px);text-shadow:0 2px 0 #050609,0 5px 12px #ffffff18}
     .count{color:#e6e6ee;font-size:13px;transform:translateZ(20px);text-shadow:0 2px 0 #050609,0 5px 12px #ffffff1c}
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;transform-style:preserve-3d}
-    .member{min-height:190px;padding:17px;border:1px solid #27282e;border-radius:19px;background:linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#15161b),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#101115));box-shadow:0 10px 25px #0004;animation:arrive .35s both;cursor:pointer;transform:perspective(900px) translateZ(14px);transform-style:preserve-3d;transition:transform .16s ease,box-shadow .16s ease,border-color .2s ease}
+    .member{min-height:190px;padding:17px;border:1px solid #27282e;border-radius:19px;background:linear-gradient(145deg,var(--profile-bg,#34384f),color-mix(in srgb,var(--profile-bg,#34384f) 62%,#000));box-shadow:0 10px 25px #0004;animation:arrive .35s both;cursor:pointer;transform:perspective(900px) translateZ(14px);transform-style:preserve-3d;transition:transform .16s ease,box-shadow .16s ease,border-color .2s ease}
     .member:hover{transform:perspective(900px) translateY(-6px) translateZ(28px) rotateX(1.5deg) rotateY(-1.2deg);border-color:#ffffff88;box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff29,0 24px 38px #ffffff24}
     .member:active{transform:perspective(900px) translateY(3px) translateZ(2px) rotateX(-.5deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #ffffff24!important}
     .member-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid #ffffff12;transform:translateZ(18px);transform-style:preserve-3d}
@@ -192,11 +192,11 @@
     .btn:hover{transform:perspective(600px) translateY(-4px) translateZ(28px) rotateX(2deg);box-shadow:4px 8px 0 #050609,8px 12px 0 #ffffff2e,0 0 18px #ffffff24}
     .btn:active{transform:perspective(600px) translateY(3px) translateZ(2px) rotateX(-1deg)!important;box-shadow:1px 1px 0 #050609,2px 2px 0 #ffffff24!important}
     .developer-profile:hover{box-shadow:5px 9px 0 #050609,10px 14px 0 #ffffff2e,0 0 22px #ffffff24}
-    .detail-dialog{position:fixed;inset:0;width:min(640px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #ffffff88;background:linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#17181e),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#0d0e13));color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #ffffff29,0 0 28px #ffffff24;transform:perspective(900px) rotateX(.6deg);outline:1px solid #ffffff2e;outline-offset:-5px}
+    .detail-dialog{position:fixed;inset:0;width:min(640px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;overflow:auto;border:2px solid #ffffff88;background:linear-gradient(145deg,var(--profile-bg,#34384f),color-mix(in srgb,var(--profile-bg,#34384f) 62%,#000));color:var(--text);box-shadow:5px 5px 0 #030407,10px 10px 0 #ffffff29,0 0 28px #ffffff24;transform:perspective(900px) rotateX(.6deg);outline:1px solid #ffffff2e;outline-offset:-5px}
     .detail-dialog[open]{animation:detail-window-in .22s steps(5,end) both}
     .detail-dialog::backdrop{background:#030409d9;backdrop-filter:blur(4px)}
     @keyframes detail-window-in{from{opacity:0;transform:translateY(-9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-    .detail-window{position:relative;padding:25px;background:linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#17181e),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#0d0e13));transform-style:preserve-3d}
+    .detail-window{position:relative;padding:25px;background:linear-gradient(145deg,var(--profile-bg,#34384f),color-mix(in srgb,var(--profile-bg,#34384f) 62%,#000));transform-style:preserve-3d}
     .detail-close{position:absolute;top:13px;right:13px;width:34px;height:34px;border:2px solid #55505f;background:#19191f;color:#fff;font:inherit;font-size:21px;cursor:pointer;transform:translateZ(24px);transition:transform .14s}
     .detail-close:hover{transform:translateZ(30px) scale(1.06);border-color:#ffffff}
     .detail-close:active{transform:translateZ(6px) translateY(2px)!important}
@@ -338,7 +338,7 @@
     .developer-label,.developer-label.tag-flat{border-color:transparent!important;background-color:transparent!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
     .profile-name .developer-badge,.profile-name .ordinary-badge{display:inline-block!important;width:max-content;margin-top:0;padding:2px 6px;border:1px solid #fff;background:#111;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:11px;font-weight:800;letter-spacing:.08em;box-shadow:3px 3px 0 #000!important;transform:translateZ(20px)!important}
     .profile-name .ordinary-badge{border-color:#888;color:#ccc!important;-webkit-text-fill-color:#ccc!important;background:#222}
-    .profile-name .developer-badge:before{content:'◆ ';font-size:9px}.profile-name .ordinary-badge:before{content:'일반 / ';color:#777;font-size:9px}
+    .profile-name .developer-badge:before{content:'◆ ';font-size:9px}
     /* 상단 버튼과 로그인 버튼: 상자는 평평하게, 글씨만 입체 */
     #discordLink,#openCredits,#openDeveloper,#openCompatibility,#openDevRoom,#registerLink,#guestLoginButton,#logoutButton,#authSubmit{transform:none!important;box-shadow:none!important;outline-color:transparent;text-shadow:1px 1px 0 #777b88,2px 2px 0 #555966,3px 3px 0 #333641,4px 5px 5px #000!important}
     #registerLink,#authSubmit{text-shadow:1px 1px 0 #c4c6ce,2px 2px 0 #a2a5b0,3px 3px 0 #80838f,4px 5px 5px #0005!important}
