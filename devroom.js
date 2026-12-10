@@ -89,7 +89,7 @@
   /* ───── 미니미 놀이터 ───── */
   function petRoom(withTwin = false) {
     let zeroG = false, dance = 0, hat = 0, mood = 'idle', moodUntil = 0, line = '', lineUntil = 0;
-    let held = null, heldTwin = null, pointer = { x: 0, y: 0 }, twinPointer = { x: 0, y: 0 }, calm = 0, walkX = null, nextIdle = 0, affection = 0;
+    let held = null, heldTwin = null, pointer = { x: 0, y: 0 }, twinPointer = { x: 0, y: 0 }, calm = 0, twinCalm = 0, walkX = null, nextIdle = 0, nextDuoTalk = performance.now() + 3800, affection = 0;
     const keys = Object.create(null);
     const foods = [], bits = [], pts = {}, sticks = [], twinPts = {}, twinSticks = [];
     let ready = false;
@@ -123,11 +123,20 @@
       } else calm++;
 
       if (!held && !zeroG) {
-        const dir = ((keys.arrowright || keys.d) ? 1 : 0) - ((keys.arrowleft || keys.a) ? 1 : 0);
+        // 미니미는 방향키만 사용한다.
+        const dir = (keys.arrowright ? 1 : 0) - (keys.arrowleft ? 1 : 0);
         if (dir) {
           for (const p of Object.values(pts)) { p.x += dir * 2.6; p.px += dir * 2.6; }
           walkX = null; calm = 0;
         }
+      }
+      if (withTwin && !heldTwin && !zeroG) {
+        // 클로드는 WASD만 사용한다. 두 캐릭터의 입력이 서로 섞이지 않는다.
+        const twinDir = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
+        if (twinDir) {
+          for (const p of Object.values(twinPts)) { p.x += twinDir * 2.6; p.px += twinDir * 2.6; }
+          twinCalm = 0;
+        } else twinCalm++;
       }
 
       const hip = pts.hip, grounded = Math.max(pts.lf.y, pts.rf.y) > floor - 22;
@@ -198,6 +207,29 @@
 
       for (const f of foods) { f.vy += .35; f.y = Math.min(floor - 10, f.y + f.vy); }
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.x += b.vx; b.y += b.vy; b.vy += .09; if (--b.life < 0) bits.splice(i, 1); }
+      if (now > nextDuoTalk && withTwin && now > lineUntil && !held && !heldTwin) {
+        nextDuoTalk = now + rand(3800, 7200);
+        talk(pick([
+          '미니미: 클로드, 내 간식 건드렸지?\n클로드: 한 입만 먹었어! 진짜 한 입!',
+          '클로드: 내가 먼저 갈 거야!\n미니미: 방향키는 내 쪽이거든? 줄 서!',
+          '미니미: 우리 오늘은 사이좋게 놀자.\n클로드: 좋아! 근데 춤은 내가 더 잘 춰.',
+          '클로드: A나 D를 누르면 내가 움직여!\n미니미: 나는 방향키야. 헷갈리면 안 돼!',
+          '미니미: 너 자꾸 내 쪽으로 오잖아!\n클로드: 쌍둥이라서 자석처럼 붙는 거야~',
+          '클로드: 잡아서 끌어도 괜찮아.\n미니미: 둘 다 드래그할 수 있으니까 살살 해줘!',
+          '미니미: 방금 내가 더 높이 뛰었지?\n클로드: 착지 소리는 내가 더 멋있었거든!',
+          '클로드: 내 왼쪽으로 와! 거긴 별이 예뻐.\n미니미: 네 왼쪽인지 내 왼쪽인지부터 정해!',
+          '미니미: 너 내 대사를 따라 하지 마!\n클로드: 쌍둥이니까 말투도 닮는 거지.',
+          '클로드: 오늘은 내가 대장이다!\n미니미: 그럼 간식 배급부터 공평하게 해.',
+          '미니미: 아까 나 밀었어?\n클로드: 밀린 게 아니라 멋지게 이동한 거야.',
+          '클로드: 우리 누가 먼저 벽에 닿나 내기할래?\n미니미: 좋아, 대신 반칙하면 바로 고발이야!',
+          '미니미: 드래그로 나를 하늘까지 올려줘!\n클로드: 나는 너무 높으면 멀미하니까 낮게 부탁해.',
+          '클로드: 네가 웃으면 나도 웃겨.\n미니미: 그건 내가 웃긴 게 아니라 네가 넘어져서야.',
+          '미니미: 같이 춤추면 박자가 안 맞아.\n클로드: 그럼 네가 내 박자에 맞춰!',
+          '클로드: 오늘의 규칙은 서로 놀리기 금지야.\n미니미: 방금 네가 먼저 놀렸잖아!',
+          '미니미: 우리 진짜 닮았다는 말 많이 듣지?\n클로드: 응, 근데 나는 조금 더 귀여워.',
+          '클로드: 싸우지 말고 하이파이브!\n미니미: 손 잡아당기지는 말고 살짝만!'
+        ]), 4200);
+      }
       if (now > nextIdle) {
         nextIdle = now + rand(4500, 8000);
         if (!held && calm > 90 && !foods.length) {
@@ -303,7 +335,17 @@
     const releaseGrab = () => { if (!held && !heldTwin) return; held = null; heldTwin = null; view.c.style.cursor = 'grab'; talk(withTwin ? pick(['미니미: 여기 좋다! 잠깐 쉬자.', '클로드: 다음엔 저쪽도 가보자!', '쌍둥이 산책 완료!']) : pick(['미니미: 여기 좋다! 잠깐 쉬자.', '미니미: 저쪽으로 가볼까?', '혼자 산책 완료!']), 2800); };
     view.c.addEventListener('pointerup', releaseGrab); view.c.addEventListener('pointercancel', releaseGrab);
     view.c.style.cursor = 'grab';
-    const key = e => { const k = e.key.toLowerCase(); if (!['arrowleft','arrowright','a','d'].includes(k)) return; e.preventDefault(); keys[k] = e.type === 'keydown'; };
+    const jump = group => { for (const p of Object.values(group)) { p.y -= 9; p.py -= 15; } };
+    const key = e => {
+      const k = e.key.toLowerCase();
+      if (!['arrowleft','arrowright','arrowup','a','d','w'].includes(k)) return;
+      e.preventDefault();
+      if (e.type === 'keydown' && !e.repeat && !keys[k]) {
+        if (k === 'arrowup') jump(pts);
+        if (withTwin && k === 'w') jump(twinPts);
+      }
+      keys[k] = e.type === 'keydown';
+    };
     addEventListener('keydown', key); addEventListener('keyup', key);
     return () => { view.stop(); removeEventListener('keydown', key); removeEventListener('keyup', key); };
   }
@@ -375,12 +417,13 @@
     return () => clearTimeout(timer);
   }
 
-  /* ───── 클로드네 집 (흑백) ───── */
+  /* ───── 클로드네 집 (기존 구조 · 색상 복원) ───── */
   function house() {
     const ORDER = ['yard', 'living', 'kitchen', 'bed'];
     const NAME = { yard: '마당', living: '거실', kitchen: '주방', bed: '내 방' };
     const SLOT = ['아침', '낮', '저녁', '밤'];
-    const WH = '#fff4e4', BK = '#24163f', BED_FX = .8;
+    const WH = '#f7f1ff', BK = '#261548', BED_FX = .8;
+    const HOUSE = { wall:'#6f4f9e', roof:'#9a6bd0', door:'#4b3275', wood:'#9b6680', wood2:'#76508f', leaf:'#496c75', metal:'#79c7d2', sofa:'#80518f', screen:'#403477', sheet:'#f2c9e4', kitchen:'#9c6b84', floor:'#322050', glow:'#ffd38a' };
     const S = {
       room: 'yard', x: 90, face: 1, ph: 0, target: null, pending: null, acts: 0, love: 0, money: 0, batt: 100,
       tv: false, lights: true, lying: false, busy: false, fade: 0, fadeTo: 0, fadeCb: null, W: 450,
@@ -607,42 +650,42 @@
     }
     const doorObj = (fx, to, label, dir) => ({
       fx, w: 56, h: 120, act: () => askDoor(to, dir),
-      draw(g, x) { R(g, x - 20, -100, 40, 100, '#161616', WH, 3); R(g, x - 13, -92, 26, 86, null, '#555', 1); C(g, x + (dir > 0 ? -10 : 10), -48, 3, WH); tag(g, (dir > 0 ? '▶ ' : '◀ ') + label, x, -114); }
+      draw(g, x) { R(g, x - 20, -100, 40, 100, HOUSE.door, WH, 3); R(g, x - 13, -92, 26, 86, null, '#555', 1); C(g, x + (dir > 0 ? -10 : 10), -48, 3, WH); tag(g, (dir > 0 ? '▶ ' : '◀ ') + label, x, -114); }
     });
     const OBJ = {
       yard: [
         { fx: .2, w: 90, h: 130, act: () => say(pick(['나뭇잎이 바스락거린다.', '새가 포르르 날아갔다.', '나무가 시원한 그늘을 만들어 준다.'])),
-          draw(g, x) { R(g, x - 8, -70, 16, 70, '#555', WH, 3); C(g, x, -112, 44, '#161616', WH, 3); g.strokeStyle = '#777'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 20, -112); g.lineTo(x - 6, -100); g.moveTo(x + 14, -125); g.lineTo(x + 24, -112); g.stroke(); } },
+          draw(g, x) { R(g, x - 8, -70, 16, 70, HOUSE.wood, WH, 3); C(g, x, -112, 44, HOUSE.leaf, WH, 3); g.strokeStyle = '#777'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 20, -112); g.lineTo(x - 6, -100); g.moveTo(x + 14, -125); g.lineTo(x + 24, -112); g.stroke(); } },
         { fx: .38, w: 44, h: 80, act: () => say(pick(['우편함에는 광고 전단뿐이다. "치킨 반값!"', '엄마 앞으로 온 고지서가 있다… 못 본 척하자.', '텅 빈 우편함이다. 내 편지는 언제 오지?'])),
           draw(g, x) { R(g, x - 3, -46, 6, 46, '#777', BK, 2); R(g, x - 18, -72, 36, 26, WH, BK, 3); R(g, x - 10, -64, 20, 3, BK); R(g, x + 14, -86, 4, 16, WH, BK, 2); } },
         { fx: .5, w: 70, h: 56, act: () => say(pick(['멍멍! 꼬리를 흔든다.', '강아지가 손을 핥았다.', '강아지가 공을 물어왔다. 던져줄까?', '…강아지가 졸고 있다.'])),
           draw(g, x, now) { const wag = Math.sin(now / 120) * 6; g.strokeStyle = WH; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 26, -28); g.lineTo(x - 38, -42 + wag); g.stroke(); R(g, x - 26, -32, 48, 22, WH, BK, 3); R(g, x - 22, -12, 7, 12, WH, BK, 2); R(g, x + 10, -12, 7, 12, WH, BK, 2); R(g, x + 14, -50, 24, 22, WH, BK, 3); R(g, x + 30, -42, 10, 8, '#bbb', BK, 2); R(g, x + 25, -44, 4, 4, BK); R(g, x + 12, -56, 8, 14, BK, WH, 2); } },
         { fx: .8, w: 56, h: 120, act: () => askDoor('living', -1),
-          draw(g, x) { R(g, x - 20, -100, 40, 100, '#222', WH, 3); R(g, x - 13, -92, 26, 86, null, '#666', 1); C(g, x + 10, -48, 3, WH); tag(g, '▶ 집 안으로', x, -114); } }
+          draw(g, x) { R(g, x - 20, -100, 40, 100, HOUSE.door, WH, 3); R(g, x - 13, -92, 26, 86, null, '#666', 1); C(g, x + 10, -48, 3, WH); tag(g, '▶ 집 안으로', x, -114); } }
       ],
       living: [
         doorObj(.06, 'yard', '마당', -1),
         { fx: .5, w: 52, h: 150, act: () => say('가족사진이다. 엄마, 나, 강아지가 환하게 웃고 있다.'),
-          draw(g, x) { R(g, x - 26, -150, 52, 40, BK, WH, 3); C(g, x - 10, -132, 6, null, WH, 2); C(g, x + 6, -130, 6, null, WH, 2); C(g, x + 17, -126, 4, null, WH, 2); } },
+          draw(g, x) { R(g, x - 26, -150, 52, 40, HOUSE.wood2, WH, 3); C(g, x - 10, -132, 6, null, WH, 2); C(g, x + 6, -130, 6, null, WH, 2); C(g, x + 17, -126, 4, null, WH, 2); } },
         { fx: .25, w: 120, h: 110, act: tvAct,
           draw(g, x) {
-            R(g, x - 48, -30, 96, 30, '#222', WH, 3); R(g, x - 56, -108, 112, 78, BK, WH, 4);
+            R(g, x - 48, -30, 96, 30, HOUSE.wood2, WH, 3); R(g, x - 56, -108, 112, 78, HOUSE.screen, WH, 4);
             if (S.tv) { g.save(); g.beginPath(); g.rect(x - 52, -104, 104, 70); g.clip(); for (let i = 0; i < 14; i++) { g.fillStyle = Math.random() < .5 ? WH : '#777'; g.fillRect(x - 52 + Math.random() * 104, -104 + Math.random() * 70, 10 + Math.random() * 30, 3); } g.restore(); }
             else { g.strokeStyle = '#444'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 40, -96); g.lineTo(x - 18, -104); g.moveTo(x - 44, -86); g.lineTo(x - 30, -92); g.stroke(); }
           } },
         { fx: .57, w: 164, h: 85, act: sofaAct,
-          draw(g, x) { R(g, x - 70, -85, 140, 40, '#1b1b1b', WH, 3); R(g, x - 70, -50, 140, 50, '#222', WH, 3); R(g, x - 86, -62, 18, 62, '#1b1b1b', WH, 3); R(g, x + 68, -62, 18, 62, '#1b1b1b', WH, 3); g.strokeStyle = '#555'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, -50); g.lineTo(x, 0); g.stroke(); } },
+          draw(g, x) { R(g, x - 70, -85, 140, 40, HOUSE.sofa, WH, 3); R(g, x - 70, -50, 140, 50, HOUSE.sofa, WH, 3); R(g, x - 86, -62, 18, 62, HOUSE.sofa, WH, 3); R(g, x + 68, -62, 18, 62, HOUSE.sofa, WH, 3); g.strokeStyle = '#555'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, -50); g.lineTo(x, 0); g.stroke(); } },
         doorObj(.94, 'kitchen', '주방', 1)
       ],
       kitchen: [
         doorObj(.06, 'living', '거실', -1),
         { fx: .2, w: 64, h: 150, act: fridgeAct,
-          draw(g, x) { R(g, x - 32, -150, 64, 150, '#1b1b1b', WH, 3); g.strokeStyle = WH; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 32, -104); g.lineTo(x + 32, -104); g.stroke(); R(g, x + 20, -136, 5, 22, WH); R(g, x + 20, -96, 5, 30, WH); } },
+          draw(g, x) { R(g, x - 32, -150, 64, 150, HOUSE.metal, WH, 3); g.strokeStyle = WH; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 32, -104); g.lineTo(x + 32, -104); g.stroke(); R(g, x + 20, -136, 5, 22, WH); R(g, x + 20, -96, 5, 30, WH); } },
         { fx: .44, w: 150, h: 90, act: tableAct,
           draw(g, x) { R(g, x - 75, -48, 18, 48, '#161616', WH, 2); R(g, x + 57, -48, 18, 48, '#161616', WH, 2); R(g, x - 60, -60, 120, 9, '#222', WH, 3); R(g, x - 50, -51, 6, 51, '#222', WH, 2); R(g, x + 44, -51, 6, 51, '#222', WH, 2); R(g, x - 10, -70, 20, 10, WH, BK, 2); } },
         { fx: .78, w: 90, h: 100, act: stoveAct,
           draw(g, x, now) {
-            R(g, x - 45, -60, 90, 60, '#1b1b1b', WH, 3); R(g, x - 45, -66, 90, 6, '#333', WH, 2); C(g, x - 20, -69, 8, null, WH, 2); C(g, x + 20, -69, 8, null, WH, 2);
+            R(g, x - 45, -60, 90, 60, HOUSE.kitchen, WH, 3); R(g, x - 45, -66, 90, 6, '#333', WH, 2); C(g, x - 20, -69, 8, null, WH, 2); C(g, x + 20, -69, 8, null, WH, 2);
             R(g, x - 32, -88, 24, 18, '#999', BK, 2);
             if (momHere()) for (let i = 0; i < 3; i++) { const p = (now / 700 + i / 3) % 1; g.globalAlpha = 1 - p; C(g, x - 20 + Math.sin(p * 9 + i) * 5, -92 - p * 34, 3 + p * 3, null, WH, 2); } g.globalAlpha = 1;
           } },
@@ -664,12 +707,12 @@
           draw(g, x, now) { R(g, x - 55, -55, 110, 9, '#222', WH, 3); R(g, x - 48, -46, 6, 46, '#222', WH, 2); R(g, x + 42, -46, 6, 46, '#222', WH, 2); R(g, x - 24, -104, 48, 36, BK, WH, 3); R(g, x - 4, -68, 8, 13, '#333', WH, 2); if (Math.floor(now / 500) % 2) T(g, '> _', x - 14, -86, 12, WH, 'left'); } },
         { fx: BED_FX, w: 170, h: 90, act: lieDown, off: -110,
           draw(g, x, now) {
-            R(g, x - 85, -26, 170, 26, '#161616', WH, 3); R(g, x + 80, -86, 10, 86, '#161616', WH, 3); R(g, x - 82, -40, 162, 14, '#d8d8d8', BK, 2);
+            R(g, x - 85, -26, 170, 26, HOUSE.wood2, WH, 3); R(g, x + 80, -86, 10, 86, HOUSE.wood2, WH, 3); R(g, x - 82, -40, 162, 14, '#d8d8d8', BK, 2);
             if (!S.lying) { R(g, x + 40, -54, 36, 14, WH, BK, 2); R(g, x - 82, -54, 110, 14, '#bbb', BK, 2); return; }
             R(g, x + 44, -72, 32, 26, WH, BK, 3); R(g, x + 48, -68, 24, 16, BK);
             g.fillStyle = WH;
             if (S.phoneOn && !S.hidden) { g.fillRect(x + 54, -63, 4, 5); g.fillRect(x + 64, -63, 4, 5); } else { g.fillRect(x + 53, -60, 6, 2); g.fillRect(x + 63, -60, 6, 2); }
-            R(g, x - 84, -62, 132, 30, '#ececec', BK, 3);
+            R(g, x - 84, -62, 132, 30, HOUSE.sheet, BK, 3);
             g.strokeStyle = '#aaa'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 30, -62); g.lineTo(x - 30, -32); g.moveTo(x + 10, -62); g.lineTo(x + 10, -32); g.stroke();
             if (!S.phoneOn) { const f = (now / 600) % 3; T(g, 'z', x + 60, -90 - f * 8, 12 + f * 3, WH); }
           } }
@@ -682,9 +725,9 @@
     }
     function yardBack(g, W) {
       const x0 = W * .6, w = W * .4 - 10, lit = slot() >= 2;
-      R(g, x0, -185, w, 185, '#0e0e0e', WH, 3);
-      g.fillStyle = BK; g.strokeStyle = WH; g.lineWidth = 3; g.beginPath(); g.moveTo(x0 - 14, -185); g.lineTo(x0 + w / 2, -262); g.lineTo(x0 + w + 14, -185); g.closePath(); g.fill(); g.stroke();
-      for (const wx of [x0 + 16, x0 + w - 56]) { R(g, wx, -150, 40, 40, lit ? WH : '#1b1b1b', WH, 3); g.strokeStyle = lit ? BK : WH; g.lineWidth = 2; g.beginPath(); g.moveTo(wx + 20, -150); g.lineTo(wx + 20, -110); g.moveTo(wx, -130); g.lineTo(wx + 40, -130); g.stroke(); }
+      R(g, x0, -185, w, 185, HOUSE.wall, WH, 3);
+      g.fillStyle = HOUSE.roof; g.strokeStyle = WH; g.lineWidth = 3; g.beginPath(); g.moveTo(x0 - 14, -185); g.lineTo(x0 + w / 2, -262); g.lineTo(x0 + w + 14, -185); g.closePath(); g.fill(); g.stroke();
+      for (const wx of [x0 + 16, x0 + w - 56]) { R(g, wx, -150, 40, 40, lit ? HOUSE.glow : '#503a70', WH, 3); g.strokeStyle = lit ? HOUSE.door : WH; g.lineWidth = 2; g.beginPath(); g.moveTo(wx + 20, -150); g.lineTo(wx + 20, -110); g.moveTo(wx, -130); g.lineTo(wx + 40, -130); g.stroke(); }
       g.strokeStyle = '#777'; g.lineWidth = 2; for (let x = 6; x < W * .58; x += 22) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, -26); g.stroke(); }
       g.beginPath(); g.moveTo(0, -18); g.lineTo(W * .58, -18); g.stroke();
     }
@@ -712,14 +755,14 @@
         const sx = [.14, .5, .86, .84][sl] * s.w, sy = [.62, .2, .55, .2][sl] * fy;
         if (sl === 3) { C(g, sx, sy, 22, WH); C(g, sx + 10, sy - 6, 19, '#000'); } else C(g, sx, sy, 24, WH, BK, 3);
       } else {
-        g.fillStyle = room === 'living' ? '#24194a' : room === 'kitchen' ? '#3b2140' : '#172b4a'; g.fillRect(0, 0, s.w, fy);
-        g.strokeStyle = '#523e78'; g.fillStyle = '#30234f'; g.lineWidth = 1;
+        g.fillStyle = room === 'living' ? '#49306f' : room === 'kitchen' ? '#70405f' : '#354b78'; g.fillRect(0, 0, s.w, fy);
+        g.strokeStyle = '#a37ac5'; g.fillStyle = '#523777'; g.lineWidth = 1;
         const u = 28 * k;
         if (room === 'living') for (let x = 0; x < s.w; x += u) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, fy); g.stroke(); }
         else if (room === 'kitchen') { for (let y = fy; y > fy - 130 * k; y -= u) { g.beginPath(); g.moveTo(0, y); g.lineTo(s.w, y); g.stroke(); } for (let x = 0; x < s.w; x += u) { g.beginPath(); g.moveTo(x, fy); g.lineTo(x, fy - 130 * k); g.stroke(); } }
         else for (let y = u / 2; y < fy; y += u) for (let x = u / 2; x < s.w; x += u) g.fillRect(x, y, 2, 2);
       }
-      g.fillStyle = '#171329'; g.fillRect(0, fy, s.w, s.h - fy); g.fillStyle = '#78d9e8'; g.fillRect(0, fy, s.w, 3);
+      g.fillStyle = HOUSE.floor; g.fillRect(0, fy, s.w, s.h - fy); g.fillStyle = '#78d9e8'; g.fillRect(0, fy, s.w, 3);
       g.strokeStyle = '#2a2a2a'; g.lineWidth = 2; for (let x = 0; x < s.w; x += 64 * k) { g.beginPath(); g.moveTo(x + 14 * k, fy + 3); g.lineTo(x, s.h); g.stroke(); }
 
       g.save(); g.translate(0, fy); g.scale(k, k);
@@ -939,8 +982,8 @@
       // 칼등과 날
       g.strokeStyle='#ffffff';g.lineWidth=1.4;g.beginPath();g.moveTo(14,9);g.quadraticCurveTo(43,5,76,-3);g.stroke();g.strokeStyle='#59616c';g.beginPath();g.moveTo(15,13);g.quadraticCurveTo(45,10,68,8);g.stroke();
       // 칼날 전체를 감싸며 위로 솟는 여러 겹의 불꽃
-      g.globalCompositeOperation='lighter';for(let i=0;i<13;i++){const x=15+i*4.8,flame=15+Math.abs(Math.sin(now*13+i*1.7))*14+((i*7)%9);const grad=g.createLinearGradient(x,13,x,13-flame);grad.addColorStop(0,'#fff3a1');grad.addColorStop(.28,'#ffb21f');grad.addColorStop(.72,'#ff4b16');grad.addColorStop(1,'#a71912');g.fillStyle=grad;g.beginPath();g.moveTo(x-5,13);g.quadraticCurveTo(x-7,5-flame*.28,x-1,4-flame);g.quadraticCurveTo(x+1,8-flame*.35,x+4,13);g.closePath();g.fill();}
-      g.strokeStyle='#fff7c7';g.lineWidth=2;for(let i=0;i<8;i++){const x=18+i*7,wig=Math.sin(now*17+i)*4;g.beginPath();g.moveTo(x,12);g.quadraticCurveTo(x+wig,2,x+Math.sin(now*11+i)*5,-8-(i%3)*4);g.stroke();}
+      g.globalCompositeOperation='lighter';for(let i=0;i<13;i++){const x=15+i*4.8,flame=18+Math.abs(Math.sin(now*13+i*1.7))*18+((i*7)%9),lean=Math.sin(now*10+i)*5;const grad=g.createLinearGradient(x,10,x+flame,10);grad.addColorStop(0,'#fff3a1');grad.addColorStop(.28,'#ffb21f');grad.addColorStop(.72,'#ff4b16');grad.addColorStop(1,'#a71912');g.fillStyle=grad;g.beginPath();g.moveTo(x-4,9);g.quadraticCurveTo(x+flame*.35,2+lean,x+flame,5+lean);g.quadraticCurveTo(x+flame*.68,12-lean,x+3,15);g.closePath();g.fill();}
+      g.strokeStyle='#fff7c7';g.lineWidth=2;for(let i=0;i<8;i++){const x=18+i*7,wig=Math.sin(now*17+i)*5;g.beginPath();g.moveTo(x,12);g.quadraticCurveTo(x+12+wig,4+wig,x+28+Math.sin(now*11+i)*7,7-(i%3)*3);g.stroke();}
       g.globalCompositeOperation='source-over';g.restore();
       g.save();g.translate(baseX,baseY-7);g.lineCap='round';g.lineJoin='round';g.strokeStyle='#111217';g.lineWidth=8;g.beginPath();g.moveTo(-5,2);g.lineTo(5,7);g.stroke();g.strokeStyle='#d8dbe0';g.lineWidth=2;g.beginPath();g.moveTo(7,8);g.quadraticCurveTo(30,18,58,11);g.quadraticCurveTo(38,23,9,12);g.closePath();g.fillStyle='#aeb4bd';g.fill();g.stroke();g.strokeStyle='#202127';g.lineWidth=3;g.beginPath();g.arc(5,7,7,0,Math.PI*2);g.stroke();g.strokeStyle='#b9bdc4';g.lineWidth=2;for(let i=0;i<4;i++){g.beginPath();g.moveTo(-5+i*3,0+i*2);g.lineTo(3+i*3,5+i*2);g.stroke();}g.fillStyle='#f4c36b';g.beginPath();g.moveTo(58,11);g.quadraticCurveTo(67,2,64,-8);g.quadraticCurveTo(74,4,67,15);g.quadraticCurveTo(63,21,58,11);g.fill();g.fillStyle='#fff5c8';g.beginPath();g.arc(64,11,2.4,0,Math.PI*2);g.fill();g.save();g.globalCompositeOperation='lighter';g.strokeStyle='#ff9f45';g.lineWidth=2;g.beginPath();g.moveTo(20,14);g.quadraticCurveTo(28,4+Math.sin(now*18)*3,34,14);g.moveTo(34,16);g.quadraticCurveTo(42,5+Math.cos(now*16)*3,48,14);g.stroke();g.strokeStyle='#fff0ae';g.lineWidth=1;g.beginPath();g.moveTo(28,16);g.quadraticCurveTo(34,9+Math.sin(now*22)*2,39,16);g.stroke();g.restore();g.restore();
       // 검격 이펙트는 검의 궤적에만 한정
@@ -959,7 +1002,7 @@
   // 별똥별 방은 이전 버전에서 제거된 미완성 함수였으므로, 현재 독립판에서는
   // 반응속도 방을 연결해 탭 초기화가 중단되지 않도록 한다.
   const dodgeRoom = reaction;
-  const rooms = [['pet', '🤖 미니미랑 놀기', () => petRoom(false)], ['house', '⌂ 클로드네 집', () => petRoom(true)], ['battle', '⚔️ 베이스 전투장', battleRoom], ['dodge', '☄️ 별똥별 피하기', dodgeRoom], ['whack', '🐛 버그 잡기', whack], ['memory', '🃏 짝맞추기', memory], ['react', '⚡ 반응속도', reaction]];
+  const rooms = [['pet', '🤖 미니미랑 놀기', () => petRoom(false)], ['twins', '♊ 쌍둥이 놀이터', () => petRoom(true)], ['house', '⌂ 클로드네 집', house], ['battle', '⚔️ 베이스 전투장', battleRoom], ['dodge', '☄️ 별똥별 피하기', dodgeRoom], ['whack', '🐛 버그 잡기', whack], ['memory', '🃏 짝맞추기', memory], ['react', '⚡ 반응속도', reaction]];
 
   function stopRoom() { if (cleanup) cleanup(); cleanup = null; }
   function show(id) {
