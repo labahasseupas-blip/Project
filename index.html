@@ -1302,6 +1302,7 @@ body.is-scrolling .member,body.is-scrolling .profile-card,body.is-scrolling .cre
 .profile-name b.gradient-text,#previewName.gradient-text,#detailName.gradient-text{background-size:240px 100%!important;background-position:0 50%!important;background-repeat:repeat-x!important;will-change:background-position!important;animation:name-gradient-slide 2.8s linear infinite!important;animation-play-state:running!important}body.is-scrolling .profile-name b.gradient-text,body.is-scrolling #previewName.gradient-text,body.is-scrolling #detailName.gradient-text{animation-play-state:running!important}
 .profile-name b.name-gradient-active,#previewName.name-gradient-active,#detailName.name-gradient-active{color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--name-gradient)!important;background-size:240px 100%!important;background-position:0 50%!important;background-repeat:repeat-x!important;background-clip:text!important;-webkit-background-clip:text!important;animation:name-gradient-slide 2.8s linear infinite!important;animation-play-state:running!important}
 .profile-name b.full-glow .name-part.glow,#previewName.full-glow .name-part.glow,#detailName.full-glow .name-part.glow{color:var(--featured-solid-color,#ff3b4d)!important;-webkit-text-fill-color:var(--featured-solid-color,#ff3b4d)!important;text-shadow:0 0 5px var(--featured-solid-color,#ff3b4d),0 0 14px var(--featured-solid-color,#ff3b4d),0 0 25px var(--featured-solid-color,#ff3b4d),0 2px 0 #050609!important}
+.tag-edit-settings{display:none!important}.name-style-select select{min-height:46px!important;padding:0 14px!important;font-size:14px!important}.gradient-colors label input[type=color]{width:42px!important;height:38px!important}
 /* 사용자가 지정한 Custom Cursor 페이지를 커서 소스로 연결 */
 html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiilleaf-cat-laughing-pointer.png") 2 2,auto!important}
 </style>
@@ -1383,7 +1384,7 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
           <input id="accountName" name="accountName" type="hidden">
           <div class="field"><label for="accountUrl">계정 링크</label><input id="accountUrl" name="accountUrl" type="text" inputmode="url" maxlength="300" placeholder="https://... (선택 사항)"></div>
           <div class="gradient-settings">
-            <label class="gradient-option"><input id="gradientText" name="gradientText" type="checkbox" checked> 이름 색상 적용 (전체 발광은 색상 1개 · 그라데이션은 색상 1~7)</label>
+            <input id="gradientText" name="gradientText" type="checkbox" checked hidden>
             <label class="name-style-select">이름 스타일
               <select id="nameStyleMode" aria-label="이름 스타일">
                 <option value="solid">단색</option>
@@ -1401,7 +1402,6 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
               <label>색상 6 <input id="gradientColor6" type="color" value="#fff38a" aria-label="그라데이션 여섯 번째 색상"></label>
               <label>색상 7 <input id="gradientColor7" type="color" value="#ff6ea8" aria-label="그라데이션 일곱 번째 색상"></label>
             </div>
-          </div>
           </div>
           <div class="gradient-settings tag-edit-settings"><label class="gradient-option"><input id="profileTagEnabled" type="checkbox" checked> 카드 태그 표시</label><div class="tag-manager-grid"><label>카드 태그 문구<input id="profileTagText" type="text" maxlength="30" placeholder="예: 개발자 자기소개"></label></div><div class="tag-manager-grid"><label>태그 색상 1<input id="tagColor1" type="color" value="#ffe45c"></label><label>태그 색상 2<input id="tagColor2" type="color" value="#78eaff"></label><label>태그 색상 3<input id="tagColor3" type="color" value="#ff7ab8"></label></div><label class="gradient-option"><input id="profileTagBox" type="checkbox" checked> 태그 네모 박스 표시</label><label class="gradient-option"><input id="profileTagGradient" type="checkbox" checked> 태그 그라데이션 표시</label><p class="tag-manager-note">태그를 미리보기에서 드래그해 위치를 바꿀 수 있습니다. 카드 밖으로는 이동할 수 없습니다.</p></div>
           <div class="field">
