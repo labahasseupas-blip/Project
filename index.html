@@ -679,8 +679,8 @@
 /* 모바일 크레딧 조작: 닫기 버튼 옆에 누르고 있는 동안만 빨리감기 */
 #creditsDialog .credits-fast{position:absolute;top:16px;right:72px;z-index:6;display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:44px;padding:0 10px;border:1px solid #ffffff;background:#000a;color:#fff;border-radius:999px;font:inherit;font-size:15px;cursor:pointer;box-shadow:0 0 12px #ffffff55;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s,background .12s,box-shadow .12s}
 #creditsDialog .credits-fast:hover{background:#fff;color:#000;box-shadow:0 0 22px #fff}
-#creditsDialog .credits-fast:active{transform:scale(.92);background:#fff;color:#000;box-shadow:0 0 28px #fff}
-@media(min-width:700px){#creditsDialog .credits-fast{opacity:.72}}
+#creditsDialog .credits-fast:active,.credits-fast.is-fast{transform:scale(.92);background:#fff;color:#000;box-shadow:0 0 28px #fff}
+@media(min-width:700px){#creditsDialog .credits-fast{display:none!important}}
 @media(max-width:420px){#creditsDialog .credits-fast{right:64px;min-width:40px;padding:0 8px}}
 </style>
 
@@ -1281,7 +1281,7 @@
 </style>
 <style id="partial-name-modes-style">.profile-name b .name-part.glow,#previewName .name-part.glow,#detailName .name-part.glow{color:#ff3b4d!important;-webkit-text-fill-color:#ff3b4d!important;text-shadow:0 0 5px #ff3b4d,0 0 14px #ff1e36,0 0 25px #ff1e36,0 2px 0 #050609!important;animation:name-color-glow 1.8s ease-in-out infinite alternate}.profile-name b .name-part[data-mode="1"],#previewName .name-part[data-mode="1"],#detailName .name-part[data-mode="1"],.profile-name b .name-part[data-mode="4"],#previewName .name-part[data-mode="4"],#detailName .name-part[data-mode="4"]{color:var(--featured-solid-color,#ffe45c)!important;-webkit-text-fill-color:var(--featured-solid-color,#ffe45c)!important;background-image:none!important}.profile-name b .name-part[data-mode="2"],#previewName .name-part[data-mode="2"],#detailName .name-part[data-mode="2"],.profile-name b .name-part[data-mode="5"],#previewName .name-part[data-mode="5"],#detailName .name-part[data-mode="5"]{color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--featured-name-gradient)!important;background-size:100% 100%!important;background-position:center!important;background-clip:text;-webkit-background-clip:text}.profile-name b .name-part[data-mode="5"],#previewName .name-part[data-mode="5"],#detailName .name-part[data-mode="5"]{text-shadow:0 0 5px #ff3b4d,0 0 14px #ff1e36,0 0 25px #ff1e36,0 2px 0 #050609!important}</style>
 <style id="partial-quick-actions-style">.partial-quick-actions{display:flex;gap:8px;margin-top:9px}.partial-quick-actions button{flex:1;min-height:38px;border:1px solid #565a68;border-radius:8px;background:#252832;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.partial-quick-actions button:first-child{background:#7b2434;border-color:#ff5368;box-shadow:0 0 12px #ff304455}.partial-quick-actions button:hover{filter:brightness(1.2);transform:translateY(-1px)}</style>
-<style id="simple-name-style-ui">.name-style-select{display:flex;align-items:center;gap:9px;margin-top:11px;color:#d7d7df;font-size:12px}.name-style-select select{min-height:32px;padding:0 9px;border:1px solid #464853;border-radius:6px;background:#17181d;color:#fff;font:inherit;cursor:pointer}.name-style-help{margin:6px 0 0;color:#9698a3;font-size:11px;line-height:1.5}.gradient-colors label:nth-child(6),.gradient-colors label:nth-child(7){display:none!important}</style>
+<style id="simple-name-style-ui">.name-style-select{display:flex;align-items:center;gap:9px;margin-top:11px;color:#d7d7df;font-size:12px}.name-style-select select{min-height:32px;padding:0 9px;border:1px solid #464853;border-radius:6px;background:#17181d;color:#fff;font:inherit;cursor:pointer}.name-style-help{margin:6px 0 0;color:#9698a3;font-size:11px;line-height:1.5}</style>
 <style id="moving-name-gradient">
 /* 선택한 그라데이션이 실제로 좌우로 흐르도록 적용 */
 .profile-name b.gradient-text,#previewName.gradient-text,#detailName.gradient-text{background-size:300% 100%!important;background-position:0% 50%!important;background-repeat:repeat!important;animation:name-gradient-slide 3.4s linear infinite!important}
@@ -1301,6 +1301,7 @@ body.is-scrolling .member,body.is-scrolling .profile-card,body.is-scrolling .cre
 /* 최종 그라데이션 모드: 다른 기존 규칙보다 우선해 계속 흐르게 함 */
 .profile-name b.gradient-text,#previewName.gradient-text,#detailName.gradient-text{background-size:240px 100%!important;background-position:0 50%!important;background-repeat:repeat-x!important;will-change:background-position!important;animation:name-gradient-slide 2.8s linear infinite!important;animation-play-state:running!important}body.is-scrolling .profile-name b.gradient-text,body.is-scrolling #previewName.gradient-text,body.is-scrolling #detailName.gradient-text{animation-play-state:running!important}
 .profile-name b.name-gradient-active,#previewName.name-gradient-active,#detailName.name-gradient-active{color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--name-gradient)!important;background-size:240px 100%!important;background-position:0 50%!important;background-repeat:repeat-x!important;background-clip:text!important;-webkit-background-clip:text!important;animation:name-gradient-slide 2.8s linear infinite!important;animation-play-state:running!important}
+.profile-name b.full-glow .name-part.glow,#previewName.full-glow .name-part.glow,#detailName.full-glow .name-part.glow{color:var(--featured-solid-color,#ff3b4d)!important;-webkit-text-fill-color:var(--featured-solid-color,#ff3b4d)!important;text-shadow:0 0 5px var(--featured-solid-color,#ff3b4d),0 0 14px var(--featured-solid-color,#ff3b4d),0 0 25px var(--featured-solid-color,#ff3b4d),0 2px 0 #050609!important}
 /* 사용자가 지정한 Custom Cursor 페이지를 커서 소스로 연결 */
 html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiilleaf-cat-laughing-pointer.png") 2 2,auto!important}
 </style>
@@ -1380,18 +1381,17 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
           <div class="field"><label for="about">자기소개</label><textarea id="about" name="about" maxlength="110" placeholder="자기소개를 입력하세요 (최대 110자)" required></textarea></div>
           <div class="field"><label for="interest">관심사</label><input id="interest" name="interest" type="text" maxlength="24" placeholder="좋아하는 것을 입력하세요 (최대 24자)"></div>
           <input id="accountName" name="accountName" type="hidden">
-          <div class="field"><label for="accountUrl">계정 링크</label><input id="accountUrl" name="accountUrl" type="text" inputmode="url" maxlength="300" placeholder="22222.com (https:// 없이 입력 가능)"></div>
+          <div class="field"><label for="accountUrl">계정 링크</label><input id="accountUrl" name="accountUrl" type="text" inputmode="url" maxlength="300" placeholder="https://... (선택 사항)"></div>
           <div class="gradient-settings">
-            <label class="gradient-option"><input id="gradientText" name="gradientText" type="checkbox" checked> 그라데이션 적용 (해제하면 색상 1 단색 적용 · 개발자 부분 효과 지원)</label>
+            <label class="gradient-option"><input id="gradientText" name="gradientText" type="checkbox" checked> 이름 색상 적용 (전체 발광은 색상 1개 · 그라데이션은 색상 1~7)</label>
             <label class="name-style-select">이름 스타일
               <select id="nameStyleMode" aria-label="이름 스타일">
                 <option value="solid">단색</option>
-                <option value="gradient">그라데이션 (5색)</option>
-                <option value="partial-glow" data-developer-only="true">부분 발광</option>
-                <option value="glow" data-developer-only="true">발광</option>
+                <option value="gradient">그라데이션 (7색)</option>
+                <option value="glow">전체 발광</option>
               </select>
             </label>
-            <p class="name-style-help">일반 사용자: 단색 또는 5색 그라데이션 · 개발자: 부분 발광 또는 발광도 선택 가능</p>
+            <p class="name-style-help">단색은 색상 1개, 전체 발광은 색상 1개, 그라데이션은 색상 1~7을 사용합니다.</p>
             <div class="gradient-colors" aria-label="이름 그라데이션 색상 선택">
               <label>단색/색상 1 <input id="gradientColor1" type="color" value="#ff7aab" aria-label="그라데이션 첫 번째 색상"></label>
               <label>색상 2 <input id="gradientColor2" type="color" value="#ffcf70" aria-label="그라데이션 두 번째 색상"></label>
@@ -1401,11 +1401,7 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
               <label>색상 6 <input id="gradientColor6" type="color" value="#fff38a" aria-label="그라데이션 여섯 번째 색상"></label>
               <label>색상 7 <input id="gradientColor7" type="color" value="#ff6ea8" aria-label="그라데이션 일곱 번째 색상"></label>
             </div>
-            <div class="partial-name-settings">
-              <div class="partial-name-title">글자별 효과 선택</div>
-              <p class="partial-name-help">부분 발광을 선택한 뒤 미리보기 이름 또는 아래 글자를 눌러 주세요.</p>
-              <div id="partialNamePicker" class="partial-name-picker" aria-label="글자별 이름 효과 선택"></div><div class="partial-quick-actions"><button type="button" id="partialGlowAll">전부 발광</button><button type="button" id="partialGlowNone">전부 끄기</button></div>
-            </div>
+          </div>
           </div>
           <div class="gradient-settings tag-edit-settings"><label class="gradient-option"><input id="profileTagEnabled" type="checkbox" checked> 카드 태그 표시</label><div class="tag-manager-grid"><label>카드 태그 문구<input id="profileTagText" type="text" maxlength="30" placeholder="예: 개발자 자기소개"></label></div><div class="tag-manager-grid"><label>태그 색상 1<input id="tagColor1" type="color" value="#ffe45c"></label><label>태그 색상 2<input id="tagColor2" type="color" value="#78eaff"></label><label>태그 색상 3<input id="tagColor3" type="color" value="#ff7ab8"></label></div><label class="gradient-option"><input id="profileTagBox" type="checkbox" checked> 태그 네모 박스 표시</label><label class="gradient-option"><input id="profileTagGradient" type="checkbox" checked> 태그 그라데이션 표시</label><p class="tag-manager-note">태그를 미리보기에서 드래그해 위치를 바꿀 수 있습니다. 카드 밖으로는 이동할 수 없습니다.</p></div>
           <div class="field">
@@ -1472,6 +1468,7 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
   <dialog class="credits-dialog" id="creditsDialog" aria-label="크레딧">
     <div class="cr-fx" id="crFx"><i class="cr-beams"></i><i class="cr-aurora a1"></i><i class="cr-aurora a2"></i><i class="cr-aurora a3"></i></div><div class="cr-vignette"></div><div class="cr-grain"></div><div class="cr-scan"></div>
     <button class="credits-skip" id="closeCredits" type="button" aria-label="닫기">✕</button>
+    <button class="credits-fast" id="creditsFast" type="button" aria-label="크레딧 빨리감기" aria-pressed="false">⏩</button>
     <div class="credits-scroll" id="creditsScroll"><div class="credits-inner">
       <p class="term">$ cat credits.txt<span class="caret"></span></p>
       <h2 data-t="자기소개">자기소개</h2>
@@ -1556,11 +1553,12 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
       const toast=document.querySelector('#toast');
       const developerDialog=document.querySelector('#developerDialog');
       const detailDialog=document.querySelector('#detailDialog');
-      const creditsDialog=document.querySelector('#creditsDialog'),creditsScroll=document.querySelector('#creditsScroll');
+      const creditsDialog=document.querySelector('#creditsDialog'),creditsScroll=document.querySelector('#creditsScroll'),creditsFast=document.querySelector('#creditsFast');
       let creditsFrame=0;
       function stopCredits(){cancelAnimationFrame(creditsFrame);creditsFrame=0}
-      function runCredits(){stopCredits();creditsScroll.scrollTop=0;let pos=0,last=performance.now();const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;pos+=(spaceHeld?900:46)*dt;creditsScroll.scrollTop=pos;if(creditsScroll.scrollTop<pos-2&&pos>0&&creditsScroll.scrollTop+creditsScroll.clientHeight>=creditsScroll.scrollHeight-2)return;creditsFrame=requestAnimationFrame(tick)};creditsFrame=requestAnimationFrame(tick)}
+      function runCredits(){stopCredits();spaceHeld=false;creditsFast?.classList.remove('is-fast');creditsFast?.setAttribute('aria-pressed','false');creditsScroll.scrollTop=0;let pos=0,last=performance.now();const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;pos+=(spaceHeld?900:46)*dt;creditsScroll.scrollTop=pos;if(creditsScroll.scrollTop<pos-2&&pos>0&&creditsScroll.scrollTop+creditsScroll.clientHeight>=creditsScroll.scrollHeight-2)return;creditsFrame=requestAnimationFrame(tick)};creditsFrame=requestAnimationFrame(tick)}
       let spaceHeld=false;
+      creditsFast?.addEventListener('click',()=>{if(!creditsDialog.open)return;spaceHeld=!spaceHeld;creditsFast.classList.toggle('is-fast',spaceHeld);creditsFast.setAttribute('aria-pressed',String(spaceHeld));creditsFast.setAttribute('aria-label',spaceHeld?'빨리감기 끄기':'크레딧 빨리감기')});
       document.addEventListener('keydown',e=>{if(!creditsDialog.open)return;if(e.code==='Space'){e.preventDefault();spaceHeld=true}});
       document.addEventListener('keyup',e=>{if(e.code==='Space')spaceHeld=false});
       // 스크롤 중에는 무거운 3D 변환과 애니메이션을 잠시 멈춰 버벅임을 줄입니다.
@@ -1573,7 +1571,7 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
       document.addEventListener('keydown',event=>{const key=String(event.key||'').toLowerCase();if(event.key==='F12'||(event.ctrlKey&&event.shiftKey&&['i','j','c'].includes(key))||(event.ctrlKey&&key==='u')){event.preventDefault();event.stopPropagation()}} ,true);
       document.querySelector('#openCredits').addEventListener('click',()=>{creditsDialog.showModal();runCredits()});
       document.querySelector('#closeCredits').addEventListener('click',()=>creditsDialog.close());
-      creditsDialog.addEventListener('close',stopCredits);
+      creditsDialog.addEventListener('close',()=>{stopCredits();spaceHeld=false;creditsFast?.classList.remove('is-fast');creditsFast?.setAttribute('aria-pressed','false')});
       (()=>{creditsScroll.querySelectorAll('img.shot').forEach(img=>{const f=document.createElement('div');f.className='photo-frame';f.innerHTML='<i class="pf-c c1"></i><i class="pf-c c2"></i><i class="pf-c c3"></i><i class="pf-c c4"></i><div class="pf-img"></div><span class="pf-tag">자기소개.64bit.kr</span>';img.replaceWith(f);f.querySelector('.pf-img').append(img)});const sel='.credits-inner h2,.credits-inner .ver,.credits-inner .role,.credits-inner .name,.credits-inner h3,.credits-inner .ch,.credits-inner .line,.credits-inner .photo-frame,.credits-inner .term,.credits-inner .aside,.credits-inner .todo,.credits-inner .end,.credits-inner .end-link,.credits-inner .tease';const els=[...creditsScroll.querySelectorAll(sel)];els.forEach(el=>el.classList.add('rv'));if(!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:creditsScroll,threshold:.15});els.forEach(el=>io.observe(el))})();
       (()=>{
         const fx=document.querySelector('#crFx');
@@ -1761,7 +1759,7 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
         account_url:document.querySelector('#accountUrl').value.trim(),
         avatar_style:{sunglasses:document.querySelector('#avatarSunglasses').checked,hat:document.querySelector('#avatarHat').checked,background:document.querySelector('#avatarBackground').value},
         gradient_text:['gradient'].includes(document.querySelector('#nameStyleMode')?.value||'')||document.querySelector('#gradientText').checked,
-        gradient_colors:(()=>{const colors=['#gradientColor1','#gradientColor2','#gradientColor3','#gradientColor4','#gradientColor5'].map(selector=>document.querySelector(selector).value).join(',');const parts=selectedNameModes();const style=document.querySelector('#nameStyleMode')?.value||'';return `${colors}${parts?`|parts=${parts}`:''}${style?`|style=${style}`:''}`})(),
+        gradient_colors:(()=>{const colors=['#gradientColor1','#gradientColor2','#gradientColor3','#gradientColor4','#gradientColor5','#gradientColor6','#gradientColor7'].map(selector=>document.querySelector(selector).value).join(',');const style=document.querySelector('#nameStyleMode')?.value||'';return `${colors}${style?`|style=${style}`:''}`})(),
         custom_tag_enabled:document.querySelector('#profileTagEnabled').checked,
         custom_tag:document.querySelector('#profileTagText').value.trim(),
         display_name:'',
@@ -1770,6 +1768,7 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
         custom_tag_colors:['#tagColor1','#tagColor2','#tagColor3'].map(selector=>document.querySelector(selector).value).join(','),
         custom_tag_x:draftTagX,custom_tag_y:draftTagY
       });
+      function syncNameColorControls(){const mode=document.querySelector('#nameStyleMode')?.value||'gradient';document.querySelectorAll('.gradient-colors label').forEach((label,index)=>{const visible=mode==='gradient'||index===0;label.hidden=!visible;label.style.display=visible?'flex':'none'});}
       function cleanInterest(value){return value.trim().replace(/[을를]\s*$/,'')}
       function safeAccountUrl(value){const raw=String(value||'').trim();if(!raw)return '';const candidate=/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:`https://${raw}`;try{const parsed=new URL(candidate);return parsed.protocol==='https:'?parsed.href:''}catch{return ''}}
       const NICK_GRAD={'베이스':'linear-gradient(90deg,#ffffff,#161616,#ffffff,#161616,#ffffff)','김또깡대디':'linear-gradient(90deg,#2f6bff,#ff2d3d,#2f6bff,#ff2d3d,#2f6bff)'};
@@ -1806,12 +1805,12 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
       function showDuplicate(){showAlert('이미 사용 중인 이름입니다.')}
       function hideDuplicate(){duplicateAlert.classList.remove('show');clearTimeout(duplicateTimer)}
       async function nameIsTaken(value,ignoreId=''){const name=value.trim();if(!name)return false;const normalized=name.toLocaleLowerCase('ko');if(profiles.some(p=>String(p.id)!==String(ignoreId)&&p.nickname.toLocaleLowerCase('ko')===normalized))return true;if(connected){let query=client.from('profiles').select('id').ilike('nickname',name.replace(/[\\%_]/g,'\\$&')).limit(1);if(ignoreId)query=query.neq('id',ignoreId);const {data,error}=await query;if(error)throw error;return Boolean(data?.length)}return false}
-      function beginEdit(profile){editingProfile=profile;document.querySelector('#nickname').value=profile.nickname||'';document.querySelector('#about').value=profile.about||'';document.querySelector('#interest').value=profile.interest||'';document.querySelector('#accountName').value=profile.account_name||'';document.querySelector('#accountUrl').value=profile.account_url||'';document.querySelector('#gradientText').checked=profile.gradient_text!==false;const nameConfig=parseNameEffectConfig(profile.gradient_colors);const colors=nameConfig.colors.split(',');['#gradientColor1','#gradientColor2','#gradientColor3','#gradientColor4','#gradientColor5'].forEach((selector,index)=>{if(colors[index])document.querySelector(selector).value=colors[index]});const styleSelect=document.querySelector('#nameStyleMode');if(styleSelect)styleSelect.value=nameConfig.style||((profile.gradient_text===false)?'solid':'gradient');renderNamePartPicker(nameConfig.parts);const rule=tagRuleFor(profile)||{};document.querySelector('#profileTagEnabled').checked=rule.enabled!==false;document.querySelector('#profileTagText').value=rule.tag||'';document.querySelector('#profileTagBox').checked=rule.box!==false;document.querySelector('#profileTagGradient').checked=rule.gradient!==false;const tagColors=String(rule.colors||'#ffe45c,#78eaff,#ff7ab8').split(',');['#tagColor1','#tagColor2','#tagColor3'].forEach((selector,index)=>{if(tagColors[index])document.querySelector(selector).value=tagColors[index]});draftTagX=Number(rule.x)||0;draftTagY=Number(rule.y)||0;document.querySelector('#baseSquareEnabled').checked=localStorage.getItem(BASE_SHAPE_KEY)!=='text';const avatar=normalizeAvatarStyle(profile.avatar_style);document.querySelector('#avatarSunglasses').checked=avatar.sunglasses;document.querySelector('#avatarHat').checked=avatar.hat;document.querySelector('#avatarBackground').value=avatar.background;document.querySelector('#formTitle').textContent='자기소개 수정';document.querySelector('#writeHeading').textContent='자기소개 수정';submitButton.innerHTML='수정 내용 저장 <span aria-hidden="true">↗</span>';location.hash='#write';updatePreview()}
+      function beginEdit(profile){editingProfile=profile;document.querySelector('#nickname').value=profile.nickname||'';document.querySelector('#about').value=profile.about||'';document.querySelector('#interest').value=profile.interest||'';document.querySelector('#accountName').value=profile.account_name||'';document.querySelector('#accountUrl').value=profile.account_url||'';document.querySelector('#gradientText').checked=profile.gradient_text!==false;const nameConfig=parseNameEffectConfig(profile.gradient_colors);const colors=nameConfig.colors.split(',');['#gradientColor1','#gradientColor2','#gradientColor3','#gradientColor4','#gradientColor5','#gradientColor6','#gradientColor7'].forEach((selector,index)=>{if(colors[index])document.querySelector(selector).value=colors[index]});const styleSelect=document.querySelector('#nameStyleMode');if(styleSelect)styleSelect.value=nameConfig.style||((profile.gradient_text===false)?'solid':'gradient');const rule=tagRuleFor(profile)||{};document.querySelector('#profileTagEnabled').checked=rule.enabled!==false;document.querySelector('#profileTagText').value=rule.tag||'';document.querySelector('#profileTagBox').checked=rule.box!==false;document.querySelector('#profileTagGradient').checked=rule.gradient!==false;const tagColors=String(rule.colors||'#ffe45c,#78eaff,#ff7ab8').split(',');['#tagColor1','#tagColor2','#tagColor3'].forEach((selector,index)=>{if(tagColors[index])document.querySelector(selector).value=tagColors[index]});draftTagX=Number(rule.x)||0;draftTagY=Number(rule.y)||0;document.querySelector('#baseSquareEnabled').checked=localStorage.getItem(BASE_SHAPE_KEY)!=='text';const avatar=normalizeAvatarStyle(profile.avatar_style);document.querySelector('#avatarSunglasses').checked=avatar.sunglasses;document.querySelector('#avatarHat').checked=avatar.hat;document.querySelector('#avatarBackground').value=avatar.background;document.querySelector('#formTitle').textContent='자기소개 수정';document.querySelector('#writeHeading').textContent='자기소개 수정';submitButton.innerHTML='수정 내용 저장 <span aria-hidden="true">↗</span>';location.hash='#write';updatePreview()}
       function checkNameAfterTyping(){clearTimeout(nameCheckTimer);const version=++nameCheckVersion;const value=nicknameInput.value.trim();if(!value||isAdmin()){hideDuplicate();return}nameCheckTimer=setTimeout(async()=>{try{const taken=await nameIsTaken(value,editingProfile?.id||'');if(version!==nameCheckVersion)return;if(taken)showDuplicate();else hideDuplicate()}catch(error){console.error(error)}},240)}
       function normalizeAvatarStyle(style){let value=style;if(typeof value==='string'){try{value=JSON.parse(value)}catch{value={}}}value=value&&typeof value==='object'?value:{};return {sunglasses:Boolean(value.sunglasses),hat:Boolean(value.hat),background:/^#[\da-f]{6}$/i.test(value.background||'')?value.background:'#34384f'}}
       function setAvatar(el,style){const avatarStyle=normalizeAvatarStyle(style);const face=document.createElement('div');face.className='avatar-placeholder';face.setAttribute('aria-hidden','true');const head=document.createElement('span');head.className='avatar-face';const body=document.createElement('span');body.className='avatar-body';face.append(head,body);if(avatarStyle.sunglasses){const glasses=document.createElement('span');glasses.className='avatar-glasses';glasses.innerHTML='<i></i><i></i>';face.append(glasses)}if(avatarStyle.hat){const hat=document.createElement('span');hat.className='avatar-hat';face.append(hat)}el.replaceChildren(face)}
       function updatePreview(){
-        syncNameStyleOptions();const picker=document.querySelector('#partialNamePicker');if(picker)renderNamePartPicker([]);
+        syncNameStyleOptions();syncNameColorControls();
         const p=profileData();
         document.querySelector('#previewName').textContent=p.display_name||p.nickname||'닉네임';
         document.querySelector('#previewAbout').textContent=p.about||'작성하신 자기소개가 이곳에 표시됩니다.';
@@ -1827,7 +1826,7 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
       const previewName=document.querySelector('#previewName');
       previewName.title='글자를 클릭하면 그 글자 효과가 바뀝니다';
       previewName.style.cursor='pointer';
-      document.querySelector('#nameStyleMode')?.addEventListener('change',()=>{const mode=document.querySelector('#nameStyleMode').value;document.querySelector('#gradientText').checked=mode==='gradient';updatePreview()});
+      document.querySelector('#nameStyleMode')?.addEventListener('change',()=>{const mode=document.querySelector('#nameStyleMode').value;document.querySelector('#gradientText').checked=mode==='gradient';syncNameColorControls();updatePreview()});
       function setAllPartialModes(mode){document.querySelectorAll('#partialNamePicker .partial-name-char').forEach(button=>{button.dataset.mode=String(mode);const label=button.querySelector('.partial-mode-label');if(label)label.textContent=mode===3?'발광 중':'발광 안 함'});document.querySelector('#nameStyleMode').value='partial-glow';document.querySelector('#gradientText').checked=false;updatePreview()}
       document.querySelector('#partialGlowAll')?.addEventListener('click',()=>setAllPartialModes(3));document.querySelector('#partialGlowNone')?.addEventListener('click',()=>setAllPartialModes(0));
       previewName.addEventListener('click',event=>{
@@ -1842,13 +1841,13 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
       previewLabel.addEventListener('pointermove',event=>{if(!tagDrag)return;const nx=tagDrag.startX+event.clientX-tagDrag.x,ny=tagDrag.startY+event.clientY-tagDrag.y;const left=tagDrag.label.left+(nx-tagDrag.startX),top=tagDrag.label.top+(ny-tagDrag.startY),card=tagDrag.card;if(left<card.left||top<card.top||left+tagDrag.label.width>card.right||top+tagDrag.label.height>card.bottom){showToast('태그는 네모칸 밖으로 나갈 수 없습니다.');return}draftTagX=nx;draftTagY=ny;updatePreview()});
       const stopTagDrag=()=>{if(tagDrag){tagDrag=null;previewLabel.classList.remove('dragging')}};previewLabel.addEventListener('pointerup',stopTagDrag);previewLabel.addEventListener('pointercancel',stopTagDrag);
       function applyFeaturedNameEffects(el,p){
-        el.classList.remove('featured-base','featured-daddy','developer-featured','featured-gradient-off');
+        el.classList.remove('featured-base','featured-daddy','developer-featured','featured-gradient-off','name-gradient-active','gradient-text','solid-name-color','full-glow');
         const nickname=String(p.nickname||'').trim();const developer=isDeveloperProfile(p);const text=displayProfileName(p);const config=parseNameEffectConfig(p.gradient_colors);
-        const style=config.style||(p.gradient_text===false?'solid':'gradient');
+        const style=(config.style==='partial-glow'?'glow':(config.style||(p.gradient_text===false?'solid':'gradient')));
         const colors=config.colors.split(',').filter(c=>/^#[0-9a-f]{6}$/i.test(c));
         const solid=colors[0]||'#ff7aab';const gradient=colors.length?`linear-gradient(90deg,${colors.join(',')})`:`linear-gradient(90deg,${solid},${solid})`;
         if(style==='solid'||style==='gradient'){el.textContent=text;applyNameGradient(el,style==='gradient',config.colors);return}
-        el.style.setProperty('--featured-name-gradient',gradient);el.style.setProperty('--featured-solid-color',solid);if(developer||['partial-glow','glow'].includes(style))el.classList.add('developer-featured');
+        el.style.setProperty('--featured-name-gradient',gradient);el.style.setProperty('--featured-solid-color',solid);if(style==='glow')el.classList.add('developer-featured','full-glow');else if(developer)el.classList.add('developer-featured');
         const modes=config.parts.length===([...text].length)?config.parts:null;
         const fallback=style==='glow'?[...text].map(()=>3):style==='partial-glow'?[...text].map((_,i)=>modes?Number(modes[i]||0):0):(developer?[...text].map((_,i)=>i%2?5:0):(nickname==='베이스'||nickname==='김또깡대디')?[...text].map((_,i)=>(nickname==='베이스'&&i>=1)||(nickname==='김또깡대디'&&i>=2)?5:0):[...text].map(()=>0));
         el.replaceChildren();[...text].forEach((ch,index)=>{const mode=style==='partial-glow'?(modes?Number(modes[index]||0):0):fallback[index];const part=document.createElement('span');part.className='name-part'+((mode===1||mode===2||mode===4||mode===5)?' accent':'')+((mode===3||mode===4||mode===5)?' glow':'');part.dataset.mode=String(mode);part.textContent=ch;el.append(part)});
