@@ -1330,6 +1330,8 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
 @keyframes notification-line-in{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}.notifications-dialog,.chats-dialog{width:min(460px,calc(100% - 24px));max-height:min(78vh,620px)}
 .notifications-dialog .simple-dialog-head{border-bottom:0}
 .notifications-dialog .notification-item,.notifications-dialog .notification-item *,.announcement-manager,.announcement-manager *{transform:none!important;transform-style:flat!important;box-shadow:none!important}
+.notifications-dialog .notification-item{border:0!important;outline:0!important;border-top:0!important;border-bottom:0!important;background:transparent!important}
+.notifications-dialog .notification-item::before,.notifications-dialog .notification-item::after{content:none!important;display:none!important;background:none!important;animation:none!important}
 .notifications-dialog .notification-list{max-height:min(58vh,430px);overflow-y:auto;overflow-x:hidden;padding:8px 14px}
 .notifications-dialog .notification-item{padding:9px 5px;font-size:12px;overflow-wrap:anywhere;word-break:break-word}
 .notifications-dialog .notification-item strong{font-size:13px;line-height:1.35}
@@ -1342,6 +1344,101 @@ html,body,*{cursor:url("https://cdn.custom-cursor.com/db/29271/32/memes-basiille
 .announcement-manager p{color:#aeb1bd;font-size:12px;line-height:1.5}
 .announcement-manager label{display:grid;gap:6px;color:#d9dbe3;font-size:12px}
 .announcement-manager input,.announcement-manager textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ffffff33;border-radius:8px;background:#111216;color:#fff;font:inherit;resize:vertical}
+</style>
+<style id="notification-no-lines-final">
+#notificationsDialog .notification-item,
+#notificationsDialog .notification-item.unread,
+#notificationsDialog .notification-item:hover,
+#notificationsDialog .notification-item:focus,
+#notificationsDialog .notification-item:focus-within,
+#notificationsDialog .notification-item:active{
+  border:0!important;
+  border-top:0!important;
+  border-right:0!important;
+  border-bottom:0!important;
+  border-left:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  background-image:none!important;
+  filter:none!important;
+}
+#notificationsDialog .notification-item::before,
+#notificationsDialog .notification-item::after{
+  content:none!important;
+  display:none!important;
+  width:0!important;
+  height:0!important;
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+</style>
+<style id="notification-developer-effect">
+/* 알림 항목은 개발자 소개 패널 효과를 사용하되 선은 하나도 만들지 않습니다. */
+#notificationsDialog .notification-item,
+#notificationsDialog .notification-item.unread{
+  margin:0;
+  padding:25px 28px;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,#1b1b1d,#080809 68%)!important;
+  box-shadow:0 12px 0 #000,0 18px 0 #fff2!important;
+  transform:perspective(1100px) rotateX(.8deg) rotateY(-.8deg) translateZ(18px)!important;
+  transform-style:preserve-3d!important;
+}
+#notificationsDialog .notification-item::before,
+#notificationsDialog .notification-item::after{content:none!important;display:none!important}
+</style>
+<style id="notification-two-lines-final-fix">
+#notificationsDialog .notification-item,
+#notificationsDialog .notification-item.unread,
+#notificationsDialog .notification-item:hover,
+#notificationsDialog .notification-item:focus,
+#notificationsDialog .notification-item:active{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+  background:linear-gradient(135deg,#1b1b1d,#080809 68%)!important;
+}
+#notificationsDialog .notification-item::before,
+#notificationsDialog .notification-item::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+</style>
+<style id="notification-item-button-final">
+/* 기존 패널은 유지하고 알림 항목 버튼만 한 겹으로 표시합니다. */
+#notificationsDialog{border:1px solid #ffffff66!important;background:#111216!important;box-shadow:0 24px 70px #000d!important;transform:none!important}
+#notificationsDialog .notification-list{display:grid;gap:9px;padding:14px;max-height:min(62vh,520px);overflow:auto}
+#notificationsDialog .notification-item,
+#notificationsDialog .notification-item.unread,
+#notificationsDialog .notification-item:hover,
+#notificationsDialog .notification-item:focus,
+#notificationsDialog .notification-item:focus-within,
+#notificationsDialog .notification-item:active{
+  position:relative;
+  padding:13px!important;
+  border:1px solid #ffffff24!important;
+  border-radius:10px!important;
+  outline:0!important;
+  background:#191a20!important;
+  box-shadow:none!important;
+  transform:none!important;
+  filter:none!important;
+}
+#notificationsDialog .notification-item strong,
+#notificationsDialog .notification-item p,
+#notificationsDialog .notification-item small{
+  text-shadow:0 1px 0 #050609,0 0 6px #ffffff18!important;
+}
+#notificationsDialog .notification-item::before,
+#notificationsDialog .notification-item::after{content:none!important;display:none!important}
 </style>
 </head>
 <body>
