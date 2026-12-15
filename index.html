@@ -2271,16 +2271,6 @@ html{overflow-x:hidden;max-width:100%}
 </script>
 
 <style id="final-polish-and-credit-size">
-/* 베이스·김또깡대디 크레딧 이름: 방문자 이름과 동일한 크기, 기존 Mona12와 발광은 유지 */
-#creditsDialog .credits-inner .name.nm-base,
-#creditsDialog .credits-inner .name.nm-daddy{
-  font-size:15px!important;
-  line-height:1.35!important;
-  letter-spacing:.05em!important;
-  margin-bottom:36px!important;
-  font-family:"Mona12","굴림체","Gulim",monospace!important;
-}
-
 /* 직각 테두리·입체감은 유지하면서 카드 표면만 더 정돈된 야르한 질감으로 */
 .panel,.member,.profile-card,.developer-profile{
   background:
@@ -2306,6 +2296,29 @@ html{overflow-x:hidden;max-width:100%}
 @keyframes card-sheen{0%,35%{background-position:130% 0}65%,100%{background-position:-30% 0}}
 @media(prefers-reduced-motion:reduce){.member:before,.profile-card:before,.developer-profile:before{animation:none}}
 </style>
+
+
+<style id="final-card-glow-fix">
+/* 카드 전용 발광 보정: 크레딧에는 적용하지 않음 */
+.member .profile-name b .name-part.glow,
+#previewName .name-part.glow,
+#detailName .name-part.glow,
+.member .profile-name b.developer-featured .name-part.accent,
+#previewName.developer-featured .name-part.accent,
+#detailName.developer-featured .name-part.accent{
+  display:inline-block!important;
+  filter:none!important;
+  animation:card-name-glow 1.8s ease-in-out infinite alternate!important;
+  text-shadow:0 0 4px #fff,0 0 10px currentColor,0 0 22px var(--featured-glow,#6ea5ff),0 0 36px color-mix(in srgb,var(--featured-glow,#6ea5ff) 60%,transparent),0 2px 0 #050609!important;
+}
+.member .profile-name b.featured-daddy .name-part.glow,
+#previewName.featured-daddy .name-part.glow,
+#detailName.featured-daddy .name-part.glow{
+  text-shadow:0 0 4px #fff,0 0 10px #ff8c9b,0 0 22px #ff1640,0 0 36px #ff164099,0 2px 0 #050609!important;
+}
+@keyframes card-name-glow{from{opacity:.82}to{opacity:1}}
+</style>
+
 </body>
 </html>
                            
