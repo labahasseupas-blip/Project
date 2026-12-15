@@ -1523,6 +1523,10 @@ html{overflow-x:hidden;max-width:100%}
   text-shadow:0 0 8px #ffffff55,0 2px 0 #050609!important;animation:none!important}
 #creditsDialog .credits-inner .name.nm-daddy{text-shadow:0 0 8px #ff536855,0 2px 0 #050609!important}
 </style>
+
+
+
+
 </head>
 <body>
   <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -2266,6 +2270,42 @@ html{overflow-x:hidden;max-width:100%}
 })();
 </script>
 
+<style id="final-polish-and-credit-size">
+/* 베이스·김또깡대디 크레딧 이름: 방문자 이름과 동일한 크기, 기존 Mona12와 발광은 유지 */
+#creditsDialog .credits-inner .name.nm-base,
+#creditsDialog .credits-inner .name.nm-daddy{
+  font-size:15px!important;
+  line-height:1.35!important;
+  letter-spacing:.05em!important;
+  margin-bottom:36px!important;
+  font-family:"Mona12","굴림체","Gulim",monospace!important;
+}
+
+/* 직각 테두리·입체감은 유지하면서 카드 표면만 더 정돈된 야르한 질감으로 */
+.panel,.member,.profile-card,.developer-profile{
+  background:
+    linear-gradient(120deg,#ffffff0b 0 1px,transparent 1px 100%),
+    linear-gradient(145deg,color-mix(in srgb,var(--profile-bg,#34384f) 34%,#17181e),color-mix(in srgb,var(--profile-bg,#34384f) 24%,#0d0e13) 78%)!important;
+  background-size:100% 100%,100% 100%;
+  box-shadow:4px 4px 0 #050609,8px 8px 0 #ffffff1c,0 20px 42px #0009,inset 0 1px #ffffff22!important;
+}
+.panel:hover,.member:hover,.profile-card:hover,.developer-profile:hover{
+  border-color:#ffffff99!important;
+  box-shadow:6px 10px 0 #050609,12px 16px 0 #ffffff2b,0 28px 48px #000b,0 0 26px #ffffff1c,inset 0 1px #ffffff35!important;
+}
+.member:before,.profile-card:before,.developer-profile:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(115deg,transparent 28%,#ffffff12 46%,#ffffff03 52%,transparent 70%);
+  background-size:240% 100%;
+  animation:card-sheen 6s ease-in-out infinite;
+}
+.member,.profile-card,.developer-profile{position:relative;overflow:hidden}
+@keyframes card-sheen{0%,35%{background-position:130% 0}65%,100%{background-position:-30% 0}}
+@media(prefers-reduced-motion:reduce){.member:before,.profile-card:before,.developer-profile:before{animation:none}}
+</style>
 </body>
 </html>
                            
