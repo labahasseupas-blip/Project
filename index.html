@@ -2327,22 +2327,44 @@ html{overflow-x:hidden;max-width:100%}
 
 
 <style id="final-card-glow-fix">
-/* 카드 이름 발광: ‘계란을 훔치다 아님’(.egg-not)의 발광 스타일을 사용하고 원래 이름 크기는 유지 */
-.member .profile-name b .name-part.glow,
-#previewName .name-part.glow,
-#detailName .name-part.glow,
-.member .profile-name b.developer-featured .name-part.accent,
+/* 관리자 전용 전체 발광: 일반 이름과 같은 글자 크기/행간을 유지하고, 글자 자체에만 발광을 적용 */
+.profile-name b.full-glow,
+#previewName.full-glow,
+#detailName.full-glow{
+  display:inline-block!important;
+  max-width:100%;
+  font-size:15px!important;
+  line-height:1.2!important;
+  letter-spacing:-.035em!important;
+  color:#ff3b4d!important;
+  -webkit-text-fill-color:#ff3b4d!important;
+  background:none!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  text-shadow:0 0 4px #ff3b4d,0 0 10px #ff3b4d,0 0 20px #ff1e36,0 2px 0 #050609!important;
+  filter:none!important;
+  animation:name-color-glow 1.8s ease-in-out infinite alternate!important;
+}
+.profile-name b.full-glow .name-part.glow,
+#previewName.full-glow .name-part.glow,
+#detailName.full-glow .name-part.glow,
+.profile-name b.developer-featured .name-part.accent,
 #previewName.developer-featured .name-part.accent,
 #detailName.developer-featured .name-part.accent{
   display:inline-block!important;
   font-size:inherit!important;
   line-height:inherit!important;
   letter-spacing:inherit!important;
+  color:inherit!important;
+  -webkit-text-fill-color:inherit!important;
+  background:none!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
   filter:none!important;
-  animation:name-color-glow 1.8s ease-in-out infinite alternate!important;
-  color:#ff3b4d!important;
-  -webkit-text-fill-color:#ff3b4d!important;
-  text-shadow:0 0 5px #ff3b4d,0 0 14px #ff1e36!important;
+  animation:none!important;
+  text-shadow:inherit!important;
 }
 @keyframes name-color-glow{from{opacity:.88}to{opacity:1}}
 </style>
