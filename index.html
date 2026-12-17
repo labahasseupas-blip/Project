@@ -1527,6 +1527,48 @@ html{overflow-x:hidden;max-width:100%}
 
 
 
+<style id="final-user-glow-fix">
+/* 최종 발광 수정: 배경/박스 없이 글자 윤곽만 발광 */
+.profile-name b.full-glow,
+#previewName.full-glow,
+#detailName.full-glow,
+.profile-name b.full-glow .name-part,
+#previewName.full-glow .name-part,
+#detailName.full-glow .name-part{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  outline:0!important;
+  border:0!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  color:var(--full-glow-color,#ff5368)!important;
+  -webkit-text-fill-color:var(--full-glow-color,#ff5368)!important;
+  text-shadow:0 0 5px #fff,0 0 14px var(--full-glow-color,#ff5368),0 0 28px color-mix(in srgb,var(--full-glow-color,#ff5368) 85%,#ff0033),0 2px 0 #050609!important;
+  filter:none!important;
+}
+/* 첨부된 ◆ 개발자 태그의 붉은 발광을 크레딧 이름에도 적용 */
+#creditsDialog .credits-inner .name.nm-daddy{
+  display:inline-block!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  outline:0!important;
+  border:0!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  color:#ff5368!important;
+  -webkit-text-fill-color:#ff5368!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 0 5px #fff,0 0 14px #ff5368,0 0 28px #ff1d3d,0 2px 0 #050609!important;
+  filter:none!important;
+  animation:credit-daddy-glow 1.9s ease-in-out infinite alternate!important;
+}
+@keyframes credit-daddy-glow{
+  from{text-shadow:0 0 4px #fff,0 0 11px #ff5368,0 0 22px #ff1d3d,0 2px 0 #050609}
+  to{text-shadow:0 0 7px #fff,0 0 18px #ff7180,0 0 34px #ff1640,0 2px 0 #050609}
+}
+</style>
 </head>
 <body>
   <div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
